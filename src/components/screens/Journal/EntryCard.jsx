@@ -30,6 +30,7 @@ export default function EntryCard({ entry }) {
         </div>
       </div>
 
+      {entry.title && <h3 className="entry-card__title">{entry.title}</h3>}
       <p className="entry-card__body">{entry.body}</p>
 
       <div className="entry-card__tags">

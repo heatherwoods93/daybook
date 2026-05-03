@@ -6,6 +6,7 @@ export const JOURNAL_ENTRIES = [
   {
     id: 'je1',
     date: 'Thursday, April 30',
+    title: 'Trebuchet Build',
     childIds: ['maya', 'eli'],
     body: 'Maya and Eli spent 2 hours building a working trebuchet from a YouTube tutorial. Lots of trial and error, measuring, adjusting the counterweight. It finally launched a tennis ball about 20 feet.',
     tags: [
@@ -18,6 +19,7 @@ export const JOURNAL_ENTRIES = [
   {
     id: 'je2',
     date: 'Tuesday, April 28',
+    title: 'Egyptian Pyramids in Minecraft',
     childIds: ['nora'],
     body: 'Nora discovered Minecraft Education Edition and spent the afternoon building a replica of an Egyptian pyramid, getting very into the geometry of it.',
     tags: [

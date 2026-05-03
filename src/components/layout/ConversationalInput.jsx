@@ -76,6 +76,7 @@ export default function ConversationalInput() {
         id:       `je-${Date.now()}`,
         date:     new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }),
         childIds: CHILDREN.map(c => c.id),
+        title:    parsed.title,
         body:     parsed.narrative,
         tags,
       })

@@ -6,7 +6,7 @@
 const SYSTEM_PROMPT = `You are Daybook's learning recognition AI for homeschool and unschool families.
 Given a parent's description of what their child did, identify the genuine educational value.
 Respond ONLY with valid JSON — no markdown, no preamble:
-{"subjects":["3-6 concise learning area labels"],"emojis":["one emoji per subject"],"narrative":"2-3 sentence portfolio-ready description, third person, warm but professional","hours":1.5}`
+{"title":"3-6 word descriptive title, e.g. Gulf Coast Zoo Field Trip","subjects":["3-6 concise learning area labels"],"emojis":["one emoji per subject"],"narrative":"2-3 sentence portfolio-ready description, third person, warm but professional","hours":1.5}`
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {

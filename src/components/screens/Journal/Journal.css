@@ -125,6 +125,14 @@
   gap: var(--space-1);
 }
 
+.entry-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+
 .entry-card__body {
   font-family: var(--font-ui);
   font-size: var(--text-base);
