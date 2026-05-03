@@ -2,10 +2,8 @@
 // The home / dashboard screen.
 // Composed from small, focused sub-components.
 
-import { useState } from 'react'
 import './Today.css'
 import { useApp } from '../../../context/AppContext'
-import { SUBJECTS_BY_CHILD } from '../../../data/subjects'
 import { TODAYS_SCHEDULE } from '../../../data/schedule'
 import SubjectCard from './SubjectCard'
 import ProgressStrip from './ProgressStrip'
@@ -13,18 +11,11 @@ import ScheduleWidget from './ScheduleWidget'
 import AttendanceWidget from './AttendanceWidget'
 
 export default function Today() {
-  const { activeChild } = useApp()
+  const { activeChild, subjectsByChild, toggleSubject } = useApp()
+  const subjects = subjectsByChild[activeChild.id] ?? []
 
-  // Local state for subject done-ness
-  // In a real app this comes from a database and useSubjects hook
-  const initialSubjects = SUBJECTS_BY_CHILD[activeChild.id] ?? []
-  const [subjects, setSubjects] = useState(initialSubjects)
-
-  // Toggle a subject's done state
   function handleToggleDone(subjectId) {
-    setSubjects(prev =>
-      prev.map(s => s.id === subjectId ? { ...s, done: !s.done } : s)
-    )
+    toggleSubject(activeChild.id, subjectId)
   }
 
   const doneCount = subjects.filter(s => s.done).length

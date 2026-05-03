@@ -11,7 +11,7 @@ const VALID_SCREENS = ['today', 'journal', 'planner', 'subjects', 'attendance', 
 const TAG_VARIANTS  = ['coral', 'sage', 'apricot', 'wine', 'vanilla']
 
 export default function ConversationalInput() {
-  const { setActiveScreen, addJournalEntry } = useApp()
+  const { setActiveScreen, addJournalEntry, checkSubject, activeChildId } = useApp()
   const [text, setText]                       = useState('')
   const [submittedText, setSubmittedText]     = useState('')
   const [loading, setLoading]                 = useState(false)
@@ -42,6 +42,9 @@ export default function ConversationalInput() {
       parsed.actions?.forEach(action => {
         if (action.type === 'navigate' && VALID_SCREENS.includes(action.screen)) {
           setActiveScreen(action.screen)
+        }
+        if (action.type === 'check_subject') {
+          action.subjects?.forEach(name => checkSubject(activeChildId, name))
         }
       })
       setResponse(parsed)

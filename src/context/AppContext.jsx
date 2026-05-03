@@ -6,6 +6,7 @@
 import React, { createContext, useContext, useState } from 'react'
 import { CHILDREN } from '../data/children'
 import { JOURNAL_ENTRIES } from '../data/entries'
+import { SUBJECTS_BY_CHILD } from '../data/subjects'
 
 // ── Context shape ──────────────────────────────────────────────
 const AppContext = createContext(null)
@@ -28,6 +29,30 @@ export function AppProvider({ children }) {
     setJournalEntries(prev => [entry, ...prev])
   }
 
+  // Subjects — keyed by child id, done state updated by check-offs
+  const [subjectsByChild, setSubjectsByChild] = useState(SUBJECTS_BY_CHILD)
+
+  function toggleSubject(childId, subjectId) {
+    setSubjectsByChild(prev => ({
+      ...prev,
+      [childId]: (prev[childId] ?? []).map(s =>
+        s.id === subjectId ? { ...s, done: !s.done } : s
+      ),
+    }))
+  }
+
+  function checkSubject(childId, subjectName) {
+    const lower = subjectName.toLowerCase()
+    setSubjectsByChild(prev => ({
+      ...prev,
+      [childId]: (prev[childId] ?? []).map(s =>
+        s.name.toLowerCase().includes(lower) || lower.includes(s.name.toLowerCase())
+          ? { ...s, done: true }
+          : s
+      ),
+    }))
+  }
+
   const value = {
     activeScreen,
     setActiveScreen,
@@ -36,6 +61,9 @@ export function AppProvider({ children }) {
     activeChild,
     journalEntries,
     addJournalEntry,
+    subjectsByChild,
+    toggleSubject,
+    checkSubject,
   }
 
   // Note: using `children` as the prop name clashes with our CHILDREN data

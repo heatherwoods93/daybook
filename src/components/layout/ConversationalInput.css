@@ -2,19 +2,19 @@
 
 .conv-input {
   flex-shrink: 0;
-  border-top: 1.5px solid var(--border-subtle);
-  background: var(--surface-app);
-  padding: var(--space-3) var(--space-6);
+  background: var(--color-wine);
+  padding: var(--space-4) var(--space-6) var(--space-5);
+  box-shadow: 0 -4px 24px rgba(71, 45, 48, 0.18);
 }
 
-/* Response panel — slides up above the input bar */
+/* Response panel — white card floats above the dark bar */
 
 .conv-input__response {
   background: var(--surface-card);
   border: 1.5px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: var(--space-4) var(--space-5);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -75,12 +75,25 @@
 .conv-input__field {
   flex: 1;
   min-width: 0;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: transparent;
+  color: var(--text-primary);
+}
+
+.conv-input__field:focus {
+  background: #fff;
+  border-color: transparent;
+}
+
+.conv-input__field::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
 }
 
 .conv-input__submit {
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   padding: 0;
   border-radius: var(--radius-base);
 }
