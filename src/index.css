@@ -1,0 +1,17 @@
+/* =============================================================
+   DAYBOOK — APP LEVEL
+   src/index.css
+
+   Only truly global styles that don't belong in tokens,
+   reset, or a component file live here.
+   Keep this file as small as possible.
+   ============================================================= */
+
+body {
+  background: #e2d9c8; /* outer page bg — visible behind the shell on wide screens */
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+}

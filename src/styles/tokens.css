@@ -1,0 +1,281 @@
+/* =============================================================
+   DAYBOOK — DESIGN TOKENS
+   src/styles/tokens.css
+
+   Single source of truth for every visual value in the app.
+   Edit here, changes propagate everywhere automatically.
+   Never hardcode a color, font, radius, or shadow in a component.
+
+   Philosophy: Daybook is a zero-pressure personal homeschool
+   assistant. The visual design should feel warm, approachable,
+   and calm — never clinical, never demanding, never loud.
+
+   Organisation:
+     1. Color palette     (raw named values — reference via aliases)
+     2. Semantic aliases  (what colors MEAN in context)
+     3. Typography        (fonts, scale, weights, leading)
+     4. Spacing           (consistent space scale)
+     5. Border radius     (change --radius-base to retheme corners)
+     6. Shadows           (elevation system)
+     7. Transitions       (motion timing)
+     8. Z-index           (layering scale)
+     9. Layout            (structural dimensions)
+   ============================================================= */
+
+:root {
+
+  /* -----------------------------------------------------------
+     1. COLOR PALETTE — Daybook locked palette
+     Named after their visual character, not their use.
+     Always reference through semantic aliases below.
+     Never use these directly in component CSS.
+
+     Palette runs warm from near-white through peach,
+     coral, terracotta, wine to deep mocha — earthy,
+     approachable, not clinical or corporate.
+  ----------------------------------------------------------- */
+
+  /* Warm neutrals */
+  --color-old-lace:      #f8f3e7;   /* main content background — warm near-white */
+  --color-vanilla:       #e4d6a6;   /* warm yellow-cream accent */
+  --color-soft-peach:    #ffe1a8;   /* logo wordmark color on dark */
+  --color-apricot:       #fcd39f;   /* secondary warm — off/holiday states */
+
+  /* Sage — completion, calm, done states */
+  --color-dry-sage:      #c9cba3;   /* primary done/complete color */
+  --color-sage-pale:     #eaecdc;   /* very light sage — done card bg */
+  --color-sage-mid:      #a8aa84;   /* mid sage — progress fills, stripes */
+
+  /* Warm spectrum — action and accent */
+  --color-tangerine:     #f1a782;   /* active nav, warm accent */
+  --color-coral:         #e26d5c;   /* PRIMARY action color — buttons, CTAs */
+  --color-terracotta:    #aa5551;   /* hover state for coral */
+  --color-wine:          #723d46;   /* deep warm accent */
+
+  /* Mocha — sidebar, deep text, dark surfaces */
+  --color-mocha:         #472d30;   /* sidebar background, deepest text */
+  --color-mocha-mid:     #6b4840;   /* body text on light backgrounds */
+  --color-mocha-light:   #9a7060;   /* muted/secondary text on light bg */
+
+  /* Extended palette — available for future use */
+  --color-vibrant-coral:    #e26d5c;
+  --color-terracotta-clay:  #aa5551;
+  --color-tangerine-dream:  #f1a782;
+
+  /* -----------------------------------------------------------
+     2. SEMANTIC COLOR ALIASES
+     These are what components reference — never raw palette values.
+     To retheme the app, change values here only.
+  ----------------------------------------------------------- */
+
+  /* Surfaces — backgrounds for different levels of the UI */
+  --surface-app:         var(--color-old-lace);         /* main content area */
+  --surface-card:        #ffffff;                        /* card and panel bg */
+  --surface-sidebar:     var(--color-mocha);             /* sidebar bg */
+  --surface-input:       rgba(255, 255, 255, 0.06);      /* inputs on dark bg */
+  --surface-done:        var(--color-sage-pale);         /* completed item bg */
+  --surface-highlight:   rgba(201, 203, 163, 0.28);      /* subtle sage tint */
+  --surface-banner:      var(--color-mocha);             /* dark banner/card bg */
+
+  /* Text — semantic names only, no raw values in components */
+  --text-primary:        var(--color-mocha);             /* headings, body on light */
+  --text-secondary:      var(--color-mocha-mid);         /* supporting body text */
+  --text-muted:          var(--color-mocha-light);       /* hints, labels, metadata */
+  --text-inverse:        var(--color-soft-peach);        /* text on dark sidebar */
+  --text-inverse-muted:  rgba(255, 225, 168, 0.38);      /* muted text on sidebar */
+  --text-inverse-dim:    rgba(255, 225, 168, 0.24);      /* very muted on sidebar */
+  --text-on-action:      #ffffff;                        /* text on coral buttons */
+
+  /* Borders */
+  --border-subtle:       rgba(71, 45, 48, 0.09);         /* light dividers, default card */
+  --border-default:      rgba(71, 45, 48, 0.16);         /* standard borders */
+  --border-focus:        var(--color-coral);              /* focus rings */
+  --border-done:         rgba(201, 203, 163, 0.55);       /* completed item border */
+  --border-sidebar:      rgba(255, 255, 255, 0.07);       /* dividers inside sidebar */
+
+  /* Actions */
+  --action-primary:        var(--color-coral);            /* primary button bg */
+  --action-primary-hover:  var(--color-terracotta);       /* primary button hover */
+  --action-secondary:      transparent;                   /* ghost button bg */
+  --action-secondary-hover:rgba(71, 45, 48, 0.04);        /* ghost button hover */
+
+  /* States — specific interaction and status meanings */
+  --state-done:       var(--color-dry-sage);              /* ✓ checked, complete */
+  --state-active:     var(--color-tangerine);             /* active nav item */
+  --state-today:      var(--color-coral);                 /* today in calendar */
+  --state-off:        var(--color-apricot);               /* off / holiday day */
+  --state-focus:      var(--color-coral);                 /* focus indicator */
+
+  /* Learning tag colors — Journal and Portfolio entries */
+  --tag-sage-bg:          #eef0e4;
+  --tag-sage-text:        #5a6040;
+  --tag-sage-border:      var(--color-dry-sage);
+
+  --tag-coral-bg:         #faeae8;
+  --tag-coral-text:       #8a3a30;
+  --tag-coral-border:     #e8b0a8;
+
+  --tag-apricot-bg:       #fdf2e4;
+  --tag-apricot-text:     #7a4a18;
+  --tag-apricot-border:   #f0c890;
+
+  --tag-wine-bg:          #f5eaec;
+  --tag-wine-text:        #5a2a32;
+  --tag-wine-border:      #d4a0a8;
+
+  --tag-vanilla-bg:       #f5f0de;
+  --tag-vanilla-text:     #6a5a20;
+  --tag-vanilla-border:   #ddd0a0;
+
+  /* Subject stripe colors — consistent per subject across all views */
+  --subject-math:         var(--color-sage-mid);
+  --subject-lit:          var(--color-tangerine);
+  --subject-sci:          var(--color-coral);
+  --subject-writing:      #9a70c0;
+  --subject-history:      var(--color-terracotta);
+  --subject-art:          #c49a3c;
+
+  /* Lesson block colors — planner week grid */
+  --lb-math-bg:           #fdf7e4;
+  --lb-math-border:       #c49a3c;
+  --lb-math-text:         #6a4a10;
+
+  --lb-lit-bg:            #eef3fb;
+  --lb-lit-border:        #6a8fc0;
+  --lb-lit-text:          #2a4a70;
+
+  --lb-sci-bg:            var(--color-sage-pale);
+  --lb-sci-border:        var(--color-sage-mid);
+  --lb-sci-text:          #404a20;
+
+  --lb-hist-bg:           #faeae8;
+  --lb-hist-border:       var(--color-coral);
+  --lb-hist-text:         #6a2820;
+
+  --lb-write-bg:          #f4eef8;
+  --lb-write-border:      #9a70c0;
+  --lb-write-text:        #4a2060;
+
+  --lb-art-bg:            #fef0e8;
+  --lb-art-border:        var(--color-tangerine);
+  --lb-art-text:          #6a3010;
+
+  /* -----------------------------------------------------------
+     3. TYPOGRAPHY — Locked Daybook font stack
+
+     --font-brand:    Fraunces — BlackItalic (opsz 72, weight 900)
+                      Used ONLY for the logo wordmark and large
+                      display numbers (stat cards, greeting banner).
+                      Never use for body text or UI labels.
+
+     --font-display:  Crimson Pro — a warm, readable serif.
+                      Used for page titles, card names, section
+                      headings, the journal prompt title.
+                      Brings warmth and literary quality to headings.
+
+     --font-ui:       Mulish — a rounded, friendly sans-serif.
+                      Used for ALL UI text — nav labels, buttons,
+                      chips, tags, metadata, body copy, inputs.
+                      Approachable without being childish.
+
+     If you change any font, update index.html Google Fonts link too.
+  ----------------------------------------------------------- */
+
+  --font-brand:    'Fraunces', serif;
+  --font-display:  'Crimson Pro', serif;
+  --font-ui:       'Mulish', sans-serif;
+
+  /* Font sizes — fluid-friendly scale */
+  --text-xs:   10px;
+  --text-sm:   11px;
+  --text-base: 12px;
+  --text-md:   13px;
+  --text-lg:   16px;
+  --text-xl:   18px;
+  --text-2xl:  22px;
+  --text-3xl:  28px;
+  --text-4xl:  36px;
+
+  /* Font weights */
+  --weight-light:    300;
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-black:    900;
+
+  /* Line heights */
+  --leading-tight:  1.2;
+  --leading-snug:   1.4;
+  --leading-normal: 1.6;
+  --leading-relaxed:1.75;
+
+  /* Letter spacing */
+  --tracking-tight:  -0.01em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.05em;
+  --tracking-wider:   0.08em;
+  --tracking-widest:  0.1em;
+
+  /* -----------------------------------------------------------
+     4. SPACING
+     Used for padding, margin, gap consistently.
+  ----------------------------------------------------------- */
+
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* -----------------------------------------------------------
+     5. BORDER RADIUS
+     Change --radius-base to retheme all rounded corners.
+  ----------------------------------------------------------- */
+
+  --radius-sm:   6px;
+  --radius-base: 9px;   /* ← most buttons, chips, small elements */
+  --radius-md:  12px;   /* ← cards, panels */
+  --radius-lg:  14px;   /* ← large cards, banners */
+  --radius-xl:  18px;   /* ← modals */
+  --radius-full:9999px; /* ← pills, avatars */
+
+  /* -----------------------------------------------------------
+     6. SHADOWS
+  ----------------------------------------------------------- */
+
+  --shadow-sm: 0 2px 12px rgba(71, 45, 48, 0.08);
+  --shadow-md: 0 4px 24px rgba(71, 45, 48, 0.12);
+  --shadow-lg: 0 8px 40px rgba(71, 45, 48, 0.14);
+
+  /* -----------------------------------------------------------
+     7. TRANSITIONS
+  ----------------------------------------------------------- */
+
+  --transition-fast:   0.12s ease;
+  --transition-base:   0.18s ease;
+  --transition-slow:   0.32s ease;
+
+  /* -----------------------------------------------------------
+     8. Z-INDEX SCALE
+  ----------------------------------------------------------- */
+
+  --z-base:    0;
+  --z-raised:  10;
+  --z-dropdown:100;
+  --z-modal:   200;
+  --z-toast:   300;
+
+  /* -----------------------------------------------------------
+     9. LAYOUT
+  ----------------------------------------------------------- */
+
+  --sidebar-width:     224px;
+  --topbar-height:      64px;
+  --content-max-width: 1200px;
+}

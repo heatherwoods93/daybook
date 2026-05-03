@@ -1,0 +1,25 @@
+/* src/components/screens/Portfolio/Portfolio.css */
+
+.portfolio__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.portfolio__name {
+  font-size: var(--text-2xl);
+  color: var(--text-inverse);
+  line-height: var(--leading-tight);
+}
+
+.portfolio__entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Portfolio entry card reuses .entry-card from Journal.css
+   Any portfolio-specific overrides go here */

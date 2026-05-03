@@ -1,0 +1,52 @@
+// src/components/layout/Shell.jsx
+// The outermost layout wrapper.
+// Renders sidebar on the left and main content area on the right.
+
+import './Shell.css'
+import Sidebar from './Sidebar'
+import TopBar from './TopBar'
+import { useApp } from '../../context/AppContext'
+
+// Screen components — each represents one full page
+import Today      from '../screens/Today/Today'
+import Journal    from '../screens/Journal/Journal'
+import Planner    from '../screens/Planner/Planner'
+import Subjects   from '../screens/Subjects/Subjects'
+import Attendance from '../screens/Attendance/Attendance'
+import Portfolio  from '../screens/Portfolio/Portfolio'
+
+// Map screen ids to their components
+const SCREENS = {
+  today:      Today,
+  journal:    Journal,
+  planner:    Planner,
+  subjects:   Subjects,
+  attendance: Attendance,
+  portfolio:  Portfolio,
+}
+
+// Screen metadata — title and subtitle shown in the topbar
+export const SCREEN_META = {
+  today:      { title: 'Today',           sub: 'Friday, May 2 · Week 32 · Day B' },
+  journal:    { title: 'Learning Journal', sub: 'Log what happened — Daybook finds the learning' },
+  planner:    { title: 'Weekly Plan',     sub: 'Week of April 28 · A/B Rotating schedule' },
+  subjects:   { title: 'Subjects',        sub: 'Maya · 9th Grade · 5 active subjects' },
+  attendance: { title: 'Attendance',      sub: '142 school days · 2024–2025' },
+  portfolio:  { title: 'Portfolio',       sub: 'Maya · 9th Grade · 38 entries' },
+}
+
+export default function Shell() {
+  const { activeScreen } = useApp()
+  const ActiveScreen = SCREENS[activeScreen] ?? Today
+
+  return (
+    <div className="shell">
+      <Sidebar />
+
+      <div className="shell__main">
+        <TopBar />
+        <ActiveScreen />
+      </div>
+    </div>
+  )
+}

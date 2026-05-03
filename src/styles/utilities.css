@@ -1,0 +1,104 @@
+/* =============================================================
+   DAYBOOK — UTILITIES
+   src/styles/utilities.css
+
+   Single-purpose utility classes for layout, spacing, and
+   display. Use sparingly — prefer component CSS for anything
+   more than trivial adjustments.
+   ============================================================= */
+
+/* -----------------------------------------------------------
+   Display
+----------------------------------------------------------- */
+.flex          { display: flex; }
+.flex-col      { display: flex; flex-direction: column; }
+.inline-flex   { display: inline-flex; }
+.grid          { display: grid; }
+.hidden        { display: none; }
+
+/* -----------------------------------------------------------
+   Flex alignment
+----------------------------------------------------------- */
+.items-center   { align-items: center; }
+.items-start    { align-items: flex-start; }
+.items-end      { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between{ justify-content: space-between; }
+.justify-end    { justify-content: flex-end; }
+.flex-wrap      { flex-wrap: wrap; }
+.flex-1         { flex: 1; }
+.flex-shrink-0  { flex-shrink: 0; }
+
+/* -----------------------------------------------------------
+   Gap utilities — matches spacing scale
+----------------------------------------------------------- */
+.gap-1  { gap: var(--space-1); }
+.gap-2  { gap: var(--space-2); }
+.gap-3  { gap: var(--space-3); }
+.gap-4  { gap: var(--space-4); }
+.gap-5  { gap: var(--space-5); }
+.gap-6  { gap: var(--space-6); }
+
+/* -----------------------------------------------------------
+   Overflow
+----------------------------------------------------------- */
+.overflow-hidden { overflow: hidden; }
+.overflow-y-auto { overflow-y: auto; }
+
+/* -----------------------------------------------------------
+   Position
+----------------------------------------------------------- */
+.relative { position: relative; }
+.absolute { position: absolute; }
+
+/* -----------------------------------------------------------
+   Width / height
+----------------------------------------------------------- */
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+/* -----------------------------------------------------------
+   Opacity states
+----------------------------------------------------------- */
+.opacity-done { opacity: 0.62; }
+
+/* -----------------------------------------------------------
+   Scrollbar — subtle, consistent
+----------------------------------------------------------- */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar       { width: 5px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: var(--radius-full); }
+
+/* -----------------------------------------------------------
+   Spinner animation — used by AI loading states
+----------------------------------------------------------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(71, 45, 48, 0.15);
+  border-top-color: var(--action-primary);
+  border-radius: var(--radius-full);
+  animation: spin 0.65s linear infinite;
+  vertical-align: middle;
+  margin-right: var(--space-1);
+}
+
+/* -----------------------------------------------------------
+   Fade-up animation — used by AI result, modals
+----------------------------------------------------------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp var(--transition-slow) ease;
+}

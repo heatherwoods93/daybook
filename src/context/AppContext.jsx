@@ -1,0 +1,47 @@
+// src/context/AppContext.jsx
+// Global app state — active child, active screen, shared actions.
+// Wrap the entire app in <AppProvider> so any component can access
+// context without prop-drilling.
+
+import React, { createContext, useContext, useState } from 'react'
+import { CHILDREN } from '../data/children'
+
+// ── Context shape ──────────────────────────────────────────────
+const AppContext = createContext(null)
+
+// ── Provider ───────────────────────────────────────────────────
+export function AppProvider({ children }) {
+  // Which screen is currently visible
+  const [activeScreen, setActiveScreen] = useState('today')
+
+  // Which child's data is being viewed
+  const [activeChildId, setActiveChildId] = useState(CHILDREN[0].id)
+
+  // Derive the full active child object from the id
+  const activeChild = CHILDREN.find(c => c.id === activeChildId) ?? CHILDREN[0]
+
+  const value = {
+    activeScreen,
+    setActiveScreen,
+    activeChildId,
+    setActiveChildId,
+    activeChild,
+  }
+
+  // Note: using `children` as the prop name clashes with our CHILDREN data
+  // import, so the JSX prop is named `children` (React convention) and the
+  // data import uses the CHILDREN alias.
+  return (
+    <AppContext.Provider value={value}>
+      {children}
+    </AppContext.Provider>
+  )
+}
+
+// ── Hook ───────────────────────────────────────────────────────
+// Usage: const { activeScreen, setActiveScreen } = useApp()
+export function useApp() {
+  const ctx = useContext(AppContext)
+  if (!ctx) throw new Error('useApp must be used inside <AppProvider>')
+  return ctx
+}
