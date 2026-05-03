@@ -1,0 +1,83 @@
+// netlify/functions/intent.js
+// Conversational input intent parser.
+// Receives the parent's natural-language message, returns structured actions + confirmation.
+// The API key never leaves the server.
+
+const SYSTEM_PROMPT = `You are Daybook, a calm and capable homeschool assistant. The parent just typed something. Understand what happened or what they want to do, then respond.
+
+Return ONLY valid JSON — no markdown, no preamble:
+{
+  "confirmation": "Brief, factual, warm. Mention what you understood. Max 2 sentences. Never say great job, reminder, don't forget, you haven't, stay on track, or gentle nudge.",
+  "actions": [
+    { "type": "navigate", "screen": "today" | "journal" | "planner" | "subjects" | "attendance" | "portfolio" },
+    { "type": "note_subjects", "subjects": ["subject names"] },
+    { "type": "note_hours", "hours": 2.5 },
+    { "type": "note_attendance", "status": "school" | "field_trip" | "sick" | "holiday" }
+  ],
+  "suggestions": ["Up to 3 short follow-up options, e.g. Add to journal, Mark subjects done, View this week"]
+}
+
+Voice: warm but not effusive. Speak like a capable friend with a perfect memory and zero opinions about how they homeschool. Never imply they're behind or should have done something differently.`
+
+exports.handler = async (event) => {
+  if (event.httpMethod !== 'POST') {
+    return { statusCode: 405, body: 'Method Not Allowed' }
+  }
+
+  const apiKey = process.env.ANTHROPIC_API_KEY
+  if (!apiKey) {
+    return {
+      statusCode: 500,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ error: 'ANTHROPIC_API_KEY not set' }),
+    }
+  }
+
+  let text
+  try {
+    ;({ text } = JSON.parse(event.body))
+  } catch {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Invalid request body' }) }
+  }
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 512,
+      system: SYSTEM_PROMPT,
+      messages: [{ role: 'user', content: text }],
+    }),
+  })
+
+  if (!res.ok) {
+    return {
+      statusCode: 502,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ error: 'Upstream API error' }),
+    }
+  }
+
+  const data = await res.json()
+  const raw = (data.content || []).map(b => b.text || '').join('')
+
+  try {
+    const parsed = JSON.parse(raw.replace(/```json|```/g, '').trim())
+    return {
+      statusCode: 200,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(parsed),
+    }
+  } catch {
+    return {
+      statusCode: 502,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ error: 'Could not parse AI response' }),
+    }
+  }
+}

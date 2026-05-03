@@ -5,6 +5,7 @@
 import './Shell.css'
 import Sidebar from './Sidebar'
 import TopBar from './TopBar'
+import ConversationalInput from './ConversationalInput'
 import { useApp } from '../../context/AppContext'
 
 // Screen components — each represents one full page
@@ -45,7 +46,10 @@ export default function Shell() {
 
       <div className="shell__main">
         <TopBar />
-        <ActiveScreen />
+        <div className="shell__content">
+          <ActiveScreen />
+        </div>
+        <ConversationalInput />
       </div>
     </div>
   )

@@ -31,25 +31,15 @@ export default function JournalInput() {
     setAiData(null)
 
     try {
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
+      const res = await fetch('/api/find-learning', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
-          max_tokens: 1000,
-          system: `You are Daybook's learning recognition AI for homeschool and unschool families.
-Given a parent's description of what their child did, identify the genuine educational value.
-Respond ONLY with valid JSON — no markdown, no preamble:
-{"subjects":["3-6 concise learning area labels"],"emojis":["one emoji per subject"],"narrative":"2-3 sentence portfolio-ready description, third person, warm but professional","hours":1.5}`,
-          messages: [{ role: 'user', content: text }],
-        }),
+        body: JSON.stringify({ text }),
       })
 
-      const data = await res.json()
-      const raw = data.content.map(b => b.text ?? '').join('')
-      const parsed = JSON.parse(raw.replace(/```json|```/g, '').trim())
+      if (!res.ok) throw new Error('Function error')
+      const parsed = await res.json()
 
-      // Attach a variant colour to each subject
       const tags = parsed.subjects.map((label, i) => ({
         label: `${parsed.emojis[i] ?? '📚'} ${label}`,
         variant: TAG_VARIANTS[i % TAG_VARIANTS.length],
@@ -58,14 +48,14 @@ Respond ONLY with valid JSON — no markdown, no preamble:
       setAiData({ tags, narrative: parsed.narrative, hours: parsed.hours ?? 1 })
 
     } catch {
-      // Fallback demo data so the UI isn't broken without an API key
+      // Fallback demo data so the UI isn't broken without a running function
       setAiData({
         tags: [
-          { label: '🧬 Biology',              variant: 'coral'   },
-          { label: '🌿 Ecology',              variant: 'sage'    },
-          { label: '🗺️ Geography',            variant: 'apricot' },
-          { label: '🎨 Nature Journaling',    variant: 'wine'    },
-          { label: '🔍 Self-Directed Research',variant: 'vanilla' },
+          { label: '🧬 Biology',               variant: 'coral'   },
+          { label: '🌿 Ecology',               variant: 'sage'    },
+          { label: '🗺️ Geography',             variant: 'apricot' },
+          { label: '🎨 Nature Journaling',     variant: 'wine'    },
+          { label: '🔍 Self-Directed Research', variant: 'vanilla' },
         ],
         narrative: 'Students engaged in field-based science study at the Gulf Coast Zoo, demonstrating genuine curiosity and strong observational skills across multiple disciplines. Nora developed scientific documentation skills through nature journaling, while Eli demonstrated intrinsic motivation by independently researching reptilian thermoregulation following the visit.',
         hours: 2,

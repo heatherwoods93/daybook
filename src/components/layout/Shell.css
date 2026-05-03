@@ -19,3 +19,9 @@
   overflow: hidden;
   min-width: 0; /* prevents flex blowout */
 }
+
+.shell__content {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0; /* required for flex children to scroll correctly */
+}
