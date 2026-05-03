@@ -1,19 +1,23 @@
 // src/components/layout/ConversationalInput.jsx
 // Persistent AI input bar — lives at the bottom of every screen.
-// The parent tells it what happened; it confirms what it understood.
+// The parent tells it what happened; it confirms and offers to log it.
 
 import { useState, useRef } from 'react'
 import './ConversationalInput.css'
 import { useApp } from '../../context/AppContext'
+import { CHILDREN } from '../../data/children'
 
 const VALID_SCREENS = ['today', 'journal', 'planner', 'subjects', 'attendance', 'portfolio']
-
+const TAG_VARIANTS  = ['coral', 'sage', 'apricot', 'wine', 'vanilla']
 
 export default function ConversationalInput() {
-  const { setActiveScreen } = useApp()
-  const [text, setText] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [response, setResponse] = useState(null)
+  const { setActiveScreen, addJournalEntry } = useApp()
+  const [text, setText]                       = useState('')
+  const [submittedText, setSubmittedText]     = useState('')
+  const [loading, setLoading]                 = useState(false)
+  const [response, setResponse]               = useState(null)
+  const [addingToJournal, setAddingToJournal] = useState(false)
+  const [journalAdded, setJournalAdded]       = useState(false)
   const inputRef = useRef(null)
 
   async function handleSubmit(value) {
@@ -22,6 +26,9 @@ export default function ConversationalInput() {
 
     setLoading(true)
     setResponse(null)
+    setJournalAdded(false)
+    setSubmittedText(input)
+    setText('')
 
     try {
       const res = await fetch('/api/intent', {
@@ -29,7 +36,6 @@ export default function ConversationalInput() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: input }),
       })
-
       if (!res.ok) throw new Error('Function error')
       const parsed = await res.json()
 
@@ -44,20 +50,49 @@ export default function ConversationalInput() {
       setResponse({
         confirmation: "I couldn't connect just now. You can keep logging and I'll sync when we're back.",
         actions: [],
-        suggestions: ['Open journal', 'View today', 'Check attendance'],
       })
     } finally {
       setLoading(false)
-      setText('')
     }
   }
 
-  function handleSuggestion(suggestion) {
-    handleSubmit(suggestion)
+  async function handleAddToJournal() {
+    setAddingToJournal(true)
+    try {
+      const res = await fetch('/api/find-learning', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: submittedText }),
+      })
+      if (!res.ok) throw new Error()
+      const parsed = await res.json()
+
+      const tags = parsed.subjects.map((label, i) => ({
+        label: `${parsed.emojis[i] ?? '📚'} ${label}`,
+        variant: TAG_VARIANTS[i % TAG_VARIANTS.length],
+      }))
+
+      addJournalEntry({
+        id:       `je-${Date.now()}`,
+        date:     new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }),
+        childIds: CHILDREN.map(c => c.id),
+        body:     parsed.narrative,
+        tags,
+      })
+
+      setJournalAdded(true)
+      setActiveScreen('journal')
+
+    } catch {
+      // leave button available so parent can retry
+    } finally {
+      setAddingToJournal(false)
+    }
   }
 
   function dismiss() {
     setResponse(null)
+    setJournalAdded(false)
   }
 
   function handleKeyDown(e) {
@@ -76,19 +111,20 @@ export default function ConversationalInput() {
             <button className="conv-input__dismiss" onClick={dismiss} aria-label="Dismiss">✕</button>
           </div>
 
-          {response.suggestions?.length > 0 && (
-            <div className="conv-input__suggestions">
-              {response.suggestions.map(s => (
-                <button
-                  key={s}
-                  className="chip chip--light"
-                  onClick={() => handleSuggestion(s)}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-          )}
+          <div className="conv-input__actions">
+            <button
+              className="button button--ghost button--sm"
+              onClick={handleAddToJournal}
+              disabled={addingToJournal || journalAdded}
+            >
+              {addingToJournal
+                ? <><span className="spinner" /> Adding…</>
+                : journalAdded
+                ? '✓ Added to journal'
+                : '+ Add to journal'
+              }
+            </button>
+          </div>
         </div>
       )}
 

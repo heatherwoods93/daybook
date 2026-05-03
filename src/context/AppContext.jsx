@@ -5,6 +5,7 @@
 
 import React, { createContext, useContext, useState } from 'react'
 import { CHILDREN } from '../data/children'
+import { JOURNAL_ENTRIES } from '../data/entries'
 
 // ── Context shape ──────────────────────────────────────────────
 const AppContext = createContext(null)
@@ -20,12 +21,21 @@ export function AppProvider({ children }) {
   // Derive the full active child object from the id
   const activeChild = CHILDREN.find(c => c.id === activeChildId) ?? CHILDREN[0]
 
+  // Journal entries — seeded from flat data, updated by AI logging
+  const [journalEntries, setJournalEntries] = useState(JOURNAL_ENTRIES)
+
+  function addJournalEntry(entry) {
+    setJournalEntries(prev => [entry, ...prev])
+  }
+
   const value = {
     activeScreen,
     setActiveScreen,
     activeChildId,
     setActiveChildId,
     activeChild,
+    journalEntries,
+    addJournalEntry,
   }
 
   // Note: using `children` as the prop name clashes with our CHILDREN data
