@@ -26,13 +26,15 @@ Open http://localhost:5173
 
 ---
 
-## The Docs That Matter
+## System Guidance (Do Not Confuse With Code Structure)
 
-Read these before making significant changes:
+These files define product behavior and philosophy:
 
-- **PRODUCT.md** — what Daybook is, the philosophy, the build order
-- **VOICE.md** — how every string in the app should sound
-- **DECISIONS.md** — why we made specific choices (before you change them)
+- PRODUCT.md — what Daybook is (product philosophy & scope)
+- VOICE.md — how Daybook sounds in UI text
+- DECISIONS.md — historical reasoning behind choices
+
+Note: These are not code instructions. They define constraints, not implementation.
 
 ---
 

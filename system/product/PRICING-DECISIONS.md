@@ -7,6 +7,74 @@ It does NOT define AI behavior or system logic.
 
 ---
 
+## AI Cost & Usage Strategy
+
+### Decision: AI is not required for core functionality
+Daybook must remain fully usable without AI.
+
+Logging, subjects, projects, and planning must work with zero API usage.
+
+AI enhances the experience — it does not enable it.
+
+---
+
+### Decision: AI is used for interpretation, not capture
+AI is not used when logging activities.
+
+Instead, AI is used to:
+- summarize activity over time
+- identify patterns
+- generate journal entries
+- assist with portfolio creation
+
+This ensures:
+- faster interactions
+- lower cost
+- more accurate context
+
+---
+
+### Decision: AI runs in batches, not constantly
+AI is triggered:
+- on demand (e.g., "Find the learning")
+- or periodically (weekly reflection)
+
+AI is not called on every user action.
+
+---
+
+### Decision: Model usage is tiered
+
+**Haiku (default)**
+- simple summaries
+- short journal entries
+- low-cost transformations
+
+**Sonnet (premium / Plus)**
+- weekly/monthly reflections
+- unschooling interpretation
+- cross-domain insights
+- portfolio-ready writing
+
+---
+
+### Decision: Paid features justify AI cost
+
+Free tier includes:
+- full activity logging
+- subjects and planning
+- manual journal use
+
+Paid tier includes:
+- AI-powered reflection
+- "Find the learning"
+- portfolio generation
+- deeper insights
+
+The free tier must stand on its own. AI is an enhancement, not a gate.
+
+---
+
 ## Product
 
 ### Decision: Unlimited children on free tier, always
@@ -32,15 +100,6 @@ mean: "try our zero-pressure app — but the part that makes it
 zero-pressure costs $8/month." That's a contradiction. The free tier AI
 handles daily use. Plus unlocks the output layer (transcripts, exports,
 storage, integrations) — the accumulated value over time.
-
-### Decision: No notification defaults — opt-in only
-**Date:** Philosophy phase
-**Why:** The target audience includes a high proportion of neurodivergent
-parents and parents of neurodivergent kids. Unsolicited notifications,
-even friendly ones, can trigger avoidance in people with PDA and ADHD.
-Daybook asks during onboarding whether the parent wants optional offers
-(never called notifications). Default is off. Even when on, offers are
-worded as offers — never reminders, never demands.
 
 ### Decision: Military discount is 40% off Plus, always
 **Date:** Business model phase

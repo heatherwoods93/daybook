@@ -42,6 +42,69 @@ logged, tagged, tracked, and filed.
 
 ---
 
+## The Data Model (How Daybook Thinks)
+
+Daybook separates what happened from what it means.
+
+### Activity Log (source of truth)
+The Activity Log is a simple, chronological record of what happened.
+It is fast to add to, requires no structure, and never changes meaning.
+
+- "watched shark documentary"
+- "worked on math lesson 5"
+- "built a hotel in minecraft"
+
+Entries are not interpreted at this stage. They are just recorded.
+
+---
+
+### Learning Journal (interpretation layer)
+The Learning Journal reflects on activity over time.
+
+It is not written entry-by-entry. Instead, it is generated from groups
+of activity (weekly, monthly, or on demand).
+
+Its role is to:
+- identify patterns
+- surface learning across subjects
+- translate messy real life into meaningful summaries
+
+The Journal never overwrites the Activity Log. It interprets it.
+
+---
+
+### Projects (threads of attention)
+Projects represent ongoing areas of focus.
+
+They can be:
+- intentional (created by the parent)
+- emergent (suggested based on repeated activity)
+
+Once created, all projects behave the same.
+
+Projects are not containers for data — they are lenses over activity.
+
+---
+
+### Portfolio (curated meaning)
+The Portfolio is where the parent chooses what matters most.
+
+- selected highlights
+- finished work
+- meaningful moments
+
+Nothing is automatically added. The parent remains in control.
+
+---
+
+### Core Principle
+
+Capture now. Understand later.
+
+Daybook removes pressure in the moment and provides meaning when the parent is ready.
+
+---
+
 ## The Three Layers of Interaction
 
 Every interaction in Daybook belongs to one of three layers. Each layer is
