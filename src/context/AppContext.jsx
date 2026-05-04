@@ -7,9 +7,37 @@ import React, { createContext, useContext, useState } from 'react'
 import { CHILDREN } from '../data/children'
 import { JOURNAL_ENTRIES } from '../data/entries'
 import { SUBJECTS_BY_CHILD } from '../data/subjects'
+import { tagActivity } from '../utils/tagActivity'
 
 // ── Context shape ──────────────────────────────────────────────
 const AppContext = createContext(null)
+
+const SEEDED_ACTIVITY_EVENTS = [
+  {
+    id: 'activity-1',
+    text: 'watched shark documentary',
+    createdAt: '2025-05-02T15:30:00.000Z',
+    childId: CHILDREN[0].id,
+    source: 'manual',
+    tags: tagActivity('watched shark documentary'),
+  },
+  {
+    id: 'activity-2',
+    text: 'Khan Academy geometry lesson logged',
+    createdAt: '2025-05-02T14:15:00.000Z',
+    childId: CHILDREN[0].id,
+    source: 'manual',
+    tags: tagActivity('Khan Academy geometry lesson logged'),
+  },
+  {
+    id: 'activity-3',
+    text: 'read two chapters independently',
+    createdAt: '2025-05-02T11:00:00.000Z',
+    childId: CHILDREN[0].id,
+    source: 'manual',
+    tags: tagActivity('read two chapters independently'),
+  },
+]
 
 // ── Provider ───────────────────────────────────────────────────
 export function AppProvider({ children }) {
@@ -33,6 +61,37 @@ export function AppProvider({ children }) {
 
   function addJournalEntry(entry) {
     setJournalEntries(prev => [entry, ...prev])
+  }
+
+  // Activity Log — source of truth for what happened.
+  const [activityEvents, setActivityEvents] = useState(SEEDED_ACTIVITY_EVENTS)
+
+  function addActivityEvent(text, options = {}) {
+    const trimmed = String(text ?? '').trim()
+    if (!trimmed) return null
+
+    const event = {
+      id: `activity-${Date.now()}`,
+      text: trimmed,
+      createdAt: new Date().toISOString(),
+      childId: options.childId ?? activeChildId,
+      source: options.source ?? 'manual',
+      tags: tagActivity(trimmed),
+    }
+
+    setActivityEvents(prev => [event, ...prev])
+    return event
+  }
+
+  function updateActivityEvent(eventId, text) {
+    const trimmed = String(text ?? '').trim()
+    if (!trimmed) return
+
+    setActivityEvents(prev => prev.map(event =>
+      event.id === eventId
+        ? { ...event, text: trimmed, tags: tagActivity(trimmed) }
+        : event
+    ))
   }
 
   // Subjects — keyed by child id, done state updated by check-offs
@@ -69,6 +128,9 @@ export function AppProvider({ children }) {
     activeChildId,
     setActiveChildId,
     activeChild,
+    activityEvents,
+    addActivityEvent,
+    updateActivityEvent,
     journalEntries,
     addJournalEntry,
     subjectsByChild,

@@ -7,6 +7,7 @@
 // The global ConversationalInput remains the single capture surface.
 
 import './Today.css'
+import { useState } from 'react'
 import { useApp } from '../../../context/AppContext'
 import AttendanceWidget from './AttendanceWidget'
 
@@ -37,24 +38,6 @@ const PROJECT_SUGGESTIONS = [
   },
 ]
 
-const RECENT_ACTIVITY = [
-  {
-    id: 'act-1',
-    text: 'watched shark documentary',
-    meta: 'Science · video',
-  },
-  {
-    id: 'act-2',
-    text: 'Khan Academy geometry lesson logged',
-    meta: 'Math · curriculum',
-  },
-  {
-    id: 'act-3',
-    text: 'read two chapters independently',
-    meta: 'Reading',
-  },
-]
-
 function getSubjectLabel(subject) {
   return subject.area ?? subject.category ?? subject.name ?? 'Learning area'
 }
@@ -71,9 +54,80 @@ function getLessonLabel(subject) {
   return subject.lesson ?? subject.currentLesson ?? subject.lessonTitle ?? subject.nextLesson ?? 'Log today\'s work'
 }
 
+function formatActivityTime(createdAt) {
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(new Date(createdAt))
+}
+
+function ActivityLogItem({ activity, onSave }) {
+  const [isEditing, setIsEditing] = useState(false)
+  const [draft, setDraft] = useState(activity.text)
+  const visibleTags = activity.tags.slice(0, 3)
+
+  function handleCancel() {
+    setDraft(activity.text)
+    setIsEditing(false)
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault()
+    const trimmed = draft.trim()
+    if (!trimmed) return
+
+    onSave(activity.id, trimmed)
+    setIsEditing(false)
+  }
+
+  return (
+    <article className="activity-item">
+      {isEditing ? (
+        <form className="activity-item__edit" onSubmit={handleSubmit}>
+          <input
+            className="input activity-item__input"
+            value={draft}
+            onChange={e => setDraft(e.target.value)}
+            autoFocus
+          />
+          <div className="activity-item__actions">
+            <button className="button button--primary button--sm" type="submit">Save</button>
+            <button className="button button--ghost button--sm" type="button" onClick={handleCancel}>Cancel</button>
+          </div>
+        </form>
+      ) : (
+        <>
+          <div className="activity-item__main">
+            <div>
+              <p>{activity.text}</p>
+              <span>{formatActivityTime(activity.createdAt)}</span>
+            </div>
+            <button className="button button--ghost button--sm" onClick={() => setIsEditing(true)}>
+              Edit
+            </button>
+          </div>
+
+          {visibleTags.length > 0 && (
+            <div className="activity-item__tags" aria-label="Suggested tags">
+              {visibleTags.map(tag => (
+                <span key={tag.id} className="activity-tag">{tag.label}</span>
+              ))}
+            </div>
+          )}
+        </>
+      )}
+    </article>
+  )
+}
+
 export default function Today() {
-  const { activeChild, subjectsByChild, toggleSubject } = useApp()
+  const { activeChild, activityEvents, subjectsByChild, toggleSubject, updateActivityEvent } = useApp()
   const subjects = subjectsByChild[activeChild.id] ?? []
+  const recentActivities = activityEvents
+    .filter(activity => activity.childId === activeChild.id)
+    .slice(0, 6)
 
   function handleLogCurriculum(subjectId) {
     // Temporary bridge to existing seed-state behavior.
@@ -209,12 +263,19 @@ export default function Today() {
           </div>
 
           <div className="activity-list">
-            {RECENT_ACTIVITY.map(activity => (
-              <article key={activity.id} className="activity-item">
-                <p>{activity.text}</p>
-                <span>{activity.meta}</span>
-              </article>
-            ))}
+            {recentActivities.length > 0 ? (
+              recentActivities.map(activity => (
+                <ActivityLogItem
+                  key={activity.id}
+                  activity={activity}
+                  onSave={updateActivityEvent}
+                />
+              ))
+            ) : (
+              <p className="activity-list__empty">
+                Activity you log from the bar below will gather here.
+              </p>
+            )}
           </div>
         </div>
 

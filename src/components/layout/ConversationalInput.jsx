@@ -1,62 +1,39 @@
 // src/components/layout/ConversationalInput.jsx
-// Persistent AI input bar — lives at the bottom of every screen.
-// The parent tells it what happened; it confirms and offers to log it.
+// Persistent input bar. The parent tells Daybook what happened;
+// the Activity Log is updated immediately, without AI.
 
 import { useState, useRef } from 'react'
 import './ConversationalInput.css'
 import { useApp } from '../../context/AppContext'
 import { CHILDREN } from '../../data/children'
 
-const VALID_SCREENS = ['today', 'journal', 'planner', 'subjects', 'attendance', 'portfolio']
-const TAG_VARIANTS  = ['coral', 'sage', 'apricot', 'wine', 'vanilla']
+const TAG_VARIANTS = ['coral', 'sage', 'apricot', 'wine', 'vanilla']
 
 export default function ConversationalInput() {
-  const { setActiveScreen, addJournalEntry, checkSubject, activeChildId } = useApp()
-  const [text, setText]                       = useState('')
-  const [submittedText, setSubmittedText]     = useState('')
-  const [loading, setLoading]                 = useState(false)
-  const [response, setResponse]               = useState(null)
+  const { setActiveScreen, addJournalEntry, addActivityEvent, activeChildId } = useApp()
+  const [text, setText] = useState('')
+  const [submittedText, setSubmittedText] = useState('')
+  const [response, setResponse] = useState(null)
   const [addingToJournal, setAddingToJournal] = useState(false)
-  const [journalAdded, setJournalAdded]       = useState(false)
+  const [journalAdded, setJournalAdded] = useState(false)
   const inputRef = useRef(null)
 
-  async function handleSubmit(value) {
+  function handleSubmit(value) {
     const input = (value ?? text).trim()
-    if (!input || loading) return
+    if (!input) return
 
-    setLoading(true)
-    setResponse(null)
-    setJournalAdded(false)
+    const event = addActivityEvent(input, {
+      childId: activeChildId,
+      source: 'manual',
+    })
+
     setSubmittedText(input)
     setText('')
-
-    try {
-      const res = await fetch('/api/intent', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: input }),
-      })
-      if (!res.ok) throw new Error('Function error')
-      const parsed = await res.json()
-
-      parsed.actions?.forEach(action => {
-        if (action.type === 'navigate' && VALID_SCREENS.includes(action.screen)) {
-          setActiveScreen(action.screen)
-        }
-        if (action.type === 'check_subject') {
-          action.subjects?.forEach(name => checkSubject(activeChildId, name))
-        }
-      })
-      setResponse(parsed)
-
-    } catch {
-      setResponse({
-        confirmation: "I couldn't connect just now. You can keep logging and I'll sync when we're back.",
-        actions: [],
-      })
-    } finally {
-      setLoading(false)
-    }
+    setJournalAdded(false)
+    setResponse({
+      confirmation: 'Logged.',
+      event,
+    })
   }
 
   async function handleAddToJournal() {
@@ -71,24 +48,23 @@ export default function ConversationalInput() {
       const parsed = await res.json()
 
       const tags = parsed.subjects.map((label, i) => ({
-        label: `${parsed.emojis[i] ?? '📚'} ${label}`,
+        label: `${parsed.emojis[i] ?? 'Learning'} ${label}`,
         variant: TAG_VARIANTS[i % TAG_VARIANTS.length],
       }))
 
       addJournalEntry({
-        id:       `je-${Date.now()}`,
-        date:     new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }),
+        id: `je-${Date.now()}`,
+        date: new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }),
         childIds: CHILDREN.map(c => c.id),
-        title:    parsed.title,
-        body:     parsed.narrative,
+        title: parsed.title,
+        body: parsed.narrative,
         tags,
       })
 
       setJournalAdded(true)
       setActiveScreen('journal')
-
     } catch {
-      // leave button available so parent can retry
+      // Leave the button available so the parent can retry.
     } finally {
       setAddingToJournal(false)
     }
@@ -112,7 +88,7 @@ export default function ConversationalInput() {
         <div className="conv-input__response">
           <div className="conv-input__response-header">
             <p className="conv-input__confirmation">{response.confirmation}</p>
-            <button className="conv-input__dismiss" onClick={dismiss} aria-label="Dismiss">✕</button>
+            <button className="conv-input__dismiss" onClick={dismiss} aria-label="Dismiss">x</button>
           </div>
 
           <div className="conv-input__actions">
@@ -122,9 +98,9 @@ export default function ConversationalInput() {
               disabled={addingToJournal || journalAdded}
             >
               {addingToJournal
-                ? <><span className="spinner" /> Adding…</>
+                ? <><span className="spinner" /> Adding...</>
                 : journalAdded
-                ? '✓ Added to journal'
+                ? 'Added to journal'
                 : '+ Add to journal'
               }
             </button>
@@ -136,22 +112,18 @@ export default function ConversationalInput() {
         <input
           ref={inputRef}
           className="input conv-input__field"
-          placeholder="We hyperfocused all day on sharks..."
+          placeholder="we hyperfocused on sharks all week"
           value={text}
           onChange={e => setText(e.target.value)}
           onKeyDown={handleKeyDown}
-          disabled={loading}
         />
         <button
           className="button button--primary conv-input__submit"
           onClick={() => handleSubmit()}
-          disabled={loading || !text.trim()}
-          aria-label="Send"
+          disabled={!text.trim()}
+          aria-label="Log activity"
         >
-          {loading
-            ? <span className="spinner" />
-            : <span className="conv-input__arrow">↵</span>
-          }
+          <span className="conv-input__arrow">+</span>
         </button>
       </div>
     </div>
