@@ -136,7 +136,7 @@ export default function ConversationalInput() {
         <input
           ref={inputRef}
           className="input conv-input__field"
-          placeholder="we read for an hour and did some math..."
+          placeholder="We hyperfocused all day on sharks..."
           value={text}
           onChange={e => setText(e.target.value)}
           onKeyDown={handleKeyDown}

@@ -25,10 +25,3 @@
   overflow-y: auto;
   min-height: 0; /* required for flex children to scroll correctly */
 }
-
-/* Mobile: hide sidebar */
-@media (max-width: 767px) {
-  .sidebar {
-    display: none;
-  }
-}

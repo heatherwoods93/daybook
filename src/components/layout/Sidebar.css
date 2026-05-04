@@ -11,6 +11,13 @@
   flex-shrink: 0;
 }
 
+/* Mobile: hide sidebar */
+@media (max-width: 767px) {
+  .sidebar {
+    display: none;
+  }
+}
+
 /* Decorative background rings — purely cosmetic */
 .sidebar::before,
 .sidebar::after {

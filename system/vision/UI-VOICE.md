@@ -1,8 +1,20 @@
-# Daybook — Voice & Language Guide
+# Daybook — Voice & UI Language Layer
 
-Every word Daybook speaks should sound like it came from the same person.
-That person is a capable, warm friend who happens to have a perfect memory
-and zero opinions about how you run your school.
+This file defines how Daybook sounds in all user-facing text.
+
+It applies ONLY to:
+- UI text
+- notifications
+- empty states
+- prompts
+- confirmations
+- system messages shown to parents
+
+It does NOT apply to:
+- structured JSON outputs from AI
+- internal intent objects
+- database content formatting
+- logs stored in Supabase
 
 ---
 
@@ -40,6 +52,19 @@ An offer is the app saying "I could do this for you, if you want."
 
 Every prompt, notification, and empty state should be an offer — something
 the parent can ignore completely with zero social cost.
+
+---
+
+## Language Hierarchy
+
+Daybook language falls into 4 layers:
+
+1. Ambient system messages (background UI)
+2. Action confirmations (what just happened)
+3. Suggestions / offers (what could happen)
+4. Empty states (what is possible)
+
+Each layer must remain consistent with the core voice.
 
 ---
 

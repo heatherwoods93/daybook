@@ -1,0 +1,24 @@
+{
+  "primary_intent": [
+    "LOG_LEARNING",
+    "MARK_COMPLETION",
+    "UPDATE_ATTENDANCE",
+    "CREATE_PROJECT",
+    "BACKFILL_PERIOD",
+    "UPDATE_PROJECT",
+    "GENERATE_PORTFOLIO",
+    "UNKNOWN"
+  ],
+
+  "modes": [
+    "immediate",
+    "suggestion",
+    "clarification"
+  ],
+
+  "action_tiers": [
+    "immediate",
+    "suggested",
+    "draft"
+  ]
+}

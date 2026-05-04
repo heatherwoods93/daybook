@@ -13,6 +13,19 @@ Daybook's job is to handle the record-keeping so they can focus on that.
 
 ---
 
+## System Boundaries
+
+Daybook is:
+- a homeschool record assistant
+- an AI-assisted documentation system
+
+Daybook is NOT:
+- a productivity tracker
+- a motivational system
+- a performance monitoring tool
+
+---
+
 ## The Core Insight
 
 Homeschool parents don't need to be motivated to care about their children's

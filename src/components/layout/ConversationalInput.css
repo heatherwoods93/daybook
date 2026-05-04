@@ -86,7 +86,7 @@
 }
 
 .conv-input__field::placeholder {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   opacity: 0.8;
 }
 
