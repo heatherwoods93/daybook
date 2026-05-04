@@ -1,29 +1,29 @@
 // src/components/screens/Subjects/Subjects.jsx
 // Subject list and detail view.
-// Uses a local selectedSubject state to toggle between
-// the grid and detail — this will become proper routing later.
+// If activeSubjectId is set in context (e.g. from SubjectCard tap),
+// show that subject's detail view directly.
 
-import { useState } from 'react'
 import './Subjects.css'
 import { useApp } from '../../../context/AppContext'
 import { SUBJECTS_BY_CHILD, LESSONS_BY_SUBJECT } from '../../../data/subjects'
 import SubjectDetail from './SubjectDetail'
 
 export default function Subjects() {
-  const { activeChild } = useApp()
+  const { activeChild, activeSubjectId, setActiveSubjectId } = useApp()
   const subjects = SUBJECTS_BY_CHILD[activeChild.id] ?? []
 
-  // null = grid view, subjectId string = detail view
-  const [selectedId, setSelectedId] = useState(null)
+  function handleBack() {
+    setActiveSubjectId(null)
+  }
 
-  if (selectedId) {
-    const subject = subjects.find(s => s.id === selectedId)
-    const lessons = LESSONS_BY_SUBJECT[selectedId] ?? []
+  if (activeSubjectId) {
+    const subject = subjects.find(s => s.id === activeSubjectId)
+    const lessons = LESSONS_BY_SUBJECT[activeSubjectId] ?? []
     return (
       <SubjectDetail
         subject={subject}
         lessons={lessons}
-        onBack={() => setSelectedId(null)}
+        onBack={handleBack}
       />
     )
   }
@@ -39,7 +39,7 @@ export default function Subjects() {
           <div
             key={subject.id}
             className="card card--interactive"
-            onClick={() => setSelectedId(subject.id)}
+            onClick={() => setActiveSubjectId(subject.id)}
           >
             <div
               className="card__stripe"
@@ -63,10 +63,10 @@ export default function Subjects() {
           </div>
         ))}
 
-        {/* Add subject placeholder */}
+        {/* Log learning placeholder */}
         <div className="card card--dashed" style={{ minHeight: 160 }}>
           <span style={{ fontSize: 24, opacity: 0.3 }}>＋</span>
-          <span className="text-sm text-muted weight-bold">Add subject</span>
+          <span className="text-sm text-muted weight-bold">Log learning</span>
         </div>
       </div>
     </main>

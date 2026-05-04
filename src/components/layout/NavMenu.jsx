@@ -25,7 +25,12 @@ const NAV_GROUPS = [
 ]
 
 export default function NavMenu() {
-  const { activeScreen, setActiveScreen } = useApp()
+  const { activeScreen, setActiveScreen, setActiveSubjectId } = useApp()
+
+  function navigate(screen) {
+    setActiveSubjectId(null)
+    setActiveScreen(screen)
+  }
 
   return (
     <nav className="nav-menu">
@@ -37,7 +42,7 @@ export default function NavMenu() {
             <button
               key={item.id}
               className={`nav-menu__btn ${activeScreen === item.id ? 'nav-menu__btn--active' : ''}`}
-              onClick={() => setActiveScreen(item.id)}
+              onClick={() => navigate(item.id)}
             >
               <span className="nav-menu__icon">{item.icon}</span>
               {item.label}

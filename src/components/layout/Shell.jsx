@@ -1,10 +1,13 @@
 // src/components/layout/Shell.jsx
 // The outermost layout wrapper.
-// Renders sidebar on the left and main content area on the right.
+// Desktop: sidebar left + main content right.
+// Mobile: TopBar + content + ConversationalInput + BottomNav.
 
 import './Shell.css'
 import Sidebar from './Sidebar'
 import TopBar from './TopBar'
+import BottomNav from './BottomNav'
+import Drawer from './Drawer'
 import ConversationalInput from './ConversationalInput'
 import { useApp } from '../../context/AppContext'
 
@@ -50,7 +53,10 @@ export default function Shell() {
           <ActiveScreen />
         </div>
         <ConversationalInput />
+        <BottomNav />
       </div>
+
+      <Drawer />
     </div>
   )
 }

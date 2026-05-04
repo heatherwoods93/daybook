@@ -11,6 +11,7 @@
   min-height: var(--topbar-height);
 }
 
+/* Desktop elements */
 .topbar__left {
   /* title + subtitle stacked */
 }
@@ -34,4 +35,62 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+}
+
+/* Mobile elements — hidden on desktop */
+.topbar__wordmark {
+  display: none;
+  font-family: var(--font-brand);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-black);
+  font-style: italic;
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-tight);
+}
+
+.topbar__avatars {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.topbar__avatar-btn {
+  background: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  padding: 2px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.topbar__avatar-btn--active {
+  border-color: var(--color-coral);
+}
+
+/* Mobile overrides */
+@media (max-width: 767px) {
+  .topbar {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .topbar__left,
+  .topbar__actions {
+    display: none;
+  }
+
+  .topbar__wordmark {
+    display: block;
+  }
+
+  .topbar__avatars {
+    display: flex;
+  }
+}
+
+/* topbar-specific avatar size (larger than global .avatar--sm) */
+.topbar__avatar {
+  width: 28px;
+  height: 28px;
+  font-size: var(--text-xs);
 }

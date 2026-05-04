@@ -148,6 +148,12 @@
   color: var(--text-secondary);
 }
 
+.badge--done {
+  background: var(--color-sage-pale);
+  color: var(--tag-sage-text);
+  border: 1.5px solid var(--tag-sage-border);
+}
+
 
 /* -----------------------------------------------------------
    CARD

@@ -16,6 +16,12 @@ export function AppProvider({ children }) {
   // Which screen is currently visible
   const [activeScreen, setActiveScreen] = useState('today')
 
+  // Mobile drawer open/closed
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
+  // Subject to show in detail view (null = grid view)
+  const [activeSubjectId, setActiveSubjectId] = useState(null)
+
   // Which child's data is being viewed
   const [activeChildId, setActiveChildId] = useState(CHILDREN[0].id)
 
@@ -56,6 +62,10 @@ export function AppProvider({ children }) {
   const value = {
     activeScreen,
     setActiveScreen,
+    drawerOpen,
+    setDrawerOpen,
+    activeSubjectId,
+    setActiveSubjectId,
     activeChildId,
     setActiveChildId,
     activeChild,

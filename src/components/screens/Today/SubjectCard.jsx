@@ -1,56 +1,46 @@
 // src/components/screens/Today/SubjectCard.jsx
-// A single subject card on the Today screen.
-// Props:
-//   subject   — subject data object from subjects.js
-//   onToggleDone — callback to flip the done state
+// Subject card on the Today screen.
+// Header tap → SubjectDetail. Lesson checkbox marks subject done.
 
+import './SubjectCard.css'
 import { useApp } from '../../../context/AppContext'
 
 export default function SubjectCard({ subject, onToggleDone }) {
-  const { setActiveScreen } = useApp()
+  const { setActiveScreen, setActiveSubjectId } = useApp()
 
-  // Build the progress label
-  const progressLabel = subject.progressLabel
-    ?? (subject.totalLessons
-      ? `${subject.completedLessons} / ${subject.totalLessons} ${subject.unit ?? 'lessons'}`
-      : null)
+  function openDetail(e) {
+    e.stopPropagation()
+    setActiveSubjectId(subject.id)
+    setActiveScreen('subjects')
+  }
 
   return (
-    <div
-      className={`card card--interactive ${subject.done ? 'card--done' : ''}`}
-      onClick={() => setActiveScreen('subjects')}
-    >
-      {/* Coloured stripe — color comes from CSS variable */}
-      <div
-        className="card__stripe"
-        style={{ background: `var(${subject.colorVar})` }}
-      />
+    <div className={`subject-card ${subject.done ? 'subject-card--done' : ''}`}>
+      <div className="card__stripe" style={{ background: `var(${subject.colorVar})` }} />
 
-      <span style={{ fontSize: 22, display: 'block', marginBottom: 10 }}>
-        {subject.emoji}
-      </span>
-
-      <h3 className="heading-sm" style={{ marginBottom: 3 }}>
-        {subject.name}
-      </h3>
-
-      <p className="text-sm text-muted" style={{ lineHeight: 'var(--leading-snug)', marginBottom: 12 }}>
-        {subject.currentLesson}
-      </p>
-
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        {progressLabel && (
-          <span className="text-xs text-muted">{progressLabel}</span>
+      {/* Header — tap to open SubjectDetail */}
+      <button className="subject-card__header" onClick={openDetail}>
+        <span className="subject-card__emoji">{subject.emoji}</span>
+        <h3 className="subject-card__name">{subject.name}</h3>
+        {subject.done && (
+          <span className="badge badge--done subject-card__badge">Done</span>
         )}
+      </button>
 
-        <button
-          className={`check-button ${subject.done ? 'check-button--checked' : ''}`}
-          onClick={e => { e.stopPropagation(); onToggleDone() }}
-          aria-label={subject.done ? 'Mark incomplete' : 'Mark complete'}
-        >
-          {subject.done ? '✓' : ''}
-        </button>
-      </div>
+      {/* Lesson checkbox */}
+      {subject.currentLesson ? (
+        <label className="subject-card__lesson">
+          <input
+            type="checkbox"
+            className="subject-card__checkbox"
+            checked={subject.done}
+            onChange={onToggleDone}
+          />
+          <span className="subject-card__lesson-text">{subject.currentLesson}</span>
+        </label>
+      ) : (
+        <p className="subject-card__empty">Nothing planned</p>
+      )}
     </div>
   )
 }
