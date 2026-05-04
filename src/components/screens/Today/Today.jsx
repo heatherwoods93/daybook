@@ -1,80 +1,225 @@
 // src/components/screens/Today/Today.jsx
-// The home / dashboard screen.
-// Composed from small, focused sub-components.
+// Home / Today screen.
+// This version shifts Today away from checklist/progress pressure and toward:
+//   - active learning threads (Projects)
+//   - curriculum position (Learning Areas)
+//   - a calm activity feed (what happened)
+// The global ConversationalInput remains the single capture surface.
 
 import './Today.css'
 import { useApp } from '../../../context/AppContext'
-import { TODAYS_SCHEDULE } from '../../../data/schedule'
-import SubjectCard from './SubjectCard'
-import ScheduleWidget from './ScheduleWidget'
 import AttendanceWidget from './AttendanceWidget'
+
+const PROJECTS = [
+  {
+    id: 'shark-research',
+    title: 'Shark Research Project',
+    status: 'active',
+    origin: 'started by you',
+    lastActive: '2 days ago',
+    recent: ['watched shark documentary', 'started shark facts page'],
+  },
+  {
+    id: 'fiction-writing',
+    title: 'Fiction Writing',
+    status: 'paused',
+    origin: 'long-running project',
+    lastActive: 'last week',
+    recent: ['drafted chapter notes'],
+  },
+]
+
+const PROJECT_SUGGESTIONS = [
+  {
+    id: 'minecraft-hotel',
+    title: 'Minecraft Hotel Build',
+    reason: 'based on recent building activity',
+  },
+]
+
+const RECENT_ACTIVITY = [
+  {
+    id: 'act-1',
+    text: 'watched shark documentary',
+    meta: 'Science · video',
+  },
+  {
+    id: 'act-2',
+    text: 'Khan Academy geometry lesson logged',
+    meta: 'Math · curriculum',
+  },
+  {
+    id: 'act-3',
+    text: 'read two chapters independently',
+    meta: 'Reading',
+  },
+]
+
+function getSubjectLabel(subject) {
+  return subject.area ?? subject.category ?? subject.name ?? 'Learning area'
+}
+
+function getCurriculumTitle(subject) {
+  return subject.curriculum ?? subject.program ?? subject.title ?? subject.name ?? 'Curriculum'
+}
+
+function getUnitLabel(subject) {
+  return subject.unit ?? subject.unitTitle ?? subject.currentUnit ?? null
+}
+
+function getLessonLabel(subject) {
+  return subject.lesson ?? subject.currentLesson ?? subject.lessonTitle ?? subject.nextLesson ?? 'Log today\'s work'
+}
 
 export default function Today() {
   const { activeChild, subjectsByChild, toggleSubject } = useApp()
   const subjects = subjectsByChild[activeChild.id] ?? []
 
-  function handleToggleDone(subjectId) {
+  function handleLogCurriculum(subjectId) {
+    // Temporary bridge to existing seed-state behavior.
+    // Later: replace this with addActivityEvent({ source: 'curriculum_card', subjectId }).
     toggleSubject(activeChild.id, subjectId)
   }
 
-  const doneCount  = subjects.filter(s => s.done).length
-  const totalCount = subjects.length
-  const progressPct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0
-
   return (
-    <main className="screen">
+    <main className="screen today-screen">
+      <section className="card card--dark home-banner" aria-labelledby="today-heading">
+        <div>
+          <p className="home-banner__eyebrow">Today</p>
+          <h1 id="today-heading" className="home-banner__title">Ready when you are.</h1>
+          <p className="home-banner__copy">
+            Projects, curriculum, and recent activity are gathered here. Add anything from the bar below when it happens.
+          </p>
+        </div>
 
-      {/* Greeting banner — progress bar lives inside */}
-      <div className="card card--dark greeting-banner">
-        <div className="greeting-banner__top">
+        <div className="home-banner__chips" aria-label="Current school context">
+          <span className="home-banner__chip">📅 Day B</span>
+          <span className="home-banner__chip">🌿 Week 32</span>
+        </div>
+      </section>
+
+      <section className="home-section" aria-labelledby="projects-heading">
+        <div className="home-section__header">
           <div>
-            <p className="greeting-banner__text">
-              Ready when you are.
-            </p>
-            <div className="greeting-banner__meta">
-              <span className="greeting-banner__meta-tag">📅 Day B Schedule</span>
-              <span className="greeting-banner__meta-tag">🌿 Week 32 of 36</span>
+            <p className="section-kicker">Ongoing</p>
+            <h2 id="projects-heading" className="home-section__title">Projects</h2>
+          </div>
+          <button className="button button--ghost button--sm">+ Add project</button>
+        </div>
+
+        <div className="projects-grid">
+          {PROJECTS.map(project => (
+            <article key={project.id} className={`project-card project-card--${project.status}`}>
+              <div className="project-card__header">
+                <div>
+                  <h3 className="project-card__title">{project.title}</h3>
+                  <p className="project-card__meta">{project.origin} · last active {project.lastActive}</p>
+                </div>
+                {project.status === 'paused' && (
+                  <span className="badge badge--outline">Paused</span>
+                )}
+              </div>
+
+              <ul className="project-card__recent" aria-label={`Recent activity for ${project.title}`}>
+                {project.recent.map(item => <li key={item}>{item}</li>)}
+              </ul>
+
+              <div className="project-card__actions">
+                <button className="button button--primary button--sm">Log</button>
+                <button className="button button--ghost button--sm">View</button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {PROJECT_SUGGESTIONS.length > 0 && (
+          <details className="project-suggestions">
+            <summary>Possible projects ({PROJECT_SUGGESTIONS.length})</summary>
+            <div className="project-suggestions__list">
+              {PROJECT_SUGGESTIONS.map(suggestion => (
+                <article key={suggestion.id} className="project-suggestion-card">
+                  <div>
+                    <h3>{suggestion.title}</h3>
+                    <p>{suggestion.reason}</p>
+                  </div>
+                  <div className="project-suggestion-card__actions">
+                    <button className="button button--ghost button--sm">Add</button>
+                    <button className="button button--ghost button--sm">Dismiss</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </details>
+        )}
+      </section>
+
+      <section className="home-section" aria-labelledby="learning-areas-heading">
+        <div className="home-section__header">
+          <div>
+            <p className="section-kicker">Curriculum</p>
+            <h2 id="learning-areas-heading" className="home-section__title">Learning Areas</h2>
+          </div>
+          <button className="button button--ghost button--sm">+ Add area</button>
+        </div>
+
+        <div className="learning-grid">
+          {subjects.map(subject => {
+            const area = getSubjectLabel(subject)
+            const curriculum = getCurriculumTitle(subject)
+            const unit = getUnitLabel(subject)
+            const lesson = getLessonLabel(subject)
+
+            return (
+              <article key={subject.id} className="learning-card">
+                <div className="learning-card__topline">
+                  <span className="learning-card__tag">{area}</span>
+                  {subject.done && <span className="badge badge--done">Logged</span>}
+                </div>
+
+                <h3 className="learning-card__title">{curriculum}</h3>
+                {unit && <p className="learning-card__unit">{unit}</p>}
+
+                <div className="learning-card__lesson">
+                  <span className="learning-card__lesson-label">Current lesson</span>
+                  <span className="learning-card__lesson-title">{lesson}</span>
+                </div>
+
+                <div className="learning-card__actions">
+                  <button
+                    className="button button--primary button--sm"
+                    onClick={() => handleLogCurriculum(subject.id)}
+                  >
+                    Log
+                  </button>
+                  <button className="button button--ghost button--sm">Adjust</button>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="home-section home-section--split" aria-labelledby="activity-heading">
+        <div className="activity-panel">
+          <div className="home-section__header home-section__header--compact">
+            <div>
+              <p className="section-kicker">Captured</p>
+              <h2 id="activity-heading" className="home-section__title">Activity Log</h2>
             </div>
           </div>
 
-          <div className="greeting-banner__stat">
-            <div className="greeting-banner__stat-num">{doneCount}</div>
-            <div className="greeting-banner__stat-label">done today</div>
+          <div className="activity-list">
+            {RECENT_ACTIVITY.map(activity => (
+              <article key={activity.id} className="activity-item">
+                <p>{activity.text}</p>
+                <span>{activity.meta}</span>
+              </article>
+            ))}
           </div>
         </div>
 
-        <div className="greeting-banner__progress">
-          <div className="greeting-banner__progress-track">
-            <div
-              className="greeting-banner__progress-fill"
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
-          <span className="greeting-banner__progress-label">
-            {doneCount} of {totalCount} subjects done
-          </span>
-        </div>
-      </div>
-
-      {/* Subjects */}
-      <div className="section-header">Today's Subjects</div>
-
-      <div className="subjects-grid">
-        {subjects.map(subject => (
-          <SubjectCard
-            key={subject.id}
-            subject={subject}
-            onToggleDone={() => handleToggleDone(subject.id)}
-          />
-        ))}
-      </div>
-
-      {/* Widgets row */}
-      <div className="widget-row">
-        <ScheduleWidget schedule={TODAYS_SCHEDULE} />
         <AttendanceWidget />
-      </div>
-
+      </section>
     </main>
   )
 }
