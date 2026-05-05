@@ -9,6 +9,8 @@
    CHILD SWITCHER
 ----------------------------------------------------------- */
 
+/*ANCHOR - Child switcher */
+
 .child-switcher {
   padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--border-sidebar);
@@ -79,6 +81,8 @@
 /* -----------------------------------------------------------
    NAV MENU
 ----------------------------------------------------------- */
+
+/*ANCHOR - Navigation menu */
 
 .nav-menu {
   padding: var(--space-3);

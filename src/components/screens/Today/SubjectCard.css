@@ -1,5 +1,7 @@
 /* src/components/screens/Today/SubjectCard.css */
 
+/*ANCHOR - Subject card shell */
+
 .subject-card {
   background: var(--surface-card);
   border-radius: var(--radius-md);
@@ -20,6 +22,8 @@
 }
 
 /* ── Header ── */
+/*ANCHOR - Subject card header */
+
 .subject-card__header {
   display: flex;
   align-items: center;
@@ -58,6 +62,8 @@
 }
 
 /* ── Lesson checkbox ── */
+/*ANCHOR - Subject card lesson row */
+
 .subject-card__lesson {
   display: flex;
   align-items: flex-start;
@@ -87,6 +93,8 @@
 }
 
 /* ── Empty state ── */
+/*ANCHOR - Subject card empty state */
+
 .subject-card__empty {
   font-family: var(--font-ui);
   font-size: var(--text-sm);

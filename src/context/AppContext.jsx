@@ -148,6 +148,10 @@ export function AppProvider({ children }) {
     ))
   }
 
+  function deleteActivityEvent(eventId) {
+    setActivityEvents(prev => prev.filter(event => event.id !== eventId))
+  }
+
   // Subjects — keyed by child id, done state updated by check-offs
   const [subjectsByChild, setSubjectsByChild] = useState(SUBJECTS_BY_CHILD)
 
@@ -186,6 +190,7 @@ export function AppProvider({ children }) {
     addActivityEvent,
     updateActivityEvent,
     dismissActivityTag,
+    deleteActivityEvent,
     journalEntries,
     addJournalEntry,
     subjectsByChild,

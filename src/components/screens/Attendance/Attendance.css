@@ -1,5 +1,7 @@
 /* src/components/screens/Attendance/Attendance.css */
 
+/*ANCHOR - Attendance stats */
+
 .attendance__stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -41,6 +43,8 @@
 }
 
 /* ── Legend ── */
+/*ANCHOR - Attendance legend */
+
 .attendance__legend {
   display: flex;
   gap: var(--space-5);
@@ -65,6 +69,8 @@
 }
 
 /* ── Calendar grid ── */
+/*ANCHOR - Attendance calendar */
+
 .attendance-calendar {
   display: grid;
   grid-template-columns: repeat(7, 1fr);

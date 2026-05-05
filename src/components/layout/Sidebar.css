@@ -1,5 +1,7 @@
 /* src/components/layout/Sidebar.css */
 
+/*ANCHOR - Sidebar container */
+
 .sidebar {
   width: var(--sidebar-width);
   min-width: var(--sidebar-width);
@@ -13,12 +15,15 @@
 
 /* Mobile: hide sidebar */
 @media (max-width: 767px) {
+
   .sidebar {
     display: none;
   }
 }
 
 /* Decorative background rings — purely cosmetic */
+/*ANCHOR - Sidebar decoration */
+
 .sidebar::before,
 .sidebar::after {
   content: '';
@@ -44,6 +49,8 @@
 }
 
 /* ── Logo area ── */
+/*ANCHOR - Sidebar logo */
+
 .sidebar__logo {
   padding: var(--space-5) var(--space-5) var(--space-4);
   border-bottom: 1px solid var(--border-sidebar);
@@ -88,6 +95,8 @@
 }
 
 /* ── Bottom add-child button ── */
+/*ANCHOR - Sidebar bottom actions */
+
 .sidebar__bottom {
   padding: var(--space-4) var(--space-4);
   border-top: 1px solid var(--border-sidebar);

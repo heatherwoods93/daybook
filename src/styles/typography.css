@@ -19,6 +19,8 @@ body {
    Applied via .font-brand class
 ----------------------------------------------------------- */
 
+/*ANCHOR - Brand font helpers */
+
 .font-brand {
   font-family: var(--font-brand);
   font-weight: var(--weight-black);
@@ -31,6 +33,8 @@ body {
    Applied via .font-display or specific heading classes
 ----------------------------------------------------------- */
 
+/*ANCHOR - Display font helpers */
+
 .font-display {
   font-family: var(--font-display);
 }
@@ -39,6 +43,8 @@ body {
    Heading scale — use these on semantic heading elements
    or apply the class when semantics differ from visual
 ----------------------------------------------------------- */
+
+/*ANCHOR - Heading scale */
 
 .heading-xl {
   font-family: var(--font-display);
@@ -76,6 +82,8 @@ body {
    Body / UI text scale
 ----------------------------------------------------------- */
 
+/*ANCHOR - Text size helpers */
+
 .text-lg   { font-size: var(--text-lg); }
 .text-md   { font-size: var(--text-md); }
 .text-base { font-size: var(--text-base); }
@@ -86,6 +94,8 @@ body {
    Semantic text color classes
    These are the only color classes you should need for text.
 ----------------------------------------------------------- */
+
+/*ANCHOR - Text color helpers */
 
 .text-primary   { color: var(--text-primary); }
 .text-secondary { color: var(--text-secondary); }
@@ -98,6 +108,8 @@ body {
    Weight utilities
 ----------------------------------------------------------- */
 
+/*ANCHOR - Font weight helpers */
+
 .weight-regular  { font-weight: var(--weight-regular); }
 .weight-medium   { font-weight: var(--weight-medium); }
 .weight-semibold { font-weight: var(--weight-semibold); }
@@ -107,6 +119,8 @@ body {
    Label — small allcaps labels used throughout the app
    e.g. section headers, sidebar group labels
 ----------------------------------------------------------- */
+
+/*ANCHOR - Labels */
 
 .label {
   font-family: var(--font-ui);
@@ -124,5 +138,7 @@ body {
 /* -----------------------------------------------------------
    Italic helper
 ----------------------------------------------------------- */
+
+/*ANCHOR - Inline text helpers */
 
 .italic { font-style: italic; }

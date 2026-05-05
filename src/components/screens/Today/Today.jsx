@@ -86,7 +86,7 @@ function formatActivityTime(createdAt) {
   }).format(new Date(createdAt))
 }
 
-function ActivityLogItem({ activity, onDismissTag, onSave }) {
+function ActivityLogItem({ activity, onDelete, onDismissTag, onSave }) {
   const [isEditing, setIsEditing] = useState(false)
   const [draft, setDraft] = useState(activity.text)
   const dismissedTagIds = activity.dismissedTagIds ?? []
@@ -124,13 +124,23 @@ function ActivityLogItem({ activity, onDismissTag, onSave }) {
     <article className="activity-item">
       {isEditing ? (
         <div className="activity-item__edit" onBlur={handleEditBlur}>
-          <input
-            className="input activity-item__input"
-            value={draft}
-            onChange={e => setDraft(e.target.value)}
-            onKeyDown={handleEditKeyDown}
-            autoFocus
-          />
+          <div className="activity-item__edit-field">
+            <input
+              className="activity-item__input"
+              value={draft}
+              onChange={e => setDraft(e.target.value)}
+              onKeyDown={handleEditKeyDown}
+              autoFocus
+            />
+            <button
+              className="activity-item__save-button"
+              type="button"
+              onClick={commitEdit}
+              aria-label="Save activity"
+            >
+              ✓
+            </button>
+          </div>
 
           {visibleTags.length > 0 && (
             <div className="activity-item__tags" aria-label="Suggested tags">
@@ -149,6 +159,16 @@ function ActivityLogItem({ activity, onDismissTag, onSave }) {
               ))}
             </div>
           )}
+
+          <div className="activity-item__edit-actions">
+            <button
+              className="activity-item__delete-button"
+              type="button"
+              onClick={() => onDelete(activity.id)}
+            >
+              Delete entry
+            </button>
+          </div>
         </div>
       ) : (
         <>
@@ -184,6 +204,7 @@ export default function Today() {
     activeChild,
     activityEvents,
     addActivityEvent,
+    deleteActivityEvent,
     dismissActivityTag,
     subjectsByChild,
     updateActivityEvent,
@@ -350,6 +371,7 @@ export default function Today() {
                 <ActivityLogItem
                   key={activity.id}
                   activity={activity}
+                  onDelete={deleteActivityEvent}
                   onDismissTag={dismissActivityTag}
                   onSave={updateActivityEvent}
                 />

@@ -7,6 +7,8 @@
    Keep this file as small as possible.
    ============================================================= */
 
+/*ANCHOR - Global page shell */
+
 body {
   background: #e2d9c8; /* outer page bg — visible behind the shell on wide screens */
 }

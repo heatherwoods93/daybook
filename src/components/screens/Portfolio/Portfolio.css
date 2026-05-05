@@ -1,5 +1,7 @@
 /* src/components/screens/Portfolio/Portfolio.css */
 
+/*ANCHOR - Portfolio header */
+
 .portfolio__header {
   display: flex;
   align-items: center;
@@ -14,6 +16,8 @@
   color: var(--text-inverse);
   line-height: var(--leading-tight);
 }
+
+/*ANCHOR - Portfolio entries */
 
 .portfolio__entries {
   display: flex;

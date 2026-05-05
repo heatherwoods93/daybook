@@ -1,5 +1,7 @@
 /* src/components/screens/Subjects/Subjects.css */
 
+/*ANCHOR - Subject detail header */
+
 .subject-detail__header {
   display: flex;
   align-items: center;
@@ -27,6 +29,8 @@
 }
 
 /* ── Back button ── */
+/*ANCHOR - Back button */
+
 .back-button {
   display: flex;
   align-items: center;
@@ -48,6 +52,8 @@
 }
 
 /* ── Lesson list ── */
+/*ANCHOR - Lesson list */
+
 .lesson-list {
   display: flex;
   flex-direction: column;

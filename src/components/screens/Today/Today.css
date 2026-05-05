@@ -1,6 +1,8 @@
 /* src/components/screens/Today/Today.css */
 
 /* ── Screen wrapper ── */
+/*ANCHOR - Screen wrapper */
+
 .screen {
   flex: 1;
   overflow-y: auto;
@@ -18,7 +20,8 @@
   gap: var(--space-6);
 }
 
-/* ── Calm home banner ── */
+/*ANCHOR - Home banner / hero section */
+
 .home-banner {
   display: flex;
   align-items: flex-start;
@@ -78,6 +81,8 @@
 }
 
 /* ── Shared section structure ── */
+/*ANCHOR - Shared section structure */
+
 .home-section {
   display: flex;
   flex-direction: column;
@@ -104,7 +109,8 @@
   margin: 0;
 }
 
-/* ── Projects ── */
+/*ANCHOR - Projects */
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -212,7 +218,8 @@
   font-size: var(--text-md);
 }
 
-/* ── Learning areas / curriculum cards ── */
+/*ANCHOR - Learning section/curriculum cards */
+
 .learning-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -272,7 +279,9 @@
   line-height: var(--leading-snug);
 }
 
-/* ── Activity / context row ── */
+
+/*ANCHOR - Activity feed */
+
 .home-section--split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
@@ -325,6 +334,7 @@
   line-height: 1;
   padding: 0;
   opacity: 0.72;
+  transform: scaleX(-1);
   transition:
     background var(--transition-fast),
     color var(--transition-fast),
@@ -404,8 +414,88 @@
   gap: var(--space-2);
 }
 
+.activity-item__edit-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-base);
+  background: var(--surface-card);
+  padding: 2px 2px 2px var(--space-3);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.activity-item__edit-field:focus-within {
+  border-color: var(--color-dry-sage);
+  box-shadow: 0 0 0 2px rgba(201, 203, 163, 0.2);
+}
+
 .activity-item__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
   font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  padding: var(--space-2) 0;
+}
+
+.activity-item__edit-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.activity-item__save-button,
+.activity-item__delete-button {
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.activity-item__save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-base);
+  background: var(--action-primary);
+  color: var(--text-on-action);
+  font-size: var(--text-sm);
+  padding: 0;
+  margin-right: 4px;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.activity-item__save-button:hover,
+.activity-item__save-button:focus-visible {
+  background: var(--action-primary-hover);
+  color: var(--text-on-action);
+}
+
+.activity-item__delete-button {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  padding: var(--space-1) 0;
+}
+
+.activity-item__delete-button:hover,
+.activity-item__delete-button:focus-visible {
+  color: var(--text-secondary);
 }
 
 .activity-list__empty {
@@ -417,6 +507,9 @@
 }
 
 /* ── Widget base ── */
+
+/*ANCHOR - Widgets */
+
 .widget {
   background: var(--surface-card);
   border-radius: var(--radius-md);
@@ -434,7 +527,10 @@
 }
 
 /* ── Mobile responsive ── */
+/*ANCHOR - Today mobile layout */
+
 @media (max-width: 767px) {
+
   .screen {
     padding: var(--space-4);
   }

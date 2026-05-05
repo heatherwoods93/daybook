@@ -1,5 +1,7 @@
 /* src/components/screens/Journal/Journal.css */
 
+/*ANCHOR - Journal entries list */
+
 .journal__entries {
   display: flex;
   flex-direction: column;
@@ -7,6 +9,8 @@
 }
 
 /* ── Input box (dark card) ── */
+/*ANCHOR - Journal input */
+
 .journal-input {
   margin-bottom: var(--space-6);
 }
@@ -44,6 +48,8 @@
 }
 
 /* ── AI Result ── */
+/*ANCHOR - AI result preview */
+
 .ai-result {
   background: var(--surface-card);
   border-radius: var(--radius-md);
@@ -91,6 +97,8 @@
 }
 
 /* ── Entry card ── */
+/*ANCHOR - Journal entry cards */
+
 .entry-card {
   background: var(--surface-card);
   border-radius: var(--radius-md);

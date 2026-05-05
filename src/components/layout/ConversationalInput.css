@@ -1,5 +1,7 @@
 /* src/components/layout/ConversationalInput.css */
 
+/*ANCHOR - Conversational input shell */
+
 .conv-input {
   flex-shrink: 0;
   background: var(--color-wine);
@@ -8,6 +10,8 @@
 }
 
 /* Response panel — white card floats above the dark bar */
+
+/*ANCHOR - Input response panel */
 
 .conv-input__response {
   background: var(--surface-card);
@@ -65,6 +69,8 @@
 }
 
 /* Input row */
+
+/*ANCHOR - Input bar */
 
 .conv-input__bar {
   display: flex;

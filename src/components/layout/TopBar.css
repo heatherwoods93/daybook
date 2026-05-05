@@ -1,5 +1,7 @@
 /* src/components/layout/TopBar.css */
 
+/*ANCHOR - Top bar container */
+
 .topbar {
   display: flex;
   align-items: center;
@@ -12,6 +14,8 @@
 }
 
 /* Desktop elements */
+/*ANCHOR - Desktop title area */
+
 .topbar__left {
   /* title + subtitle stacked */
 }
@@ -38,6 +42,8 @@
 }
 
 /* Mobile elements — hidden on desktop */
+/*ANCHOR - Mobile wordmark */
+
 .topbar__wordmark {
   display: none;
   font-family: var(--font-brand);
@@ -69,7 +75,10 @@
 }
 
 /* Mobile overrides */
+/*ANCHOR - Top bar mobile layout */
+
 @media (max-width: 767px) {
+
   .topbar {
     padding: var(--space-3) var(--space-4);
   }
@@ -78,6 +87,7 @@
   .topbar__actions {
     display: none;
   }
+
 
   .topbar__wordmark {
     display: block;

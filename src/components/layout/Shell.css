@@ -2,6 +2,8 @@
 
 /* The outermost wrapper that holds sidebar + main side by side */
 
+/*ANCHOR - Shell frame */
+
 .shell {
   display: flex;
   width: 100%;
@@ -12,6 +14,8 @@
   box-shadow: var(--shadow-lg);
 }
 
+/*ANCHOR - Main content column */
+
 .shell__main {
   flex: 1;
   display: flex;
@@ -19,6 +23,8 @@
   overflow: hidden;
   min-width: 0; /* prevents flex blowout */
 }
+
+/*ANCHOR - Screen content area */
 
 .shell__content {
   flex: 1;

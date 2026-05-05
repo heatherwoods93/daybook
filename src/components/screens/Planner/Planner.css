@@ -1,5 +1,7 @@
 /* src/components/screens/Planner/Planner.css */
 
+/*ANCHOR - Unit banner */
+
 .unit-banner {
   display: flex;
   align-items: center;
@@ -64,6 +66,8 @@
 }
 
 /* ── Week nav ── */
+/*ANCHOR - Week navigation */
+
 .week-nav {
   display: flex;
   align-items: center;
@@ -79,6 +83,8 @@
 }
 
 /* ── Week grid ── */
+/*ANCHOR - Week grid */
+
 .week-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -86,6 +92,8 @@
 }
 
 /* ── Day column ── */
+/*ANCHOR - Day columns */
+
 .day-column {
   background: var(--surface-card);
   border-radius: var(--radius-base);
@@ -129,6 +137,8 @@
 }
 
 /* ── Lesson block ── */
+/*ANCHOR - Lesson blocks */
+
 .lesson-block {
   padding: 5px var(--space-2);
   border-radius: var(--radius-sm);
@@ -150,6 +160,8 @@
 .lesson-block--art   { background: var(--lb-art-bg);   border-color: var(--lb-art-border);   color: var(--lb-art-text); }
 
 /* ── Add block button ── */
+/*ANCHOR - Add block button */
+
 .add-block-btn {
   margin: var(--space-1) var(--space-2) var(--space-2);
   padding: 5px;

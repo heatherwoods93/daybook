@@ -22,6 +22,10 @@
      9. Layout            (structural dimensions)
    ============================================================= */
 
+/*ANCHOR - Root token scope */
+
+/*ANCHOR - Color palette */
+
 :root {
 
   /* -----------------------------------------------------------
@@ -61,6 +65,8 @@
   --color-vibrant-coral:    #e26d5c;
   --color-terracotta-clay:  #aa5551;
   --color-tangerine-dream:  #f1a782;
+
+/*ANCHOR - Semantic color aliases */
 
   /* -----------------------------------------------------------
      2. SEMANTIC COLOR ALIASES
@@ -160,6 +166,8 @@
   --lb-art-border:        var(--color-tangerine);
   --lb-art-text:          #6a3010;
 
+/*ANCHOR - Typography tokens */
+
   /* -----------------------------------------------------------
      3. TYPOGRAPHY — Locked Daybook font stack
 
@@ -217,6 +225,8 @@
   --tracking-wider:   0.08em;
   --tracking-widest:  0.1em;
 
+/*ANCHOR - Spacing tokens */
+
   /* -----------------------------------------------------------
      4. SPACING
      Used for padding, margin, gap consistently.
@@ -233,6 +243,8 @@
   --space-10: 40px;
   --space-12: 48px;
 
+/*ANCHOR - Radius tokens */
+
   /* -----------------------------------------------------------
      5. BORDER RADIUS
      Change --radius-base to retheme all rounded corners.
@@ -245,6 +257,8 @@
   --radius-xl:  18px;   /* ← modals */
   --radius-full:9999px; /* ← pills, avatars */
 
+/*ANCHOR - Shadow tokens */
+
   /* -----------------------------------------------------------
      6. SHADOWS
   ----------------------------------------------------------- */
@@ -253,6 +267,8 @@
   --shadow-md: 0 4px 24px rgba(71, 45, 48, 0.12);
   --shadow-lg: 0 8px 40px rgba(71, 45, 48, 0.14);
 
+/*ANCHOR - Transition tokens */
+
   /* -----------------------------------------------------------
      7. TRANSITIONS
   ----------------------------------------------------------- */
@@ -260,6 +276,8 @@
   --transition-fast:   0.12s ease;
   --transition-base:   0.18s ease;
   --transition-slow:   0.32s ease;
+
+/*ANCHOR - Z-index tokens */
 
   /* -----------------------------------------------------------
      8. Z-INDEX SCALE
@@ -270,6 +288,8 @@
   --z-dropdown:100;
   --z-modal:   200;
   --z-toast:   300;
+
+/*ANCHOR - Layout tokens */
 
   /* -----------------------------------------------------------
      9. LAYOUT

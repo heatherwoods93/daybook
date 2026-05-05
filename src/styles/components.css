@@ -26,6 +26,8 @@
    Usage: <button className="button button--primary">Save</button>
 ----------------------------------------------------------- */
 
+/*ANCHOR - Buttons */
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -114,6 +116,8 @@
    Modifiers:  .badge--primary  .badge--muted  .badge--inverse
 ----------------------------------------------------------- */
 
+/*ANCHOR - Badges */
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -161,6 +165,8 @@
    Modifiers:  .card--interactive  .card--done  .card--dark
                .card--dashed
 ----------------------------------------------------------- */
+
+/*ANCHOR - Cards */
 
 .card {
   background: var(--surface-card);
@@ -233,6 +239,8 @@
    Modifiers:  .input--inverse (for use on dark bg)
 ----------------------------------------------------------- */
 
+/*ANCHOR - Inputs and textareas */
+
 .input,
 .textarea {
   width: 100%;
@@ -287,6 +295,8 @@
    Modifiers:  .avatar--sm  .avatar--lg
 ----------------------------------------------------------- */
 
+/*ANCHOR - Avatars */
+
 .avatar {
   display: flex;
   align-items: center;
@@ -322,6 +332,8 @@
    Modifiers:  .tag--sage  .tag--coral  .tag--apricot
                .tag--wine  .tag--vanilla
 ----------------------------------------------------------- */
+
+/*ANCHOR - Learning tags */
 
 .tag {
   display: inline-flex;
@@ -373,6 +385,8 @@
    Usage: <div className="section-header">Today's Subjects</div>
 ----------------------------------------------------------- */
 
+/*ANCHOR - Section headers */
+
 .section-header {
   display: flex;
   align-items: center;
@@ -400,6 +414,8 @@
    Inner fill: .progress-bar__fill
 ----------------------------------------------------------- */
 
+/*ANCHOR - Progress bars */
+
 .progress-bar {
   flex: 1;
   height: 6px;
@@ -421,6 +437,8 @@
    Horizontal rule for separating content sections.
 ----------------------------------------------------------- */
 
+/*ANCHOR - Dividers */
+
 .divider {
   height: 1px;
   background: var(--border-subtle);
@@ -439,6 +457,8 @@
    Base class: .check-button
    Modifier:   .check-button--checked
 ----------------------------------------------------------- */
+
+/*ANCHOR - Check buttons */
 
 .check-button {
   display: flex;
@@ -477,6 +497,8 @@
    Base class: .chip
    Modifier:   .chip--active
 ----------------------------------------------------------- */
+
+/*ANCHOR - Chips */
 
 .chip {
   display: inline-flex;

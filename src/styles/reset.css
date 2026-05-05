@@ -7,6 +7,8 @@
    only get reset where semantically appropriate).
    ============================================================= */
 
+/*ANCHOR - Box sizing reset */
+
 *,
 *::before,
 *::after {
@@ -14,6 +16,8 @@
   margin: 0;
   padding: 0;
 }
+
+/*ANCHOR - Document defaults */
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -27,12 +31,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/*ANCHOR - Media reset */
+
 img,
 video,
 svg {
   display: block;
   max-width: 100%;
 }
+
+/*ANCHOR - Form controls reset */
 
 input,
 button,
@@ -47,6 +55,8 @@ button {
   background: none;
   border: none;
 }
+
+/*ANCHOR - Text element reset */
 
 a {
   color: inherit;

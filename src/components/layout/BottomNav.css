@@ -1,10 +1,13 @@
 /* src/components/layout/BottomNav.css */
 
+/*ANCHOR - Bottom navigation shell */
+
 .bottomnav {
   display: none; /* mobile only — shown via media query */
 }
 
 @media (max-width: 767px) {
+
   .bottomnav {
     display: flex;
     align-items: stretch;
@@ -14,6 +17,8 @@
     border-top: 1px solid rgba(255, 255, 255, 0.07);
   }
 }
+
+/*ANCHOR - Bottom navigation tabs */
 
 .bottomnav__tab {
   flex: 1;
