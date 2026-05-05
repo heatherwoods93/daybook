@@ -12,6 +12,29 @@ import { tagActivity } from '../utils/tagActivity'
 // ── Context shape ──────────────────────────────────────────────
 const AppContext = createContext(null)
 
+function makeActivityTag(label, type = 'domain') {
+  const displayLabel = String(label ?? '').trim()
+  if (!displayLabel) return null
+
+  return {
+    id: `${type}:${displayLabel.toLowerCase().replace(/\s+/g, '-')}`,
+    label: displayLabel,
+    type,
+  }
+}
+
+function mergeActivityTags(...tagGroups) {
+  const seen = new Set()
+  return tagGroups
+    .flat()
+    .filter(Boolean)
+    .filter(tag => {
+      if (seen.has(tag.id)) return false
+      seen.add(tag.id)
+      return true
+    })
+}
+
 const SEEDED_ACTIVITY_EVENTS = [
   {
     id: 'activity-1',
@@ -20,6 +43,7 @@ const SEEDED_ACTIVITY_EVENTS = [
     childId: CHILDREN[0].id,
     source: 'manual',
     tags: tagActivity('watched shark documentary'),
+    dismissedTagIds: [],
   },
   {
     id: 'activity-2',
@@ -28,6 +52,7 @@ const SEEDED_ACTIVITY_EVENTS = [
     childId: CHILDREN[0].id,
     source: 'manual',
     tags: tagActivity('Khan Academy geometry lesson logged'),
+    dismissedTagIds: [],
   },
   {
     id: 'activity-3',
@@ -36,6 +61,7 @@ const SEEDED_ACTIVITY_EVENTS = [
     childId: CHILDREN[0].id,
     source: 'manual',
     tags: tagActivity('read two chapters independently'),
+    dismissedTagIds: [],
   },
 ]
 
@@ -69,6 +95,9 @@ export function AppProvider({ children }) {
   function addActivityEvent(text, options = {}) {
     const trimmed = String(text ?? '').trim()
     if (!trimmed) return null
+    const tagHints = (options.tagHints ?? [])
+      .map(tag => makeActivityTag(tag.label, tag.type))
+      .filter(Boolean)
 
     const event = {
       id: `activity-${Date.now()}`,
@@ -76,7 +105,11 @@ export function AppProvider({ children }) {
       createdAt: new Date().toISOString(),
       childId: options.childId ?? activeChildId,
       source: options.source ?? 'manual',
-      tags: tagActivity(trimmed),
+      projectId: options.projectId,
+      subjectId: options.subjectId,
+      tagHints,
+      tags: mergeActivityTags(tagHints, tagActivity(trimmed)),
+      dismissedTagIds: [],
     }
 
     setActivityEvents(prev => [event, ...prev])
@@ -89,7 +122,28 @@ export function AppProvider({ children }) {
 
     setActivityEvents(prev => prev.map(event =>
       event.id === eventId
-        ? { ...event, text: trimmed, tags: tagActivity(trimmed) }
+        ? (() => {
+            const tagHints = event.tagHints ?? []
+            const tags = mergeActivityTags(tagHints, tagActivity(trimmed))
+            const tagIds = new Set(tags.map(tag => tag.id))
+            return {
+              ...event,
+              text: trimmed,
+              tags,
+              dismissedTagIds: (event.dismissedTagIds ?? []).filter(tagId => tagIds.has(tagId)),
+            }
+          })()
+        : event
+    ))
+  }
+
+  function dismissActivityTag(eventId, tagId) {
+    setActivityEvents(prev => prev.map(event =>
+      event.id === eventId
+        ? {
+            ...event,
+            dismissedTagIds: Array.from(new Set([...(event.dismissedTagIds ?? []), tagId])),
+          }
         : event
     ))
   }
@@ -131,6 +185,7 @@ export function AppProvider({ children }) {
     activityEvents,
     addActivityEvent,
     updateActivityEvent,
+    dismissActivityTag,
     journalEntries,
     addJournalEntry,
     subjectsByChild,

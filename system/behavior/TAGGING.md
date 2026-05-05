@@ -76,3 +76,33 @@ Editing the text updates the tags automatically.
 If the system is uncertain, it should assign no tag rather than guess.
 
 Incorrect structure increases mental load more than missing structure.
+
+----------------------
+
+## Activity Logging Slice (Current Implementation)
+
+The first functional slice of Daybook is basic activity logging:
+
+- The user enters free text
+- The system creates an activity event immediately
+- Lightweight non-AI tags are derived from the text
+- Editing the text recalculates tags
+
+### Visible vs Internal Tags
+
+The tagging system distinguishes between internal signals and visible tags.
+
+- Action keywords (e.g. watched, built, read) may be used internally
+- These should not always be shown as user-facing tags
+
+Visible tags should focus on:
+- domains (science, math, reading)
+- formats (video, book, experiment, game)
+
+Tags exist to support recall and grouping, not to describe every action.
+
+### Guiding Rule
+
+Prefer fewer, more meaningful tags over complete but noisy tagging.
+
+If a tag does not add clarity for the parent, it should not be shown.

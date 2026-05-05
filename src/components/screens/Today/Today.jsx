@@ -38,6 +38,14 @@ const PROJECT_SUGGESTIONS = [
   },
 ]
 
+const SUBJECT_TAGS = {
+  algebra: 'math',
+  biology: 'science',
+  history: 'history',
+  literature: 'language arts',
+  writing: 'language arts',
+}
+
 function getSubjectLabel(subject) {
   return subject.area ?? subject.category ?? subject.name ?? 'Learning area'
 }
@@ -54,6 +62,21 @@ function getLessonLabel(subject) {
   return subject.lesson ?? subject.currentLesson ?? subject.lessonTitle ?? subject.nextLesson ?? 'Log today\'s work'
 }
 
+function getSubjectTag(subject) {
+  const idTag = SUBJECT_TAGS[subject.id]
+  if (idTag) return idTag
+
+  const name = String(subject.name ?? '').toLowerCase()
+  if (/(math|algebra|geometry)/.test(name)) return 'math'
+  if (/(science|biology|chemistry|physics)/.test(name)) return 'science'
+  if (/(literature|reading|writing|language)/.test(name)) return 'language arts'
+  if (/(history|geography|social studies)/.test(name)) return 'history'
+  if (/(art|drawing|painting)/.test(name)) return 'art'
+  if (/(music|piano|guitar)/.test(name)) return 'music'
+  if (/(coding|technology|computer|programming)/.test(name)) return 'coding/tech'
+  return null
+}
+
 function formatActivityTime(createdAt) {
   return new Intl.DateTimeFormat('en-US', {
     month: 'short',
@@ -63,40 +86,70 @@ function formatActivityTime(createdAt) {
   }).format(new Date(createdAt))
 }
 
-function ActivityLogItem({ activity, onSave }) {
+function ActivityLogItem({ activity, onDismissTag, onSave }) {
   const [isEditing, setIsEditing] = useState(false)
   const [draft, setDraft] = useState(activity.text)
-  const visibleTags = activity.tags.slice(0, 3)
+  const dismissedTagIds = activity.dismissedTagIds ?? []
+  const visibleTags = activity.tags
+    .filter(tag => tag.type !== 'action' && !dismissedTagIds.includes(tag.id))
+    .slice(0, 3)
 
-  function handleCancel() {
-    setDraft(activity.text)
+  function commitEdit() {
+    const trimmed = draft.trim()
+    if (!trimmed) {
+      setDraft(activity.text)
+      setIsEditing(false)
+      return
+    }
+
+    if (trimmed !== activity.text) {
+      onSave(activity.id, trimmed)
+    }
     setIsEditing(false)
   }
 
-  function handleSubmit(e) {
-    e.preventDefault()
-    const trimmed = draft.trim()
-    if (!trimmed) return
+  function handleEditBlur(e) {
+    if (e.currentTarget.contains(e.relatedTarget)) return
+    commitEdit()
+  }
 
-    onSave(activity.id, trimmed)
-    setIsEditing(false)
+  function handleEditKeyDown(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      commitEdit()
+    }
   }
 
   return (
     <article className="activity-item">
       {isEditing ? (
-        <form className="activity-item__edit" onSubmit={handleSubmit}>
+        <div className="activity-item__edit" onBlur={handleEditBlur}>
           <input
             className="input activity-item__input"
             value={draft}
             onChange={e => setDraft(e.target.value)}
+            onKeyDown={handleEditKeyDown}
             autoFocus
           />
-          <div className="activity-item__actions">
-            <button className="button button--primary button--sm" type="submit">Save</button>
-            <button className="button button--ghost button--sm" type="button" onClick={handleCancel}>Cancel</button>
-          </div>
-        </form>
+
+          {visibleTags.length > 0 && (
+            <div className="activity-item__tags" aria-label="Suggested tags">
+              {visibleTags.map(tag => (
+                <span key={tag.id} className="activity-tag">
+                  {tag.label}
+                  <button
+                    className="activity-tag__dismiss"
+                    type="button"
+                    onClick={() => onDismissTag(activity.id, tag.id)}
+                    aria-label={`Dismiss ${tag.label} tag`}
+                  >
+                    x
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
       ) : (
         <>
           <div className="activity-item__main">
@@ -104,8 +157,12 @@ function ActivityLogItem({ activity, onSave }) {
               <p>{activity.text}</p>
               <span>{formatActivityTime(activity.createdAt)}</span>
             </div>
-            <button className="button button--ghost button--sm" onClick={() => setIsEditing(true)}>
-              Edit
+            <button
+              className="activity-item__edit-button"
+              onClick={() => setIsEditing(true)}
+              aria-label="Edit activity"
+            >
+              ✎
             </button>
           </div>
 
@@ -123,16 +180,36 @@ function ActivityLogItem({ activity, onSave }) {
 }
 
 export default function Today() {
-  const { activeChild, activityEvents, subjectsByChild, toggleSubject, updateActivityEvent } = useApp()
+  const {
+    activeChild,
+    activityEvents,
+    addActivityEvent,
+    dismissActivityTag,
+    subjectsByChild,
+    updateActivityEvent,
+  } = useApp()
   const subjects = subjectsByChild[activeChild.id] ?? []
   const recentActivities = activityEvents
     .filter(activity => activity.childId === activeChild.id)
     .slice(0, 6)
 
-  function handleLogCurriculum(subjectId) {
-    // Temporary bridge to existing seed-state behavior.
-    // Later: replace this with addActivityEvent({ source: 'curriculum_card', subjectId }).
-    toggleSubject(activeChild.id, subjectId)
+  function handleLogProject(project) {
+    addActivityEvent(`Worked on ${project.title}`, {
+      childId: activeChild.id,
+      projectId: project.id,
+      source: 'project_card',
+    })
+  }
+
+  function handleLogCurriculum(subject, lesson) {
+    const subjectTag = getSubjectTag(subject)
+
+    addActivityEvent(`Worked on ${subject.name}: ${lesson}`, {
+      childId: activeChild.id,
+      source: 'curriculum_card',
+      subjectId: subject.id,
+      tagHints: subjectTag ? [{ label: subjectTag, type: 'domain' }] : [],
+    })
   }
 
   return (
@@ -179,7 +256,12 @@ export default function Today() {
               </ul>
 
               <div className="project-card__actions">
-                <button className="button button--primary button--sm">Log</button>
+                <button
+                  className="button button--primary button--sm"
+                  onClick={() => handleLogProject(project)}
+                >
+                  Log
+                </button>
                 <button className="button button--ghost button--sm">View</button>
               </div>
             </article>
@@ -241,7 +323,7 @@ export default function Today() {
                 <div className="learning-card__actions">
                   <button
                     className="button button--primary button--sm"
-                    onClick={() => handleLogCurriculum(subject.id)}
+                    onClick={() => handleLogCurriculum(subject, lesson)}
                   >
                     Log
                   </button>
@@ -268,6 +350,7 @@ export default function Today() {
                 <ActivityLogItem
                   key={activity.id}
                   activity={activity}
+                  onDismissTag={dismissActivityTag}
                   onSave={updateActivityEvent}
                 />
               ))
