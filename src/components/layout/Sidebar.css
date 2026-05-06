@@ -69,6 +69,15 @@
   letter-spacing: 0.01em;
 }
 
+.sidebar__wordmark-icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  background: currentColor;
+  mask: url('../../assets/daybook-mark.svg') center / contain no-repeat;
+  -webkit-mask: url('../../assets/daybook-mark.svg') center / contain no-repeat;
+}
+
 .sidebar__tagline {
   font-family: var(--font-ui);
   font-size: var(--text-xs);
@@ -78,6 +87,7 @@
   color: var(--text-inverse);
   opacity: 0.28;
   margin-top: var(--space-2);
+  display: none;
 }
 
 /* ── Bottom add-child button ── */
