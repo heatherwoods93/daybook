@@ -2,6 +2,8 @@
 // Home / Today screen.
 // The global ConversationalInput remains the single capture surface.
 
+//ANCHOR - Imports
+
 import './Today.css'
 import { useState } from 'react'
 import {
@@ -11,11 +13,14 @@ import {
   FolderOpen,
   Globe2,
   MoreHorizontal,
+  NotebookPen,
   Palette,
   PenLine,
 } from 'lucide-react'
 import { useApp } from '../../../context/AppContext'
 import AttendanceWidget from './AttendanceWidget'
+
+//ANCHOR - Preview data
 
 const PROJECTS = [
   {
@@ -24,15 +29,15 @@ const PROJECTS = [
     status: 'active',
     origin: 'started by you',
     lastActive: '2 days ago',
-    recent: ['watched shark documentary', 'started shark facts page'],
+    recent: ['Shark documentary', 'Shark facts page'],
   },
   {
     id: 'fiction-writing',
-    title: 'Fiction Writing',
+    title: 'Fiction Writing Project',
     status: 'paused',
     origin: 'long-running project',
     lastActive: 'last week',
-    recent: ['drafted chapter notes'],
+    recent: ['Chapter outline draft'],
   },
 ]
 
@@ -43,6 +48,8 @@ const SUBJECT_TAGS = {
   literature: 'language arts',
   writing: 'writing',
 }
+
+//ANCHOR - Subject display helpers
 
 function getSubjectLabel(subject) {
   return subject.area ?? subject.category ?? subject.name ?? 'Learning area'
@@ -75,12 +82,14 @@ function getSubjectTag(subject) {
   return null
 }
 
+//ANCHOR - Learning card theme helpers
+
 function getLearningColor(kind) {
   const colors = {
-    'language arts': '#e26d5c',
+    'language arts': '#a86f83',
     science: '#8f9668',
     history: '#e3a55f',
-    math: '#a86f83',
+    math: '#e26d5c',
     'music/art': '#f0a07d',
     writing: '#9b7aa8',
     project: '#aa7a5f',
@@ -103,6 +112,8 @@ function getLearningIcon(kind) {
   return icons[kind] ?? FolderOpen
 }
 
+//ANCHOR - Activity formatting
+
 function formatActivityTime(createdAt) {
   return new Intl.DateTimeFormat('en-US', {
     month: 'short',
@@ -112,6 +123,8 @@ function formatActivityTime(createdAt) {
   }).format(new Date(createdAt))
 }
 
+//ANCHOR - Activity log item
+
 function ActivityLogItem({ activity, onDelete, onDismissTag, onSave }) {
   const [isEditing, setIsEditing] = useState(false)
   const [draft, setDraft] = useState(activity.text)
@@ -119,6 +132,8 @@ function ActivityLogItem({ activity, onDelete, onDismissTag, onSave }) {
   const visibleTags = activity.tags
     .filter(tag => tag.type !== 'action' && !dismissedTagIds.includes(tag.id))
     .slice(0, 3)
+
+  //ANCHOR - Activity editing handlers
 
   function commitEdit() {
     const trimmed = draft.trim()
@@ -225,7 +240,11 @@ function ActivityLogItem({ activity, onDelete, onDismissTag, onSave }) {
   )
 }
 
+//ANCHOR - Today screen
+
 export default function Today() {
+  //ANCHOR - App state
+
   const {
     activeChild,
     activityEvents,
@@ -238,6 +257,8 @@ export default function Today() {
     updateActivityEvent,
   } = useApp()
   const subjects = subjectsByChild[activeChild.id] ?? []
+
+  //ANCHOR - Logging handlers
 
   function handleLogProject(project) {
     addActivityEvent(`Worked on ${project.title}`, {
@@ -258,17 +279,9 @@ export default function Today() {
     })
   }
 
+  //ANCHOR - Unified learning items
+
   const learningItems = [
-    ...PROJECTS.map(project => ({
-      id: `project-${project.id}`,
-      kind: 'project',
-      title: project.title,
-      subtitle: project.status === 'paused'
-        ? `Paused, last active ${project.lastActive}`
-        : `Active, last active ${project.lastActive}`,
-      body: project.recent[project.recent.length - 1] ?? project.origin,
-      onLog: () => handleLogProject(project),
-    })),
     ...subjects.map(subject => {
       const kind = getSubjectTag(subject) ?? getSubjectLabel(subject)
       const lesson = getLessonLabel(subject)
@@ -286,6 +299,13 @@ export default function Today() {
         },
       }
     }),
+    ...PROJECTS.map(project => ({
+      id: `project-${project.id}`,
+      kind: 'project',
+      title: project.title,
+      body: project.recent[project.recent.length - 1] ?? project.origin,
+      onLog: () => handleLogProject(project),
+    })),
   ]
   const recentActivities = activityEvents
     .filter(activity => activity.childId === activeChild.id)
@@ -293,6 +313,7 @@ export default function Today() {
 
   return (
     <main className="screen today-screen">
+      {/*ANCHOR - Today's Learning section */}
       <section className="home-section" aria-labelledby="today-learning-heading">
         <div className="home-section__header">
           <h2 id="today-learning-heading" className="home-section__title">Today's Learning</h2>
@@ -342,15 +363,15 @@ export default function Today() {
                   {item.body}
                 </div>
 
-                <div className="learning-card__footer">
+                <div className="learning-card__actions">
                   <button
-                    className="button button--primary button--sm"
+                    className="learning-card__action learning-card__action--log"
                     onClick={item.onLog}
                   >
                     Log
                   </button>
                   <button
-                    className="button button--ghost button--sm"
+                    className="learning-card__action learning-card__action--view"
                     onClick={item.onView}
                   >
                     View
@@ -362,6 +383,7 @@ export default function Today() {
         </div>
       </section>
 
+      {/*ANCHOR - Activity and attendance section */}
       <section className="home-section home-section--split" aria-labelledby="activity-heading">
         <div className="activity-panel">
           <div className="home-section__header home-section__header--compact">

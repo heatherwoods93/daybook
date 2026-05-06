@@ -198,15 +198,14 @@
   --font-ui:       'DM Sans', sans-serif;
 
   /* Font sizes — fluid-friendly scale */
-  --text-xs:   10px;
-  --text-sm:   11px;
-  --text-base: 12px;
-  --text-md:   13px;
-  --text-lg:   16px;
-  --text-xl:   18px;
-  --text-2xl:  22px;
-  --text-3xl:  28px;
-  --text-4xl:  36px;
+  --text-xs:   11px;
+  --text-sm:   13px;
+  --text-base: 14px;
+  --text-md:   15px;
+  --text-lg:   17px;
+  --text-xl:   20px;
+  --text-2xl: 26px;
+  --text-3xl: 34px;
 
   /* Font weights */
   --weight-light:    300;

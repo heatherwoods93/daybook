@@ -86,7 +86,7 @@ body {
 .text-lg   { font-size: var(--text-lg); }
 .text-md   { font-size: var(--text-md); }
 .text-base { font-size: var(--text-base); }
-.text-sm   { font-size: var(--text-sm); }
+.text-sm   { font-size: var(--text-sm); letter-spacing: 0.015em;}
 .text-xs   { font-size: var(--text-xs); }
 
 /* -----------------------------------------------------------
