@@ -48,8 +48,8 @@ export default function Shell() {
       <Sidebar />
 
       <div className="shell__main">
-        <TopBar />
         <div className="shell__content">
+          <TopBar />
           <ActiveScreen />
         </div>
         <ConversationalInput />

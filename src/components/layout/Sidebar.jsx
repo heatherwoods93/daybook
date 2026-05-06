@@ -12,7 +12,6 @@ export default function Sidebar() {
       {/* Logo */}
       <div className="sidebar__logo">
         <div className="sidebar__wordmark">
-          <div className="sidebar__logo-icon">📖</div>
           Daybook
         </div>
         <div className="sidebar__tagline">Learning happens everywhere</div>

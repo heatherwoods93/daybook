@@ -235,25 +235,9 @@ export default function Today() {
 
   return (
     <main className="screen today-screen">
-      <section className="card card--dark home-banner" aria-labelledby="today-heading">
-        <div>
-          <p className="home-banner__eyebrow">Today</p>
-          <h1 id="today-heading" className="home-banner__title">Ready when you are.</h1>
-          <p className="home-banner__copy">
-            Projects, curriculum, and recent activity are gathered here. Add anything from the bar below when it happens.
-          </p>
-        </div>
-
-        <div className="home-banner__chips" aria-label="Current school context">
-          <span className="home-banner__chip">📅 Day B</span>
-          <span className="home-banner__chip">🌿 Week 32</span>
-        </div>
-      </section>
-
       <section className="home-section" aria-labelledby="projects-heading">
         <div className="home-section__header">
           <div>
-            <p className="section-kicker">Ongoing</p>
             <h2 id="projects-heading" className="home-section__title">Projects</h2>
           </div>
           <button className="button button--ghost button--sm">+ Add project</button>
@@ -313,7 +297,6 @@ export default function Today() {
       <section className="home-section" aria-labelledby="learning-areas-heading">
         <div className="home-section__header">
           <div>
-            <p className="section-kicker">Curriculum</p>
             <h2 id="learning-areas-heading" className="home-section__title">Learning Areas</h2>
           </div>
           <button className="button button--ghost button--sm">+ Add area</button>
@@ -360,7 +343,6 @@ export default function Today() {
         <div className="activity-panel">
           <div className="home-section__header home-section__header--compact">
             <div>
-              <p className="section-kicker">Captured</p>
               <h2 id="activity-heading" className="home-section__title">Activity Log</h2>
             </div>
           </div>

@@ -64,8 +64,7 @@
 .drawer__wordmark {
   font-family: var(--font-brand);
   font-size: var(--text-2xl);
-  font-weight: var(--weight-black);
-  font-style: italic;
+  font-weight: var(--weight-bold);
   color: var(--color-soft-peach);
   letter-spacing: var(--tracking-tight);
 }

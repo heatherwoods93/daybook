@@ -1,28 +1,56 @@
 // src/components/layout/TopBar.jsx
-// Top bar — mobile shows wordmark + child avatars.
-// Desktop shows screen title, subtitle, and global action buttons.
+// Top bar: desktop shows ambient readiness, mobile keeps wordmark + child avatars.
 
 import './TopBar.css'
+import { CalendarDays, Leaf, NotebookPen, Sun } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
-import { SCREEN_META } from './Shell'
 import { CHILDREN } from '../../data/children'
 
+function AmbientItem({ icon, label, sub }) {
+  return (
+    <div className="topbar__ambient-item">
+      {icon}
+      <div>
+        <strong>{label}</strong>
+        <span>{sub}</span>
+      </div>
+    </div>
+  )
+}
+
 export default function TopBar() {
-  const { activeScreen, setActiveScreen, activeChildId, setActiveChildId } = useApp()
-  const meta = SCREEN_META[activeScreen] ?? SCREEN_META.today
+  const { activeChildId, setActiveChildId, activeChild } = useApp()
 
   return (
-    <header className="topbar">
-      {/* Mobile: wordmark */}
+    <header className="topbar topbar--ambient">
       <div className="topbar__wordmark">Daybook</div>
 
-      {/* Desktop: title + subtitle */}
-      <div className="topbar__left">
-        <h1 className="topbar__title">{meta.title}</h1>
-        <p className="topbar__sub">{meta.sub}</p>
+      <div className="topbar__ambient-left">
+        <Sun className="topbar__ambient-icon" aria-hidden="true" />
+        <div>
+          <h1 className="topbar__ambient-title">Good morning, {activeChild.name}</h1>
+          <p className="topbar__ambient-sub">Ready when you are.</p>
+        </div>
       </div>
 
-      {/* Mobile: child avatar switcher */}
+      <div className="topbar__ambient-right">
+        <AmbientItem
+          icon={<CalendarDays className="topbar__ambient-item-icon" aria-hidden="true" />}
+          label="May 15, 2025"
+          sub="Thursday"
+        />
+        <AmbientItem
+          icon={<Leaf className="topbar__ambient-item-icon" aria-hidden="true" />}
+          label="Week 32"
+          sub="Spring term"
+        />
+        <AmbientItem
+          icon={<NotebookPen className="topbar__ambient-item-icon" aria-hidden="true" />}
+          label="This week"
+          sub="4 days logged"
+        />
+      </div>
+
       <div className="topbar__avatars">
         {CHILDREN.map(child => (
           <button
@@ -36,19 +64,6 @@ export default function TopBar() {
             </div>
           </button>
         ))}
-      </div>
-
-      {/* Desktop: action buttons */}
-      <div className="topbar__actions">
-        <button
-          className="button button--ghost"
-          onClick={() => setActiveScreen('journal')}
-        >
-          + Log something
-        </button>
-        <button className="button button--primary">
-          + Log learning
-        </button>
       </div>
     </header>
   )

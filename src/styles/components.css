@@ -201,7 +201,7 @@
 
 /* Dark surface — mocha background (used for banners) */
 .card--dark {
-  background: var(--surface-sidebar);
+  background: var(--surface-banner);
   border-color: transparent;
 }
 

@@ -24,7 +24,6 @@ body {
 .font-brand {
   font-family: var(--font-brand);
   font-weight: var(--weight-black);
-  font-style: italic;
 }
 
 /* -----------------------------------------------------------
