@@ -245,6 +245,8 @@
   --space-8:  32px;
   --space-10: 40px;
   --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
 
 /*ANCHOR - Radius tokens */
 
@@ -301,5 +303,5 @@
   --sidebar-width:     224px;
   --topbar-height:      64px;
   --bottomnav-height:   64px;
-  --content-max-width: 1200px;
+  --content-max-width: none;
 }

@@ -5,7 +5,6 @@
 //ANCHOR - Imports
 
 import './Today.css'
-import { useState } from 'react'
 import {
   BookOpen,
   Calculator,
@@ -123,119 +122,88 @@ function formatActivityTime(createdAt) {
   }).format(new Date(createdAt))
 }
 
+function getActivityTagKind(tag) {
+  const label = String(tag.label ?? '').toLowerCase()
+  if (tag.type !== 'domain') return 'neutral'
+  if (/math/.test(label)) return 'math'
+  if (/coding/.test(label)) return 'math'
+  if (/science/.test(label)) return 'science'
+  if (/history/.test(label)) return 'history'
+  if (/language/.test(label)) return 'language arts'
+  if (/writing/.test(label)) return 'writing'
+  if (/(art|music)/.test(label)) return 'music/art'
+  return 'neutral'
+}
+
+function getActivityTagColor(kind) {
+  const colors = {
+    math: '#8f5f78',
+    science: '#657a45',
+    history: '#a9712e',
+    'language arts': '#b15f65',
+    writing: '#8066a0',
+    'music/art': '#9a6f55',
+    project: '#9a6f55',
+  }
+
+  return colors[kind] ?? null
+}
+
+function getActivityTagProps(tag) {
+  const kind = getActivityTagKind(tag)
+  const color = getActivityTagColor(kind)
+
+  return {
+    className: `activity-tag ${color ? 'activity-tag--domain' : 'activity-tag--neutral'}`,
+    style: color ? { '--tag-color': color } : undefined,
+  }
+}
+
+function getActivityTimelineColor(activity, subjects) {
+  if (activity.subjectId) {
+    const subject = subjects.find(item => item.id === activity.subjectId)
+    const subjectKind = subject ? getSubjectTag(subject) : null
+    return getLearningColor(subjectKind)
+  }
+
+  if (activity.projectId) return getLearningColor('project')
+
+  const tag = (activity.tags ?? [])
+    .filter(item => item.type === 'domain')
+    .find(item => getActivityTagColor(getActivityTagKind(item)))
+
+  if (tag) return getActivityTagColor(getActivityTagKind(tag))
+
+  return '#aa7a5f'
+}
+
 //ANCHOR - Activity log item
 
-function ActivityLogItem({ activity, onDelete, onDismissTag, onSave }) {
-  const [isEditing, setIsEditing] = useState(false)
-  const [draft, setDraft] = useState(activity.text)
+function ActivityLogItem({ activity, subjects }) {
   const dismissedTagIds = activity.dismissedTagIds ?? []
   const visibleTags = activity.tags
     .filter(tag => tag.type !== 'action' && !dismissedTagIds.includes(tag.id))
     .slice(0, 3)
-
-  //ANCHOR - Activity editing handlers
-
-  function commitEdit() {
-    const trimmed = draft.trim()
-    if (!trimmed) {
-      setDraft(activity.text)
-      setIsEditing(false)
-      return
-    }
-
-    if (trimmed !== activity.text) {
-      onSave(activity.id, trimmed)
-    }
-    setIsEditing(false)
-  }
-
-  function handleEditBlur(e) {
-    if (e.currentTarget.contains(e.relatedTarget)) return
-    commitEdit()
-  }
-
-  function handleEditKeyDown(e) {
-    if (e.key === 'Enter') {
-      e.preventDefault()
-      commitEdit()
-    }
-  }
+  const timelineColor = getActivityTimelineColor(activity, subjects)
 
   return (
-    <article className="activity-item">
-      {isEditing ? (
-        <div className="activity-item__edit" onBlur={handleEditBlur}>
-          <div className="activity-item__edit-field">
-            <input
-              className="activity-item__input"
-              value={draft}
-              onChange={e => setDraft(e.target.value)}
-              onKeyDown={handleEditKeyDown}
-              autoFocus
-            />
-            <button
-              className="activity-item__save-button"
-              type="button"
-              onClick={commitEdit}
-              aria-label="Save activity"
-            >
-              Save
-            </button>
-          </div>
+    <article className="activity-item" style={{ '--activity-color': timelineColor }}>
+      <span className="activity-item__dot" aria-hidden="true" />
 
+      <div className="activity-item__content">
+        <p>{activity.text}</p>
+
+        <div className="activity-item__meta">
+          <time dateTime={activity.createdAt}>{formatActivityTime(activity.createdAt)}</time>
           {visibleTags.length > 0 && (
             <div className="activity-item__tags" aria-label="Suggested tags">
               {visibleTags.map(tag => (
-                <span key={tag.id} className="activity-tag">
-                  {tag.label}
-                  <button
-                    className="activity-tag__dismiss"
-                    type="button"
-                    onClick={() => onDismissTag(activity.id, tag.id)}
-                    aria-label={`Dismiss ${tag.label} tag`}
-                  >
-                    x
-                  </button>
-                </span>
+                <span key={tag.id} {...getActivityTagProps(tag)}>{tag.label}</span>
               ))}
             </div>
           )}
-
-          <div className="activity-item__edit-actions">
-            <button
-              className="activity-item__delete-button"
-              type="button"
-              onClick={() => onDelete(activity.id)}
-            >
-              Delete entry
-            </button>
-          </div>
         </div>
-      ) : (
-        <>
-          <div className="activity-item__main">
-            <div>
-              <p>{activity.text}</p>
-              <span>{formatActivityTime(activity.createdAt)}</span>
-            </div>
-            <button
-              className="activity-item__edit-button"
-              onClick={() => setIsEditing(true)}
-              aria-label="Edit activity"
-            >
-              Edit
-            </button>
-          </div>
-
-          {visibleTags.length > 0 && (
-            <div className="activity-item__tags" aria-label="Suggested tags">
-              {visibleTags.map(tag => (
-                <span key={tag.id} className="activity-tag">{tag.label}</span>
-              ))}
-            </div>
-          )}
-        </>
-      )}
+      </div>
     </article>
   )
 }
@@ -249,12 +217,9 @@ export default function Today() {
     activeChild,
     activityEvents,
     addActivityEvent,
-    deleteActivityEvent,
-    dismissActivityTag,
     setActiveScreen,
     setActiveSubjectId,
     subjectsByChild,
-    updateActivityEvent,
   } = useApp()
   const subjects = subjectsByChild[activeChild.id] ?? []
 
@@ -303,6 +268,9 @@ export default function Today() {
       id: `project-${project.id}`,
       kind: 'project',
       title: project.title,
+      subtitle: project.status === 'paused'
+        ? `Paused, last active ${project.lastActive}`
+        : `Active, last active ${project.lastActive}`,
       body: project.recent[project.recent.length - 1] ?? project.origin,
       onLog: () => handleLogProject(project),
     })),
@@ -313,106 +281,119 @@ export default function Today() {
 
   return (
     <main className="screen today-screen">
-      {/*ANCHOR - Today's Learning section */}
-      <section className="home-section" aria-labelledby="today-learning-heading">
-        <div className="home-section__header">
-          <h2 id="today-learning-heading" className="home-section__title">Today's Learning</h2>
+      <div className="today-layout">
+        <div className="today-layout__main">
+          {/*ANCHOR - Today's Learning section */}
+          <section className="home-section" aria-labelledby="today-learning-heading">
+            <div className="home-section__header">
+              <h2 id="today-learning-heading" className="home-section__title">Today's Learning</h2>
 
-          <div className="home-section__actions">
-            <button
-              className="button button--ghost"
-              onClick={() => setActiveScreen('planner')}
-            >
-              View full schedule
-            </button>
-            <button className="button button--primary">+ Add learning</button>
-          </div>
-        </div>
-
-        <div className="learning-grid">
-          {learningItems.map(item => {
-            const Icon = getLearningIcon(item.kind)
-            const learningColor = getLearningColor(item.kind)
-
-            return (
-              <article
-                key={item.id}
-                className="learning-card"
-                style={{ '--learning-color': learningColor }}
-              >
-                <div className="learning-card__header">
-                  <div className="learning-card__icon">
-                    <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-                  </div>
-
-                  <div className="learning-card__heading">
-                    <h3 className="learning-card__title">{item.title}</h3>
-                    <p className="learning-card__subtitle">{item.subtitle}</p>
-                  </div>
-
-                  <button
-                    className="learning-card__more"
-                    type="button"
-                    aria-label={`More options for ${item.title}`}
-                  >
-                    <MoreHorizontal size={18} strokeWidth={1.8} aria-hidden="true" />
-                  </button>
-                </div>
-
-                <div className="learning-card__body">
-                  {item.body}
-                </div>
-
-                <div className="learning-card__actions">
-                  <button
-                    className="learning-card__action learning-card__action--log"
-                    onClick={item.onLog}
-                  >
-                    Log
-                  </button>
-                  <button
-                    className="learning-card__action learning-card__action--view"
-                    onClick={item.onView}
-                  >
-                    View
-                  </button>
-                </div>
-              </article>
-            )
-          })}
-        </div>
-      </section>
-
-      {/*ANCHOR - Activity and attendance section */}
-      <section className="home-section home-section--split" aria-labelledby="activity-heading">
-        <div className="activity-panel">
-          <div className="home-section__header home-section__header--compact">
-            <div>
-              <h2 id="activity-heading" className="home-section__title">Activity Log</h2>
+              <div className="home-section__actions">
+                <button
+                  className="button button--ghost"
+                  onClick={() => setActiveScreen('planner')}
+                >
+                  View full schedule
+                </button>
+                <button className="button button--primary">+ Add learning</button>
+              </div>
             </div>
-          </div>
 
-          <div className="activity-list">
-            {recentActivities.length > 0 ? (
-              recentActivities.map(activity => (
-                <ActivityLogItem
-                  key={activity.id}
-                  activity={activity}
-                  onDelete={deleteActivityEvent}
-                  onDismissTag={dismissActivityTag}
-                  onSave={updateActivityEvent}
-                />
-              ))
-            ) : (
-              <p className="activity-list__empty">
-                Activity you log from the bar below will gather here.
-              </p>
-            )}
-          </div>
+            <div className="learning-grid">
+              {learningItems.map(item => {
+                const Icon = getLearningIcon(item.kind)
+                const learningColor = getLearningColor(item.kind)
+
+                return (
+                  <article
+                    key={item.id}
+                    className="learning-card"
+                    style={{ '--learning-color': learningColor }}
+                  >
+                    <div className="learning-card__header">
+                      <div className="learning-card__icon">
+                        <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                      </div>
+
+                      <div className="learning-card__heading">
+                        <h3 className="learning-card__title">{item.title}</h3>
+                        <p className="learning-card__subtitle">{item.subtitle}</p>
+                      </div>
+
+                      <button
+                        className="learning-card__more"
+                        type="button"
+                        aria-label={`More options for ${item.title}`}
+                      >
+                        <MoreHorizontal size={18} strokeWidth={1.8} aria-hidden="true" />
+                      </button>
+                    </div>
+
+                    <div className="learning-card__body">
+                      {item.body}
+                    </div>
+
+                    <div className="learning-card__actions">
+                      <button
+                        className="learning-card__action learning-card__action--log"
+                        onClick={item.onLog}
+                      >
+                        Log
+                      </button>
+                      <button
+                        className="learning-card__action learning-card__action--view"
+                        onClick={item.onView}
+                      >
+                        View
+                      </button>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          </section>
         </div>
 
-        <AttendanceWidget />
-      </section>
+        {/*ANCHOR - Activity and attendance rail */}
+        <aside className="today-layout__rail" aria-label="Recent learning context">
+          <section className="home-section activity-section" aria-labelledby="activity-heading">
+            <div className="activity-panel">
+              <div className="home-section__header home-section__header--compact">
+                <div>
+                  <h2 id="activity-heading" className="home-section__title">Activity Log</h2>
+                </div>
+                <button
+                  className="activity-panel__link"
+                  type="button"
+                  onClick={() => setActiveScreen('journal')}
+                >
+                  View activity log
+                </button>
+              </div>
+
+              <div className="activity-timeline">
+                {recentActivities.length > 0 ? (
+                  recentActivities.map(activity => (
+                    <ActivityLogItem
+                      key={activity.id}
+                      activity={activity}
+                      subjects={subjects}
+                    />
+                  ))
+                ) : (
+                  <p className="activity-list__empty">
+                    Activity you log from the bar below will gather here.
+                  </p>
+                )}
+              </div>
+            </div>
+          </section>
+
+          <div className="today-layout__widget">
+            <AttendanceWidget />
+          </div>
+        </aside>
+      </div>
     </main>
   )
 }

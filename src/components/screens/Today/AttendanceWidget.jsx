@@ -28,11 +28,11 @@ const DOT_STYLES = {
 
 export default function AttendanceWidget() {
   return (
-    <div className="widget">
+    <section className="rail-section attendance-mini">
       <div className="widget__title">May Attendance</div>
 
       {/* Day-of-week labels */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4, marginBottom: 2 }}>
+      <div className="attendance-mini__weekdays">
         {DAY_LABELS.map((l, i) => (
           <div key={i} className="text-xs text-muted weight-bold"
             style={{ textAlign: 'center', textTransform: 'uppercase' }}>
@@ -42,7 +42,7 @@ export default function AttendanceWidget() {
       </div>
 
       {/* Calendar dots */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 }}>
+      <div className="attendance-mini__grid">
         {/* Empty offset cells */}
         {Array.from({ length: MAY_OFFSET }).map((_, i) => (
           <div key={`empty-${i}`} />
@@ -76,6 +76,6 @@ export default function AttendanceWidget() {
         <strong className="text-primary">17</strong> school days ·{' '}
         <strong className="text-primary">142</strong> this year
       </p>
-    </div>
+    </section>
   )
 }

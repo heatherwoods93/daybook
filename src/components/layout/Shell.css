@@ -7,11 +7,8 @@
 .shell {
   display: flex;
   width: 100%;
-  max-width: var(--content-max-width);
   height: 100vh;
-  margin: 0 auto;
   background: var(--surface-app);
-  box-shadow: var(--shadow-lg);
 }
 
 /*ANCHOR - Main content column */
