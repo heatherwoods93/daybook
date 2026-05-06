@@ -138,8 +138,16 @@
 }
 
 .nav-menu__icon {
-  font-size: 13px;
-  width: 16px;
-  text-align: center;
+  width: 17px;
+  height: 17px;
   flex-shrink: 0;
+  color: currentColor;
+  opacity: 0.78;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-menu__btn--active .nav-menu__icon {
+  opacity: 0.9;
 }

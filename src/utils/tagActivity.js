@@ -189,20 +189,11 @@ export const DOMAIN_KEYWORDS = {
     'recite', 'presentation',
   ],
 
-  creative: [
-    'build', 'building', 'made',
-    'create', 'creating',
-    'project', 'design',
-    'invent', 'imagine',
-    'game', 'world', 'story',
-  ],
 }
 
 export const FORMAT_KEYWORDS = {
-  book: ['book', 'novel', 'chapter'],
-  video: ['video', 'youtube', 'documentary'],
+  reading: ['read', 'reading', 'book', 'novel', 'chapter'],
   experiment: ['experiment', 'lab'],
-  game: ['game', 'minecraft'],
   project: ['project', 'build'],
   handsOn: ['built', 'made', 'assembled', 'sanded', 'hammered', 'cut'],
   fieldTrip: ['trip', 'museum', 'zoo', 'park'],
@@ -216,7 +207,6 @@ const TAG_LABELS = {
   life: 'life skills',
   language: 'language arts',
   coding: 'coding/tech',
-  creative: 'creative work',
 }
 
 const ART_CONTEXT = [
@@ -247,11 +237,6 @@ const RECIPE_MATH_CONTEXT = [
   'measure', 'measuring',
   'cup', 'cups', 'teaspoon', 'teaspoons',
   'tablespoon', 'tablespoons',
-]
-
-const MINECRAFT_CREATIVE_CONTEXT = [
-  'minecraft', 'built', 'build', 'building',
-  'village', 'hotel', 'world',
 ]
 
 const WOODWORKING_CONTEXT = [
@@ -325,10 +310,6 @@ function collectDomains(normalized) {
     domains.push('life', 'math')
   }
 
-  if (hasAnyKeyword(normalized, MINECRAFT_CREATIVE_CONTEXT) && keywordMatches(normalized, 'minecraft')) {
-    domains.push('creative')
-  }
-
   if (hasAnyKeyword(normalized, WOODWORKING_CONTEXT)) {
     domains.push('life')
   }
@@ -351,10 +332,6 @@ function collectFormats(normalized) {
       return true
     })
   ).map(([format]) => format)
-
-  if (keywordMatches(normalized, 'minecraft')) {
-    formats.push('game')
-  }
 
   if (hasAnyKeyword(normalized, WOODWORKING_CONTEXT)) {
     formats.push('handsOn')

@@ -3,6 +3,15 @@
 // Opens from the right. Triggered by BottomNav "More" tab.
 
 import './Drawer.css'
+import {
+  BookOpen,
+  CalendarDays,
+  ClipboardCheck,
+  FolderOpen,
+  Home,
+  NotebookPen,
+  X,
+} from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { CHILDREN } from '../../data/children'
 
@@ -10,17 +19,17 @@ const NAV_GROUPS = [
   {
     label: 'Plan',
     items: [
-      { id: 'today',      icon: '🏠', label: 'Today'       },
-      { id: 'planner',    icon: '📅', label: 'Weekly Plan' },
-      { id: 'subjects',   icon: '📚', label: 'Subjects'    },
-      { id: 'attendance', icon: '✅', label: 'Attendance'  },
+      { id: 'today',      icon: Home,           label: 'Today'       },
+      { id: 'planner',    icon: CalendarDays,   label: 'Weekly Plan' },
+      { id: 'subjects',   icon: BookOpen,       label: 'Subjects'    },
+      { id: 'attendance', icon: ClipboardCheck, label: 'Attendance'  },
     ],
   },
   {
     label: 'Record',
     items: [
-      { id: 'journal',   icon: '✏️', label: 'Log a Day' },
-      { id: 'portfolio', icon: '🗂️', label: 'Portfolio'  },
+      { id: 'journal',   icon: NotebookPen, label: 'Log a Day' },
+      { id: 'portfolio', icon: FolderOpen,  label: 'Portfolio'  },
     ],
   },
 ]
@@ -61,7 +70,7 @@ export default function Drawer() {
             onClick={() => setDrawerOpen(false)}
             aria-label="Close menu"
           >
-            ✕
+            <X size={18} strokeWidth={1.7} aria-hidden="true" />
           </button>
         </div>
 
@@ -87,16 +96,20 @@ export default function Drawer() {
           {NAV_GROUPS.map(group => (
             <div key={group.label} className="drawer__group">
               <div className="drawer__group-label">{group.label}</div>
-              {group.items.map(item => (
-                <button
-                  key={item.id}
-                  className={`drawer__nav-btn ${activeScreen === item.id ? 'drawer__nav-btn--active' : ''}`}
-                  onClick={() => navigate(item.id)}
-                >
-                  <span className="drawer__nav-icon">{item.icon}</span>
-                  {item.label}
-                </button>
-              ))}
+              {group.items.map(item => {
+                const Icon = item.icon
+
+                return (
+                  <button
+                    key={item.id}
+                    className={`drawer__nav-btn ${activeScreen === item.id ? 'drawer__nav-btn--active' : ''}`}
+                    onClick={() => navigate(item.id)}
+                  >
+                    <Icon className="drawer__nav-icon" size={18} strokeWidth={1.65} aria-hidden="true" />
+                    {item.label}
+                  </button>
+                )
+              })}
             </div>
           ))}
         </nav>

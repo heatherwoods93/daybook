@@ -118,3 +118,14 @@
 .sidebar__add-child:hover {
   color: rgba(255, 225, 168, 0.6);
 }
+
+.sidebar__add-child-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: currentColor;
+  opacity: 0.8;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

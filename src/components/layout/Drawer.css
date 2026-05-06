@@ -70,12 +70,13 @@
 }
 
 .drawer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: none;
   cursor: pointer;
   color: var(--text-inverse-muted);
-  font-size: var(--text-md);
-  font-family: var(--font-ui);
   padding: var(--space-1);
   line-height: 1;
   transition: color var(--transition-fast);
@@ -198,10 +199,18 @@
 }
 
 .drawer__nav-icon {
-  font-size: 16px;
-  width: 20px;
-  text-align: center;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
+  color: currentColor;
+  opacity: 0.78;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawer__nav-btn--active .drawer__nav-icon {
+  opacity: 0.9;
 }
 
 /* ── Footer ── */

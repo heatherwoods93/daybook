@@ -2,6 +2,14 @@
 // Sidebar navigation. Clicking a nav item sets activeScreen in context.
 
 import './NavMenu.css'
+import {
+  BookOpen,
+  CalendarDays,
+  ClipboardCheck,
+  FolderOpen,
+  Home,
+  NotebookPen,
+} from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 
 // Navigation structure — add new screens here
@@ -9,17 +17,17 @@ const NAV_GROUPS = [
   {
     label: 'Planner',
     items: [
-      { id: 'today',      label: 'Today',       icon: '🏠' },
-      { id: 'planner',    label: 'Weekly Plan',  icon: '📅' },
-      { id: 'subjects',   label: 'Subjects',     icon: '📚' },
-      { id: 'attendance', label: 'Attendance',   icon: '✅' },
+      { id: 'today',      label: 'Today',       icon: Home },
+      { id: 'planner',    label: 'Weekly Plan',  icon: CalendarDays },
+      { id: 'subjects',   label: 'Subjects',     icon: BookOpen },
+      { id: 'attendance', label: 'Attendance',   icon: ClipboardCheck },
     ],
   },
   {
     label: 'Journal',
     items: [
-      { id: 'journal',   label: 'Log a Day', icon: '✏️' },
-      { id: 'portfolio', label: 'Portfolio',  icon: '🗂️' },
+      { id: 'journal',   label: 'Log a Day', icon: NotebookPen },
+      { id: 'portfolio', label: 'Portfolio',  icon: FolderOpen },
     ],
   },
 ]
@@ -39,17 +47,29 @@ export default function NavMenu() {
           <div className="nav-menu__group-label">{group.label}</div>
 
           {group.items.map(item => (
-            <button
+            <NavMenuButton
               key={item.id}
-              className={`nav-menu__btn ${activeScreen === item.id ? 'nav-menu__btn--active' : ''}`}
+              item={item}
+              isActive={activeScreen === item.id}
               onClick={() => navigate(item.id)}
-            >
-              <span className="nav-menu__icon">{item.icon}</span>
-              {item.label}
-            </button>
+            />
           ))}
         </div>
       ))}
     </nav>
+  )
+}
+
+function NavMenuButton({ item, isActive, onClick }) {
+  const Icon = item.icon
+
+  return (
+    <button
+      className={`nav-menu__btn ${isActive ? 'nav-menu__btn--active' : ''}`}
+      onClick={onClick}
+    >
+      <Icon className="nav-menu__icon" size={17} strokeWidth={1.65} aria-hidden="true" />
+      {item.label}
+    </button>
   )
 }

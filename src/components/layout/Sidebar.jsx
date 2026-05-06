@@ -2,6 +2,7 @@
 // Main sidebar — logo, child switcher, navigation, add-child button.
 
 import './Sidebar.css'
+import { UserPlus } from 'lucide-react'
 import ChildSwitcher from './ChildSwitcher'
 import NavMenu from './NavMenu'
 
@@ -27,7 +28,8 @@ export default function Sidebar() {
       {/* Add child */}
       <div className="sidebar__bottom">
         <button className="sidebar__add-child">
-          ＋ Add child
+          <UserPlus className="sidebar__add-child-icon" size={16} strokeWidth={1.65} aria-hidden="true" />
+          Add child
         </button>
       </div>
 

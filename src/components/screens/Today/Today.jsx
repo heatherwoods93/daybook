@@ -17,7 +17,6 @@ import {
   PenLine,
 } from 'lucide-react'
 import { useApp } from '../../../context/AppContext'
-import AttendanceWidget from './AttendanceWidget'
 
 //ANCHOR - Preview data
 
@@ -28,7 +27,7 @@ const PROJECTS = [
     status: 'active',
     origin: 'started by you',
     lastActive: '2 days ago',
-    recent: ['Shark documentary', 'Shark facts page'],
+    next: ['Documentary: Shark Week'],
   },
   {
     id: 'fiction-writing',
@@ -36,7 +35,7 @@ const PROJECTS = [
     status: 'paused',
     origin: 'long-running project',
     lastActive: 'last week',
-    recent: ['Chapter outline draft'],
+    next: ['Chapter outline draft'],
   },
 ]
 
@@ -129,6 +128,7 @@ function getActivityTagKind(tag) {
   if (/coding/.test(label)) return 'math'
   if (/science/.test(label)) return 'science'
   if (/history/.test(label)) return 'history'
+  if (/reading/.test(label)) return 'language arts'
   if (/language/.test(label)) return 'language arts'
   if (/writing/.test(label)) return 'writing'
   if (/(art|music)/.test(label)) return 'music/art'
@@ -226,7 +226,7 @@ export default function Today() {
   //ANCHOR - Logging handlers
 
   function handleLogProject(project) {
-    addActivityEvent(`Worked on ${project.title}`, {
+    addActivityEvent(`${project.title}: ${project.next}`, {
       childId: activeChild.id,
       projectId: project.id,
       source: 'project_card',
@@ -236,7 +236,7 @@ export default function Today() {
   function handleLogCurriculum(subject, lesson) {
     const subjectTag = getSubjectTag(subject)
 
-    addActivityEvent(`Worked on ${subject.name}: ${lesson}`, {
+    addActivityEvent(`${subject.name}: ${lesson}`, {
       childId: activeChild.id,
       source: 'curriculum_card',
       subjectId: subject.id,
@@ -271,7 +271,7 @@ export default function Today() {
       subtitle: project.status === 'paused'
         ? `Paused, last active ${project.lastActive}`
         : `Active, last active ${project.lastActive}`,
-      body: project.recent[project.recent.length - 1] ?? project.origin,
+      body: project.next[project.next.length - 1] ?? project.origin,
       onLog: () => handleLogProject(project),
     })),
   ]
@@ -388,10 +388,6 @@ export default function Today() {
               </div>
             </div>
           </section>
-
-          <div className="today-layout__widget">
-            <AttendanceWidget />
-          </div>
         </aside>
       </div>
     </main>
