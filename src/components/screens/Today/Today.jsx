@@ -388,8 +388,6 @@ export default function Today() {
             )}
           </div>
         </div>
-
-        <AttendanceWidget />
       </section>
     </main>
   )
