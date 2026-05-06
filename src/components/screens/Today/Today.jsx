@@ -1,13 +1,19 @@
 // src/components/screens/Today/Today.jsx
 // Home / Today screen.
-// This version shifts Today away from checklist/progress pressure and toward:
-//   - active learning threads (Projects)
-//   - curriculum position (Learning Areas)
-//   - a calm activity feed (what happened)
 // The global ConversationalInput remains the single capture surface.
 
 import './Today.css'
 import { useState } from 'react'
+import {
+  BookOpen,
+  Calculator,
+  FlaskConical,
+  FolderOpen,
+  Globe2,
+  MoreHorizontal,
+  Palette,
+  PenLine,
+} from 'lucide-react'
 import { useApp } from '../../../context/AppContext'
 import AttendanceWidget from './AttendanceWidget'
 
@@ -30,20 +36,12 @@ const PROJECTS = [
   },
 ]
 
-const PROJECT_SUGGESTIONS = [
-  {
-    id: 'minecraft-hotel',
-    title: 'Minecraft Hotel Build',
-    reason: 'based on recent building activity',
-  },
-]
-
 const SUBJECT_TAGS = {
   algebra: 'math',
   biology: 'science',
   history: 'history',
   literature: 'language arts',
-  writing: 'language arts',
+  writing: 'writing',
 }
 
 function getSubjectLabel(subject) {
@@ -69,12 +67,40 @@ function getSubjectTag(subject) {
   const name = String(subject.name ?? '').toLowerCase()
   if (/(math|algebra|geometry)/.test(name)) return 'math'
   if (/(science|biology|chemistry|physics)/.test(name)) return 'science'
-  if (/(literature|reading|writing|language)/.test(name)) return 'language arts'
+  if (/(literature|reading|language)/.test(name)) return 'language arts'
+  if (/writing/.test(name)) return 'writing'
   if (/(history|geography|social studies)/.test(name)) return 'history'
-  if (/(art|drawing|painting)/.test(name)) return 'art'
-  if (/(music|piano|guitar)/.test(name)) return 'music'
-  if (/(coding|technology|computer|programming)/.test(name)) return 'coding/tech'
+  if (/(art|drawing|painting)/.test(name)) return 'music/art'
+  if (/(music|piano|guitar)/.test(name)) return 'music/art'
   return null
+}
+
+function getLearningColor(kind) {
+  const colors = {
+    'language arts': '#e26d5c',
+    science: '#8f9668',
+    history: '#e3a55f',
+    math: '#a86f83',
+    'music/art': '#f0a07d',
+    writing: '#9b7aa8',
+    project: '#aa7a5f',
+  }
+
+  return colors[kind] ?? colors.project
+}
+
+function getLearningIcon(kind) {
+  const icons = {
+    'language arts': BookOpen,
+    science: FlaskConical,
+    history: Globe2,
+    math: Calculator,
+    'music/art': Palette,
+    writing: PenLine,
+    project: FolderOpen,
+  }
+
+  return icons[kind] ?? FolderOpen
 }
 
 function formatActivityTime(createdAt) {
@@ -138,7 +164,7 @@ function ActivityLogItem({ activity, onDelete, onDismissTag, onSave }) {
               onClick={commitEdit}
               aria-label="Save activity"
             >
-              ✓
+              Save
             </button>
           </div>
 
@@ -182,7 +208,7 @@ function ActivityLogItem({ activity, onDelete, onDismissTag, onSave }) {
               onClick={() => setIsEditing(true)}
               aria-label="Edit activity"
             >
-              ✎
+              Edit
             </button>
           </div>
 
@@ -206,13 +232,12 @@ export default function Today() {
     addActivityEvent,
     deleteActivityEvent,
     dismissActivityTag,
+    setActiveScreen,
+    setActiveSubjectId,
     subjectsByChild,
     updateActivityEvent,
   } = useApp()
   const subjects = subjectsByChild[activeChild.id] ?? []
-  const recentActivities = activityEvents
-    .filter(activity => activity.childId === activeChild.id)
-    .slice(0, 6)
 
   function handleLogProject(project) {
     addActivityEvent(`Worked on ${project.title}`, {
@@ -233,105 +258,103 @@ export default function Today() {
     })
   }
 
+  const learningItems = [
+    ...PROJECTS.map(project => ({
+      id: `project-${project.id}`,
+      kind: 'project',
+      title: project.title,
+      subtitle: project.status === 'paused'
+        ? `Paused, last active ${project.lastActive}`
+        : `Active, last active ${project.lastActive}`,
+      body: project.recent[project.recent.length - 1] ?? project.origin,
+      onLog: () => handleLogProject(project),
+    })),
+    ...subjects.map(subject => {
+      const kind = getSubjectTag(subject) ?? getSubjectLabel(subject)
+      const lesson = getLessonLabel(subject)
+
+      return {
+        id: `subject-${subject.id}`,
+        kind,
+        title: subject.name,
+        subtitle: getUnitLabel(subject) ?? getCurriculumTitle(subject),
+        body: lesson,
+        onLog: () => handleLogCurriculum(subject, lesson),
+        onView: () => {
+          setActiveSubjectId(subject.id)
+          setActiveScreen('subjects')
+        },
+      }
+    }),
+  ]
+  const recentActivities = activityEvents
+    .filter(activity => activity.childId === activeChild.id)
+    .slice(0, 6)
+
   return (
     <main className="screen today-screen">
-      <section className="home-section" aria-labelledby="projects-heading">
+      <section className="home-section" aria-labelledby="today-learning-heading">
         <div className="home-section__header">
-          <div>
-            <h2 id="projects-heading" className="home-section__title">Projects</h2>
+          <h2 id="today-learning-heading" className="home-section__title">Today's Learning</h2>
+
+          <div className="home-section__actions">
+            <button
+              className="button button--ghost"
+              onClick={() => setActiveScreen('planner')}
+            >
+              View full schedule
+            </button>
+            <button className="button button--primary">+ Add learning</button>
           </div>
-          <button className="button button--ghost button--sm">+ Add project</button>
-        </div>
-
-        <div className="projects-grid">
-          {PROJECTS.map(project => (
-            <article key={project.id} className={`project-card project-card--${project.status}`}>
-              <div className="project-card__header">
-                <div>
-                  <h3 className="project-card__title">{project.title}</h3>
-                  <p className="project-card__meta">{project.origin} · last active {project.lastActive}</p>
-                </div>
-                {project.status === 'paused' && (
-                  <span className="badge badge--outline">Paused</span>
-                )}
-              </div>
-
-              <ul className="project-card__recent" aria-label={`Recent activity for ${project.title}`}>
-                {project.recent.map(item => <li key={item}>{item}</li>)}
-              </ul>
-
-              <div className="project-card__actions">
-                <button
-                  className="button button--primary button--sm"
-                  onClick={() => handleLogProject(project)}
-                >
-                  Log
-                </button>
-                <button className="button button--ghost button--sm">View</button>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {PROJECT_SUGGESTIONS.length > 0 && (
-          <details className="project-suggestions">
-            <summary>Possible projects ({PROJECT_SUGGESTIONS.length})</summary>
-            <div className="project-suggestions__list">
-              {PROJECT_SUGGESTIONS.map(suggestion => (
-                <article key={suggestion.id} className="project-suggestion-card">
-                  <div>
-                    <h3>{suggestion.title}</h3>
-                    <p>{suggestion.reason}</p>
-                  </div>
-                  <div className="project-suggestion-card__actions">
-                    <button className="button button--ghost button--sm">Add</button>
-                    <button className="button button--ghost button--sm">Dismiss</button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </details>
-        )}
-      </section>
-
-      <section className="home-section" aria-labelledby="learning-areas-heading">
-        <div className="home-section__header">
-          <div>
-            <h2 id="learning-areas-heading" className="home-section__title">Learning Areas</h2>
-          </div>
-          <button className="button button--ghost button--sm">+ Add area</button>
         </div>
 
         <div className="learning-grid">
-          {subjects.map(subject => {
-            const area = getSubjectLabel(subject)
-            const curriculum = getCurriculumTitle(subject)
-            const unit = getUnitLabel(subject)
-            const lesson = getLessonLabel(subject)
+          {learningItems.map(item => {
+            const Icon = getLearningIcon(item.kind)
+            const learningColor = getLearningColor(item.kind)
 
             return (
-              <article key={subject.id} className="learning-card">
-                <div className="learning-card__topline">
-                  <span className="learning-card__tag">{area}</span>
-                  {subject.done && <span className="badge badge--done">Logged</span>}
+              <article
+                key={item.id}
+                className="learning-card"
+                style={{ '--learning-color': learningColor }}
+              >
+                <div className="learning-card__header">
+                  <div className="learning-card__icon">
+                    <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                  </div>
+
+                  <div className="learning-card__heading">
+                    <h3 className="learning-card__title">{item.title}</h3>
+                    <p className="learning-card__subtitle">{item.subtitle}</p>
+                  </div>
+
+                  <button
+                    className="learning-card__more"
+                    type="button"
+                    aria-label={`More options for ${item.title}`}
+                  >
+                    <MoreHorizontal size={18} strokeWidth={1.8} aria-hidden="true" />
+                  </button>
                 </div>
 
-                <h3 className="learning-card__title">{curriculum}</h3>
-                {unit && <p className="learning-card__unit">{unit}</p>}
-
-                <div className="learning-card__lesson">
-                  <span className="learning-card__lesson-label">Current lesson</span>
-                  <span className="learning-card__lesson-title">{lesson}</span>
+                <div className="learning-card__body">
+                  {item.body}
                 </div>
 
-                <div className="learning-card__actions">
+                <div className="learning-card__footer">
                   <button
                     className="button button--primary button--sm"
-                    onClick={() => handleLogCurriculum(subject, lesson)}
+                    onClick={item.onLog}
                   >
                     Log
                   </button>
-                  <button className="button button--ghost button--sm">Adjust</button>
+                  <button
+                    className="button button--ghost button--sm"
+                    onClick={item.onView}
+                  >
+                    View
+                  </button>
                 </div>
               </article>
             )
