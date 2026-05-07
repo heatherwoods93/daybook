@@ -66,6 +66,12 @@
   border-color: var(--action-primary-hover);
 }
 
+.button--primary-dark {
+  background: var(--color-terracotta);
+  color: var(--text-on-action);
+  border-color: var(--color-terracotta);
+}
+
 /* Ghost — outlined */
 .button--ghost {
   background: var(--action-secondary);
@@ -96,8 +102,8 @@
 }
 
 .button--lg {
-  padding: var(--space-3) var(--space-6);
-  font-size: var(--text-md);
+  padding: 9px 18px;
+  font-size: var(--text-base);
 }
 
 /* Icon-only button */

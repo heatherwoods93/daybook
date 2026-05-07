@@ -96,7 +96,7 @@ export default function ConversationalInput() {
         </label>
 
         <button
-          className="button button--ghost-inverse"
+          className="button button--primary-dark button--lg"
           onClick={() => handleSubmit()}
           disabled={!text.trim()}
           aria-label="Log activity"

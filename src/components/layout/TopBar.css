@@ -166,3 +166,21 @@
     display: flex;
   }
 }
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .topbar--ambient {
+    gap: var(--space-3);
+  }
+
+  .topbar__ambient-right {
+    gap: var(--space-2);
+  }
+
+  .topbar__ambient-item {
+    gap: var(--space-2);
+  }
+
+  .topbar__ambient-item:not(:last-child)::after {
+    margin-left: var(--space-2);
+  }
+}

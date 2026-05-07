@@ -298,9 +298,8 @@ export default function Today() {
                   className="button button--ghost"
                   onClick={() => setActiveScreen('planner')}
                 >
-                  View full schedule
+                  View all
                 </button>
-                <button className="button button--primary">+ Add learning</button>
               </div>
             </div>
 
@@ -340,12 +339,6 @@ export default function Today() {
 
                     <div className="learning-card__actions">
                       <button
-                        className="learning-card__action learning-card__action--log"
-                        onClick={item.onLog}
-                      >
-                        Log
-                      </button>
-                      <button
                         className="learning-card__action learning-card__action--view"
                         onClick={item.onView}
                       >
@@ -365,14 +358,14 @@ export default function Today() {
             <div className="activity-panel">
               <div className="home-section__header home-section__header--compact">
                 <div>
-                  <h2 id="activity-heading" className="home-section__title">Activity Log</h2>
+                  <h2 id="activity-heading" className="home-section__title">Recent Activity</h2>
                 </div>
                 <button
-                  className="activity-panel__link"
+                  className="button button--ghost"
                   type="button"
                   onClick={() => setActiveScreen('journal')}
                 >
-                  View activity log
+                  View Journal
                 </button>
               </div>
 
