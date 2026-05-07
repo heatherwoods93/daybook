@@ -3,19 +3,17 @@
 /*ANCHOR - Sidebar container */
 
 .sidebar {
-  --sidebar-bg: #432929;
-  --sidebar-text: #eee0cbb8;
-  --sidebar-text-hover: #e3d8bbe8;
-  --sidebar-divider: rgba(214, 202, 169, 0.075);
   width: var(--sidebar-width);
   min-width: var(--sidebar-width);
   background: var(--sidebar-bg);
   color: var(--sidebar-text);
   display: flex;
   flex-direction: column;
-  position: relative;
+  position: sticky;
+  top: 0;
   overflow: hidden;
   flex-shrink: 0;
+  height: 100vh;
 }
 
 /* Mobile: hide sidebar */
@@ -54,7 +52,7 @@
   font-weight: var(--weight-semibold);
   letter-spacing: 0.12em;
   line-height: var(--leading-snug);
-  opacity: 0.34;
+  opacity: 0.5;
   text-transform: uppercase;
 }
 
@@ -110,7 +108,7 @@
 /*ANCHOR - Sidebar logo */
 
 .sidebar__logo {
-  padding: var(--space-6) var(--space-5) var(--space-5);
+  padding: var(--space-7) var(--space-5) var(--space-5);
   flex-shrink: 0;
 }
 

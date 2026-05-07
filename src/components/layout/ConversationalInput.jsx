@@ -109,21 +109,28 @@ export default function ConversationalInput() {
       )}
 
       <div className="conv-input__bar">
-        <input
-          ref={inputRef}
-          className="input conv-input__field"
-          placeholder="we hyperfocused on sharks all week"
-          value={text}
-          onChange={e => setText(e.target.value)}
-          onKeyDown={handleKeyDown}
-        />
+        <div className="conv-input__icon" aria-hidden="true">
+          <span className="conv-input__shine" />
+        </div>
+
+        <label className="conv-input__prompt">
+          <input
+            ref={inputRef}
+            className="conv-input__field"
+            placeholder="Tell me what happened today..."
+            value={text}
+            onChange={e => setText(e.target.value)}
+            onKeyDown={handleKeyDown}
+          />
+        </label>
+
         <button
-          className="button button--primary conv-input__submit"
+          className="button button--ghost-inverse"
           onClick={() => handleSubmit()}
           disabled={!text.trim()}
           aria-label="Log activity"
         >
-          <span className="conv-input__arrow">+</span>
+          Log it
         </button>
       </div>
     </div>

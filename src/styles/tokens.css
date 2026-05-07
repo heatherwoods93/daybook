@@ -305,4 +305,10 @@
   --topbar-height:      64px;
   --bottomnav-height:   64px;
   --content-max-width: none;
+  
+  --sidebar-bg: #432929;
+  --sidebar-text: #eee0cbb8;
+  --sidebar-text-hover: #e3d8bbe8;
+  --sidebar-divider: rgba(214, 202, 169, 0.075);
+
 }

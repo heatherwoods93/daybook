@@ -3,8 +3,7 @@
 /*ANCHOR - screens */
 .screen {
   flex: 1;
-  overflow-y: auto;
-  padding: var(--space-6) clamp(var(--space-5), 3vw, var(--space-10));
+  padding: var(--space-6) clamp(var(--space-5), 3vw, var(--space-10)) var(--space-10);
   scrollbar-width: thin;
   scrollbar-color: var(--border-default) transparent;
 }

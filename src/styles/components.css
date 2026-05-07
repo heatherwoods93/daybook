@@ -38,7 +38,7 @@
   border: 1.5px solid transparent;
   font-family: var(--font-ui);
   font-size: var(--text-base);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
