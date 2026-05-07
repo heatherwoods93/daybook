@@ -35,6 +35,12 @@ function mergeActivityTags(...tagGroups) {
     })
 }
 
+function filterActivityTags(tags, blockedTagIds = []) {
+  const blocked = new Set(blockedTagIds)
+  if (blocked.size === 0) return tags
+  return tags.filter(tag => !blocked.has(tag.id))
+}
+
 const SEEDED_ACTIVITY_EVENTS = [
   {
     id: 'activity-1',
@@ -98,6 +104,13 @@ export function AppProvider({ children }) {
     const tagHints = (options.tagHints ?? [])
       .map(tag => makeActivityTag(tag.label, tag.type))
       .filter(Boolean)
+    const blockedTagIds = (options.blockedTags ?? [])
+      .map(tag => makeActivityTag(tag.label, tag.type)?.id)
+      .filter(Boolean)
+    const tags = filterActivityTags(
+      mergeActivityTags(tagHints, tagActivity(trimmed)),
+      blockedTagIds
+    )
 
     const event = {
       id: `activity-${Date.now()}`,
@@ -108,7 +121,8 @@ export function AppProvider({ children }) {
       projectId: options.projectId,
       subjectId: options.subjectId,
       tagHints,
-      tags: mergeActivityTags(tagHints, tagActivity(trimmed)),
+      blockedTagIds,
+      tags,
       dismissedTagIds: [],
     }
 
@@ -124,7 +138,10 @@ export function AppProvider({ children }) {
       event.id === eventId
         ? (() => {
             const tagHints = event.tagHints ?? []
-            const tags = mergeActivityTags(tagHints, tagActivity(trimmed))
+            const tags = filterActivityTags(
+              mergeActivityTags(tagHints, tagActivity(trimmed)),
+              event.blockedTagIds
+            )
             const tagIds = new Set(tags.map(tag => tag.id))
             return {
               ...event,

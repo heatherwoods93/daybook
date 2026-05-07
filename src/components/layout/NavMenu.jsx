@@ -43,8 +43,8 @@ export default function NavMenu() {
   return (
     <nav className="nav-menu">
       {NAV_GROUPS.map(group => (
-        <div key={group.label}>
-          <div className="nav-menu__group-label">{group.label}</div>
+        <div key={group.label} className="sidebar-section nav-menu__section">
+          <div className="sidebar-section__label">{group.label}</div>
 
           {group.items.map(item => (
             <NavMenuButton
@@ -65,7 +65,7 @@ function NavMenuButton({ item, isActive, onClick }) {
 
   return (
     <button
-      className={`nav-menu__btn ${isActive ? 'nav-menu__btn--active' : ''}`}
+      className={`sidebar-row nav-menu__btn ${isActive ? 'nav-menu__btn--active' : ''}`}
       onClick={onClick}
     >
       <Icon className="nav-menu__icon" size={17} strokeWidth={1.65} aria-hidden="true" />

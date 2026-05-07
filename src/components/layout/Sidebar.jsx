@@ -11,23 +11,22 @@ export default function Sidebar() {
     <aside className="sidebar">
 
       {/* Logo */}
-      <div className="sidebar__logo">
+      <div className="sidebar-section sidebar__logo">
         <div className="sidebar__wordmark">
           <span className="sidebar__wordmark-icon" aria-hidden="true" />
           Daybook
         </div>
-        <div className="sidebar__tagline">Learning happens everywhere</div>
       </div>
-
-      {/* Child switcher */}
-      <ChildSwitcher />
 
       {/* Navigation */}
       <NavMenu />
 
+      {/* Child switcher */}
+      <ChildSwitcher />
+
       {/* Add child */}
-      <div className="sidebar__bottom">
-        <button className="sidebar__add-child">
+      <div className="sidebar-section sidebar__bottom">
+        <button className="sidebar-row sidebar__add-child">
           <UserPlus className="sidebar__add-child-icon" size={16} strokeWidth={1.65} aria-hidden="true" />
           Add child
         </button>

@@ -226,10 +226,18 @@ export default function Today() {
   //ANCHOR - Logging handlers
 
   function handleLogProject(project) {
+    const blocksLanguageArts = /\bresearch\b/i.test(project.title)
+    const blocksReading = /\b(fiction|writing)\b/i.test(project.title)
+    const blockedTags = [
+      blocksLanguageArts ? { label: 'language arts', type: 'domain' } : null,
+      blocksReading ? { label: 'reading', type: 'format' } : null,
+    ].filter(Boolean)
+
     addActivityEvent(`${project.title}: ${project.next}`, {
       childId: activeChild.id,
       projectId: project.id,
       source: 'project_card',
+      blockedTags,
     })
   }
 
@@ -268,9 +276,6 @@ export default function Today() {
       id: `project-${project.id}`,
       kind: 'project',
       title: project.title,
-      subtitle: project.status === 'paused'
-        ? `Paused, last active ${project.lastActive}`
-        : `Active, last active ${project.lastActive}`,
       body: project.next[project.next.length - 1] ?? project.origin,
       onLog: () => handleLogProject(project),
     })),

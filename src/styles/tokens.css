@@ -41,8 +41,9 @@
 
   /* Warm neutrals */
   --color-old-lace:      #faf8f3;   /* main content background — warm near-white */
-  --color-vanilla:       #e4d6a6;   /* warm yellow-cream accent */
-  --color-soft-peach:    #ffe1a8;   /* logo wordmark color on dark */
+  --color-light-cream:   #c8be9d;   /* secondary surface, off-white accent */
+  --color-vanilla:       #ded0a0;   /* warm yellow-cream accent */
+  --color-soft-peach:    #f5d498;   /* logo wordmark color on dark */
   --color-apricot:       #fcd39f;   /* secondary warm — off/holiday states */
 
   /* Sage — completion, calm, done states */
@@ -89,7 +90,7 @@
   --text-primary:        var(--color-mocha);             /* headings, body on light */
   --text-secondary:      var(--color-mocha-mid);         /* supporting body text */
   --text-muted:          var(--color-mocha-light);       /* hints, labels, metadata */
-  --text-inverse:        var(--color-soft-peach);        /* text on dark sidebar */
+  --text-inverse:        var(--color-light-cream);          /* text on dark sidebar */
   --text-inverse-muted:  rgba(255, 225, 168, 0.38);      /* muted text on sidebar */
   --text-inverse-dim:    rgba(255, 225, 168, 0.24);      /* very muted on sidebar */
   --text-on-action:      #ffffff;                        /* text on coral buttons */
@@ -226,7 +227,7 @@
   --tracking-normal:  0;
   --tracking-wide:    0.05em;
   --tracking-wider:   0.08em;
-  --tracking-widest:  0.1em;
+  --tracking-widest:  0.12em;
 
 /*ANCHOR - Spacing tokens */
 

@@ -12,14 +12,14 @@ export default function ChildSwitcher() {
   const { activeChildId, setActiveChildId } = useApp()
 
   return (
-    <div className="child-switcher">
-      <div className="label label--inverse">Children</div>
+    <div className="sidebar-section child-switcher">
+      <div className="sidebar-section__label">Children</div>
 
       <div className="child-switcher__list">
         {CHILDREN.map(child => (
           <button
             key={child.id}
-            className={`child-switcher__btn ${activeChildId === child.id ? 'child-switcher__btn--active' : ''}`}
+            className={`sidebar-row child-switcher__btn ${activeChildId === child.id ? 'child-switcher__btn--active' : ''}`}
             onClick={() => setActiveChildId(child.id)}
           >
             {/* Avatar */}
@@ -32,10 +32,10 @@ export default function ChildSwitcher() {
 
             {/* Name + grade */}
             <div className="child-switcher__info">
-              <div className={`child-switcher__name ${activeChildId !== child.id ? 'child-switcher__name--inactive' : ''}`}>
+              <div className={`sidebar-row__label child-switcher__name ${activeChildId !== child.id ? 'child-switcher__name--inactive' : ''}`}>
                 {child.name}
               </div>
-              <div className="child-switcher__grade">{child.grade}</div>
+              <div className="sidebar-row__meta child-switcher__grade">{child.grade}</div>
             </div>
           </button>
         ))}
