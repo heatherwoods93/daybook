@@ -70,11 +70,6 @@ export default function ConversationalInput() {
     }
   }
 
-  function dismiss() {
-    setResponse(null)
-    setJournalAdded(false)
-  }
-
   function handleKeyDown(e) {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault()
@@ -84,30 +79,6 @@ export default function ConversationalInput() {
 
   return (
     <div className="conv-input">
-      {response && (
-        <div className="conv-input__response">
-          <div className="conv-input__response-header">
-            <p className="conv-input__confirmation">{response.confirmation}</p>
-            <button className="conv-input__dismiss" onClick={dismiss} aria-label="Dismiss">x</button>
-          </div>
-
-          <div className="conv-input__actions">
-            <button
-              className="button button--ghost button--sm"
-              onClick={handleAddToJournal}
-              disabled={addingToJournal || journalAdded}
-            >
-              {addingToJournal
-                ? <><span className="spinner" /> Adding...</>
-                : journalAdded
-                ? 'Added to journal'
-                : '+ Add to journal'
-              }
-            </button>
-          </div>
-        </div>
-      )}
-
       <div className="conv-input__bar">
         <div className="conv-input__icon" aria-hidden="true">
           <span className="conv-input__shine" />
@@ -130,7 +101,7 @@ export default function ConversationalInput() {
           disabled={!text.trim()}
           aria-label="Log activity"
         >
-          Log it
+          Add
         </button>
       </div>
     </div>
