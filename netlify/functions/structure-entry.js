@@ -155,8 +155,9 @@ export const handler = async (event) => {
   }
 
   let text
+  let enrichment = null
   try {
-    ;({ text } = JSON.parse(event.body))
+    ;({ text, enrichment = null } = JSON.parse(event.body))
   } catch {
     return { statusCode: 400, body: JSON.stringify({ error: 'Invalid request body' }) }
   }
@@ -173,6 +174,20 @@ export const handler = async (event) => {
   }
 
   let res
+  const userContent = enrichment
+    ? `Entry text:
+${trimmed}
+
+Deterministic NLP context, for light guidance only:
+${JSON.stringify({
+  titleCandidate: enrichment.titleCandidate,
+  likelySubjects: enrichment.likelySubjects,
+  detectedProjects: enrichment.detectedProjects,
+  detectedChildren: enrichment.detectedChildren,
+  confidence: enrichment.confidence,
+})}`
+    : trimmed
+
   try {
     res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -185,7 +200,7 @@ export const handler = async (event) => {
         model: ENTRY_MODEL,
         max_tokens: 500,
         system: SYSTEM_PROMPT,
-        messages: [{ role: 'user', content: trimmed }],
+        messages: [{ role: 'user', content: userContent }],
       }),
     })
   } catch (error) {
