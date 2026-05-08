@@ -2,7 +2,7 @@
 // Mini attendance calendar shown on the Today screen.
 // May 2025 starts on Thursday (offset index 4).
 
-// Seed data
+{/*ANCHOR - MOCK DATA */}
 
 const MAY_OFFSET = 4 // Thursday = index 4 in Sun-based week
 const MAY_DAYS   = 31
@@ -11,7 +11,7 @@ const SCHOOL_THROUGH = 20 // days marked as school (seed data)
 
 const DAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
 
-// Helpers
+{/*ANCHOR - helpers */}
 
 function getDotType(day) {
   if (day === TODAY)              return 'today'
@@ -32,14 +32,16 @@ const DOT_STYLES = {
   future: { background: 'var(--border-subtle)',color: 'var(--text-muted)' },
 }
 
-// Widget
+//SECTION - ATTENDANCE WIDGET
 
 export default function AttendanceWidget() {
   return (
     <section className="rail-section attendance-mini">
       <div className="widget__title">May Attendance</div>
 
-      {/* Day-of-week labels */}
+
+      {/*ANCHOR - DAY LABELS */}
+
       <div className="attendance-mini__weekdays">
         {DAY_LABELS.map((l, i) => (
           <div key={i} className="text-xs text-muted weight-bold"
@@ -49,7 +51,8 @@ export default function AttendanceWidget() {
         ))}
       </div>
 
-      {/* Calendar dots */}
+      {/*ANCHOR - calendar dots */}
+      
       <div className="attendance-mini__grid">
         {/* Empty offset cells */}
         {Array.from({ length: MAY_OFFSET }).map((_, i) => (

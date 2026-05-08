@@ -17,7 +17,9 @@ export default function ProjectCard({ project }) {
     >
       <div className="today-card__stripe project-card__stripe" aria-hidden="true" />
 
-      {/* Desktop media */}
+      
+      {/*ANCHOR - desktop card cover image */}
+
       <div className="project-card__media" aria-hidden="true">
         {project.thumbnail ? (
           <img src={project.thumbnail} alt="" />
@@ -26,8 +28,11 @@ export default function ProjectCard({ project }) {
         )}
       </div>
 
+
       <div className="project-card__main">
-        {/* Header */}
+
+        {/*ANCHOR - card header */}
+
         <div className="today-card__header project-card__topline">
           <div className="today-card__mark project-card__compact-mark" aria-hidden="true">
             {project.title.slice(0, 1)}
@@ -40,13 +45,17 @@ export default function ProjectCard({ project }) {
           </div>
         </div>
 
-        {/* Focus */}
+
+        {/*ANCHOR - current lesson */}
+
         <div className="project-card__section">
           <h4>Current Focus</h4>
           <p>{project.currentFocus}</p>
         </div>
 
-        {/* Next step */}
+
+        {/*ANCHOR - next lesson */}
+
         <div className="project-card__next">
           <ChevronRight size={17} strokeWidth={1.9} aria-hidden="true" />
           <div>
@@ -55,15 +64,20 @@ export default function ProjectCard({ project }) {
           </div>
         </div>
 
-        {/* Resources */}
+        
+        {/*ANCHOR - resource buttons */}
+
         <div className="today-card__resources project-card__resources" aria-label={`${project.title} resources`}>
           {project.resources.map(resource => (
             <ResourcePill key={resource.id} resource={resource} />
           ))}
         </div>
+        
       </div>
 
-      {/* Recent activity */}
+
+      {/*ANCHOR - recent activity */}
+
       <aside className="project-card__aside" aria-label={`${project.title} recent activity`}>
         <button className="project-card__menu" type="button" aria-label={`More options for ${project.title}`}>
           <MoreHorizontal size={18} strokeWidth={1.8} aria-hidden="true" />
