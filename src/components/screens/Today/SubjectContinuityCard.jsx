@@ -1,4 +1,3 @@
-import './TodayCard.css'
 import {
   BookOpen,
   FlaskConical,

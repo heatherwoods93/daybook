@@ -1,4 +1,3 @@
-import './RecentLearningCard.css'
 import { MapPin } from 'lucide-react'
 
 export default function RecentLearningCard({ item }) {
