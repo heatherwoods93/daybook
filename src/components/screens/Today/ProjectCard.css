@@ -4,8 +4,9 @@
   --project-accent: var(--color-coral);
   position: relative;
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr) minmax(260px, 0.36fr);
+  grid-template-columns: 112px minmax(0, 1fr) minmax(220px, 0.32fr);
   gap: var(--space-5);
+  min-width: 0;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -55,6 +56,10 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-3);
+}
+
+.project-card__compact-mark {
+  display: none;
 }
 
 .project-card__child {
@@ -259,7 +264,7 @@
   font-weight: var(--weight-medium);
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1280px) {
   .project-card {
     grid-template-columns: 96px minmax(0, 1fr);
   }
@@ -273,7 +278,7 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1100px) {
   .project-card {
     grid-template-columns: 1fr;
     gap: var(--space-4);
@@ -281,7 +286,51 @@
   }
 
   .project-card__media {
-    min-height: 120px;
+    display: none;
+  }
+
+  .project-card__topline {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    justify-content: start;
+    gap: var(--space-3);
+  }
+
+  .project-card__compact-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--project-accent) 14%, white);
+    color: var(--project-accent);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-medium);
+    line-height: 1;
+  }
+
+  .project-card__section {
+    margin-top: var(--space-4);
+  }
+
+  .project-card__next,
+  .project-card__resources {
+    margin-top: var(--space-3);
+  }
+
+  .project-card__aside {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .project-card {
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-3) var(--space-4) calc(var(--space-5) + 6px);
   }
 
   .project-card__aside {

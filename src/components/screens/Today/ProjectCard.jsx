@@ -20,6 +20,10 @@ export default function ProjectCard({ project }) {
 
       <div className="project-card__main">
         <div className="project-card__topline">
+          <div className="project-card__compact-mark" aria-hidden="true">
+            {project.title.slice(0, 1)}
+          </div>
+
           <div>
             <p className="project-card__child">{project.childName}</p>
             <h3 className="project-card__title">{project.title}</h3>

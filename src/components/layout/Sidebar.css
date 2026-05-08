@@ -22,8 +22,8 @@
   display: none;
 }
 
-/* Mobile: hide sidebar */
-@media (max-width: 767px) {
+/* Tablet/mobile: use drawer navigation instead of persistent sidebar */
+@media (max-width: 1099px) {
 
   .sidebar {
     display: none;

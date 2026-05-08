@@ -2,7 +2,7 @@
 // Top bar: desktop shows ambient readiness, mobile keeps wordmark + child avatars.
 
 import './TopBar.css'
-import { CalendarDays, Leaf, NotebookPen, Sun } from 'lucide-react'
+import { CalendarDays, Leaf, Menu, NotebookPen, Sun } from 'lucide-react'
 import { useApp } from '../../context/AppContext'
 import { CHILDREN } from '../../data/children'
 
@@ -19,10 +19,19 @@ function AmbientItem({ icon, label, sub }) {
 }
 
 export default function TopBar() {
-  const { activeChildId, setActiveChildId, activeChild } = useApp()
+  const { activeChildId, setActiveChildId, activeChild, setDrawerOpen } = useApp()
 
   return (
     <header className="topbar topbar--ambient">
+      <button
+        className="topbar__menu"
+        type="button"
+        onClick={() => setDrawerOpen(true)}
+        aria-label="Open navigation menu"
+      >
+        <Menu size={20} strokeWidth={1.8} aria-hidden="true" />
+      </button>
+
       <div className="topbar__wordmark">Daybook</div>
 
       <div className="topbar__ambient-left">

@@ -40,10 +40,10 @@
   transform: translateX(0);
 }
 
-/* Only show backdrop on mobile */
-/*ANCHOR - Drawer mobile backdrop */
+/* Only show backdrop when the persistent sidebar is collapsed */
+/*ANCHOR - Drawer collapsed-nav backdrop */
 
-@media (max-width: 767px) {
+@media (max-width: 1099px) {
   .drawer__backdrop--visible {
     display: block;
   }

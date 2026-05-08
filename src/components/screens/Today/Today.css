@@ -1,7 +1,10 @@
 /* src/components/screens/Today/Today.css */
 
-.screen {
+.today-screen {
   flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
   padding: var(--space-7) clamp(var(--space-5), 3vw, var(--space-10)) var(--space-12);
 }
 
@@ -150,19 +153,24 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  min-width: 0;
 }
 
 .subject-continuity-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-5);
+  min-width: 0;
 }
 
 .recent-learning-grid {
   position: relative;
   display: flex;
   gap: var(--space-4);
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: visible;
   padding-top: var(--space-7);
   padding-bottom: var(--space-2);
   scrollbar-width: thin;
@@ -200,7 +208,7 @@
 }
 
 @media (max-width: 560px) {
-  .screen {
+  .today-screen {
     padding: var(--space-5) var(--space-4) var(--space-8);
   }
 
