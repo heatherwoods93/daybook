@@ -6,6 +6,7 @@
 import { CHILDREN } from '../../../data/children'
 
 export default function EntryCard({ entry }) {
+  const tags = entry.tags ?? []
   // Resolve full child objects from ids
   const entryChildren = entry.childIds
     .map(id => CHILDREN.find(c => c.id === id))
@@ -33,13 +34,15 @@ export default function EntryCard({ entry }) {
       {entry.title && <h3 className="entry-card__title">{entry.title}</h3>}
       <p className="entry-card__body">{entry.body}</p>
 
-      <div className="entry-card__tags">
-        {entry.tags.map((tag, i) => (
-          <span key={i} className={`tag tag--${tag.variant}`}>
-            {tag.label}
-          </span>
-        ))}
-      </div>
+      {tags.length > 0 && (
+        <div className="entry-card__tags">
+          {tags.map((tag, i) => (
+            <span key={i} className={`tag tag--${tag.variant}`}>
+              {tag.label}
+            </span>
+          ))}
+        </div>
+      )}
     </article>
   )
 }

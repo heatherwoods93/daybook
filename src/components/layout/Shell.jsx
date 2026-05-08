@@ -32,7 +32,7 @@ const SCREENS = {
 // Screen metadata — title and subtitle shown in the topbar
 export const SCREEN_META = {
   today:      { title: 'Today',           sub: 'Friday, May 2 · Week 32 · Day B' },
-  journal:    { title: 'Learning Journal', sub: 'Log what happened — Daybook finds the learning' },
+  journal:    { title: 'Learning Journal', sub: 'Capture what happened lately' },
   planner:    { title: 'Weekly Plan',     sub: 'Week of April 28 · A/B Rotating schedule' },
   subjects:   { title: 'Subjects',        sub: 'Maya · 9th Grade · 5 active subjects' },
   attendance: { title: 'Attendance',      sub: '142 school days · 2024–2025' },
@@ -42,6 +42,7 @@ export const SCREEN_META = {
 export default function Shell() {
   const { activeScreen } = useApp()
   const ActiveScreen = SCREENS[activeScreen] ?? Today
+  const showConversationalInput = activeScreen !== 'journal'
 
   return (
     <div className="shell">
@@ -52,7 +53,7 @@ export default function Shell() {
           <TopBar />
           <ActiveScreen />
         </div>
-        <ConversationalInput />
+        {showConversationalInput && <ConversationalInput />}
         <BottomNav />
       </div>
 

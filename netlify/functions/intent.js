@@ -3,6 +3,8 @@
 // Receives the parent's natural-language message, returns structured actions + confirmation.
 // The API key never leaves the server.
 
+import { ENTRY_MODEL } from './model-constants.js'
+
 const SYSTEM_PROMPT = `You are Daybook, a calm and capable homeschool assistant. The parent just typed something. Understand what happened or what they want to do, then respond.
 
 Return ONLY valid JSON — no markdown, no preamble:
@@ -20,7 +22,7 @@ IMPORTANT — check_subject: ONLY include this action when the parent explicitly
 
 Voice: warm but not effusive. Speak like a capable friend with a perfect memory and zero opinions about how they homeschool. Never imply they're behind or should have done something differently.`
 
-exports.handler = async (event) => {
+export const handler = async (event) => {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: 'Method Not Allowed' }
   }
@@ -49,7 +51,7 @@ exports.handler = async (event) => {
       'anthropic-version': '2023-06-01',
     },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-6',
+      model: ENTRY_MODEL,
       max_tokens: 512,
       system: SYSTEM_PROMPT,
       messages: [{ role: 'user', content: text }],

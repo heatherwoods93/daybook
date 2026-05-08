@@ -1,33 +1,48 @@
 // src/components/layout/ConversationalInput.jsx
 // Persistent input bar. The parent tells Daybook what happened;
-// the Activity Log is updated immediately, without AI.
+// Haiku lightly structures the note before the Activity Log is updated.
 
 import { useState, useRef } from 'react'
 import './ConversationalInput.css'
 import { useApp } from '../../context/AppContext'
-import { CHILDREN } from '../../data/children'
-
-const TAG_VARIANTS = ['coral', 'sage', 'apricot', 'wine', 'vanilla']
+import {
+  fallbackEntryStructure,
+  resolveChildIds,
+  structureEntryText,
+  subjectsToActivityTagHints,
+  subjectsToJournalTags,
+} from '../../utils/entryStructure'
 
 export default function ConversationalInput() {
   const { setActiveScreen, addJournalEntry, addActivityEvent, activeChildId } = useApp()
   const [text, setText] = useState('')
   const [submittedText, setSubmittedText] = useState('')
+  const [structuredEntry, setStructuredEntry] = useState(null)
   const [response, setResponse] = useState(null)
   const [addingToJournal, setAddingToJournal] = useState(false)
   const [journalAdded, setJournalAdded] = useState(false)
   const inputRef = useRef(null)
 
-  function handleSubmit(value) {
+  async function handleSubmit(value) {
     const input = (value ?? text).trim()
     if (!input) return
 
-    const event = addActivityEvent(input, {
-      childId: activeChildId,
+    let structured = fallbackEntryStructure(input)
+    try {
+      structured = await structureEntryText(input)
+    } catch {
+      structured = fallbackEntryStructure(input)
+    }
+
+    const childIds = resolveChildIds(structured.childNames, [activeChildId])
+    const event = addActivityEvent(structured.text, {
+      childId: childIds[0] ?? activeChildId,
       source: 'manual',
+      tagHints: subjectsToActivityTagHints(structured.subjects),
     })
 
-    setSubmittedText(input)
+    setSubmittedText(structured.text)
+    setStructuredEntry(structured)
     setText('')
     setJournalAdded(false)
     setResponse({
@@ -39,26 +54,22 @@ export default function ConversationalInput() {
   async function handleAddToJournal() {
     setAddingToJournal(true)
     try {
-      const res = await fetch('/api/find-learning', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: submittedText }),
-      })
-      if (!res.ok) throw new Error()
-      const parsed = await res.json()
-
-      const tags = parsed.subjects.map((label, i) => ({
-        label: `${parsed.emojis[i] ?? 'Learning'} ${label}`,
-        variant: TAG_VARIANTS[i % TAG_VARIANTS.length],
-      }))
+      let structured = structuredEntry ?? fallbackEntryStructure(submittedText)
+      if (!structuredEntry) {
+        try {
+          structured = await structureEntryText(submittedText)
+        } catch {
+          structured = fallbackEntryStructure(submittedText)
+        }
+      }
 
       addJournalEntry({
         id: `je-${Date.now()}`,
         date: new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }),
-        childIds: CHILDREN.map(c => c.id),
-        title: parsed.title,
-        body: parsed.narrative,
-        tags,
+        childIds: resolveChildIds(structured.childNames, [activeChildId]),
+        title: structured.title,
+        body: structured.text,
+        tags: subjectsToJournalTags(structured.subjects),
       })
 
       setJournalAdded(true)

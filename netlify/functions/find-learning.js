@@ -3,12 +3,14 @@
 // Receives a parent's description of the day, returns subject tags + portfolio narrative.
 // The API key never leaves the server.
 
+import { INSIGHT_MODEL } from './model-constants.js'
+
 const SYSTEM_PROMPT = `You are Daybook's learning recognition AI for homeschool and unschool families.
 Given a parent's description of what their child did, identify the genuine educational value.
 Respond ONLY with valid JSON — no markdown, no preamble:
 {"title":"3-6 word descriptive title, e.g. Gulf Coast Zoo Field Trip","subjects":["3-6 concise learning area labels"],"emojis":["one emoji per subject"],"narrative":"2-3 sentence portfolio-ready description, third person, warm but professional","hours":1.5}`
 
-exports.handler = async (event) => {
+export const handler = async (event) => {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: 'Method Not Allowed' }
   }
@@ -37,7 +39,7 @@ exports.handler = async (event) => {
       'anthropic-version': '2023-06-01',
     },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-6',
+      model: INSIGHT_MODEL,
       max_tokens: 1000,
       system: SYSTEM_PROMPT,
       messages: [{ role: 'user', content: text }],

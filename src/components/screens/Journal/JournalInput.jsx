@@ -1,122 +1,79 @@
 // src/components/screens/Journal/JournalInput.jsx
-// The dark input box where parents log what happened.
-// Calls the Anthropic API and renders an AIResult on success.
+// The journal input box where parents log what happened.
 
 import { useState } from 'react'
+import { useApp } from '../../../context/AppContext'
 import { CHILDREN } from '../../../data/children'
-import AIResult from './AIResult'
-
-// Tag variant cycle — maps response subjects to tag colour classes
-const TAG_VARIANTS = ['coral', 'sage', 'apricot', 'wine', 'vanilla']
+import {
+  fallbackEntryStructure,
+  resolveChildIds,
+  structureEntryText,
+  subjectsToJournalTags,
+} from '../../../utils/entryStructure'
 
 export default function JournalInput() {
+  const { addJournalEntry } = useApp()
   const [text, setText] = useState('')
-  const [selectedChildIds, setSelectedChildIds] = useState(
-    CHILDREN.map(c => c.id) // all selected by default
-  )
-  const [aiData, setAiData] = useState(null)   // null = not yet run
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
+  const [isLogging, setIsLogging] = useState(false)
 
-  function toggleChild(id) {
-    setSelectedChildIds(prev =>
-      prev.includes(id) ? prev.filter(c => c !== id) : [...prev, id]
-    )
-  }
+  async function handleLogEntry() {
+    const trimmed = text.trim()
+    if (!trimmed) return
 
-  async function handleFindLearning() {
-    if (!text.trim()) return
-    setLoading(true)
-    setError(null)
-    setAiData(null)
+    setIsLogging(true)
+    let structured = fallbackEntryStructure(trimmed)
 
     try {
-      const res = await fetch('/api/find-learning', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text }),
-      })
-
-      if (!res.ok) throw new Error('Function error')
-      const parsed = await res.json()
-
-      const tags = parsed.subjects.map((label, i) => ({
-        label: `${parsed.emojis[i] ?? '📚'} ${label}`,
-        variant: TAG_VARIANTS[i % TAG_VARIANTS.length],
-      }))
-
-      setAiData({ tags, narrative: parsed.narrative, hours: parsed.hours ?? 1 })
-
+      structured = await structureEntryText(trimmed)
     } catch {
-      // Fallback demo data so the UI isn't broken without a running function
-      setAiData({
-        tags: [
-          { label: '🧬 Biology',               variant: 'coral'   },
-          { label: '🌿 Ecology',               variant: 'sage'    },
-          { label: '🗺️ Geography',             variant: 'apricot' },
-          { label: '🎨 Nature Journaling',     variant: 'wine'    },
-          { label: '🔍 Self-Directed Research', variant: 'vanilla' },
-        ],
-        narrative: 'Students engaged in field-based science study at the Gulf Coast Zoo, demonstrating genuine curiosity and strong observational skills across multiple disciplines. Nora developed scientific documentation skills through nature journaling, while Eli demonstrated intrinsic motivation by independently researching reptilian thermoregulation following the visit.',
-        hours: 2,
-      })
-      setError('API unavailable — showing demo result.')
+      structured = fallbackEntryStructure(trimmed)
     } finally {
-      setLoading(false)
+      setIsLogging(false)
     }
+
+    addJournalEntry({
+      id: `je-${Date.now()}`,
+      date: new Date().toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+      }),
+      title: structured.title,
+      childIds: resolveChildIds(
+        structured.childNames,
+        CHILDREN.map(child => child.id)
+      ),
+      body: structured.text,
+      tags: subjectsToJournalTags(structured.subjects),
+    })
+
+    setText('')
   }
 
   return (
-    <>
-      <div className="card card--dark journal-input">
-        <h2 className="journal-input__title">What did you learn today?</h2>
-        <p className="journal-input__hint">
-          Describe your day in your own words — a field trip, a video, a game, a rabbit hole.
-          Daybook finds the learning in it.
-        </p>
+    <div className="journal-input">
+      <h2 className="journal-input__title">What happened today?</h2>
+      <p className="journal-input__hint">
+        Capture moments, projects, rabbit holes, rough days, breakthroughs, or anything worth remembering.
+      </p>
 
-        <textarea
-          className="textarea textarea--inverse"
-          rows={4}
-          value={text}
-          onChange={e => setText(e.target.value)}
-          placeholder="We spent the morning at the Gulf Coast zoo. The kids were fascinated by the alligator exhibit and we ended up having a long conversation about reptile biology and bayou ecosystems..."
-        />
+      <textarea
+        className="textarea journal-input__textarea"
+        rows={4}
+        value={text}
+        onChange={event => setText(event.target.value)}
+        placeholder="Start with a sentence or two..."
+      />
 
-        <div className="journal-input__footer">
-          {/* Child chips */}
-          <div className="journal-input__chips">
-            {CHILDREN.map(child => (
-              <button
-                key={child.id}
-                className={`chip ${selectedChildIds.includes(child.id) ? 'chip--active' : ''}`}
-                style={selectedChildIds.includes(child.id)
-                  ? { background: child.color, borderColor: child.color }
-                  : {}}
-                onClick={() => toggleChild(child.id)}
-              >
-                {child.name}
-              </button>
-            ))}
-          </div>
-
-          <button
-            className="button button--primary"
-            onClick={handleFindLearning}
-            disabled={loading || !text.trim()}
-          >
-            {loading
-              ? <><span className="spinner" />Finding…</>
-              : '✨ Find the learning'
-            }
-          </button>
-        </div>
+      <div className="journal-input__footer">
+        <button
+          className="button button--primary"
+          onClick={handleLogEntry}
+          disabled={!text.trim() || isLogging}
+        >
+          {isLogging ? 'Logging...' : 'Log'}
+        </button>
       </div>
-
-      {/* AI result — only shown after a run */}
-      {aiData && (
-        <AIResult data={aiData} errorNote={error} />
-      )}
-    </>
+    </div>
   )
 }

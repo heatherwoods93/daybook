@@ -1,6 +1,6 @@
 // src/components/screens/Journal/Journal.jsx
 // The learning journal screen.
-// Contains JournalInput (the AI-powered entry box) and the entry list.
+// Contains JournalInput and the entry list.
 
 import './Journal.css'
 import { useApp } from '../../../context/AppContext'
