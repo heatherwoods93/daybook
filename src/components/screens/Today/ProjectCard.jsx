@@ -1,4 +1,4 @@
-import './ProjectCard.css'
+import './TodayCard.css'
 import {
   ChevronRight,
   MoreHorizontal,
@@ -7,8 +7,14 @@ import ResourcePill from './ResourcePill'
 
 export default function ProjectCard({ project }) {
   return (
-    <article className="project-card" style={{ '--project-accent': project.accentColor }}>
-      <div className="project-card__stripe" aria-hidden="true" />
+    <article
+      className="today-card project-card"
+      style={{
+        '--today-card-accent': project.accentColor,
+        '--project-accent': project.accentColor,
+      }}
+    >
+      <div className="today-card__stripe project-card__stripe" aria-hidden="true" />
 
       <div className="project-card__media" aria-hidden="true">
         {project.thumbnail ? (
@@ -19,15 +25,15 @@ export default function ProjectCard({ project }) {
       </div>
 
       <div className="project-card__main">
-        <div className="project-card__topline">
-          <div className="project-card__compact-mark" aria-hidden="true">
+        <div className="today-card__header project-card__topline">
+          <div className="today-card__mark project-card__compact-mark" aria-hidden="true">
             {project.title.slice(0, 1)}
           </div>
 
           <div>
-            <p className="project-card__child">{project.childName}</p>
-            <h3 className="project-card__title">{project.title}</h3>
-            <p className="project-card__phase">{project.phase}</p>
+            <p className="today-card__label project-card__child">{project.childName}</p>
+            <h3 className="today-card__title project-card__title">{project.title}</h3>
+            <p className="today-card__meta project-card__phase">{project.phase}</p>
           </div>
         </div>
 
@@ -44,7 +50,7 @@ export default function ProjectCard({ project }) {
           </div>
         </div>
 
-        <div className="project-card__resources" aria-label={`${project.title} resources`}>
+        <div className="today-card__resources project-card__resources" aria-label={`${project.title} resources`}>
           {project.resources.map(resource => (
             <ResourcePill key={resource.id} resource={resource} />
           ))}

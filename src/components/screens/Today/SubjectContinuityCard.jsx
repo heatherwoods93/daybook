@@ -1,4 +1,4 @@
-import './SubjectContinuityCard.css'
+import './TodayCard.css'
 import {
   BookOpen,
   FlaskConical,
@@ -20,18 +20,24 @@ export default function SubjectContinuityCard({ subject }) {
   const Icon = SUBJECT_ICONS[subject.subjectArea] ?? BookOpen
 
   return (
-    <article className="subject-continuity-card" style={{ '--subject-accent': subject.accentColor }}>
-      <div className="subject-continuity-card__stripe" aria-hidden="true" />
+    <article
+      className="today-card subject-continuity-card"
+      style={{
+        '--today-card-accent': subject.accentColor,
+        '--subject-accent': subject.accentColor,
+      }}
+    >
+      <div className="today-card__stripe subject-continuity-card__stripe" aria-hidden="true" />
 
-      <div className="subject-continuity-card__header">
-        <div className="subject-continuity-card__icon" aria-hidden="true">
+      <div className="today-card__header subject-continuity-card__header">
+        <div className="today-card__mark subject-continuity-card__icon" aria-hidden="true">
           <Icon size={18} strokeWidth={1.75} />
         </div>
 
         <div>
-          <p>{subject.title}</p>
-          <h3>{subject.currentUnit}</h3>
-          <span>{subject.weekLabel} · {subject.subjectArea}</span>
+          <p className="today-card__label">{subject.title}</p>
+          <h3 className="today-card__title">{subject.currentUnit}</h3>
+          <span className="today-card__meta">{subject.weekLabel} · {subject.subjectArea}</span>
         </div>
       </div>
 
@@ -40,7 +46,7 @@ export default function SubjectContinuityCard({ subject }) {
         <p>{subject.previousUnit}</p>
       </div>
 
-      <div className="subject-continuity-card__resources" aria-label={`${subject.title} resources`}>
+      <div className="today-card__resources subject-continuity-card__resources" aria-label={`${subject.title} resources`}>
         {subject.resources.map(resource => (
           <ResourcePill key={resource.id} resource={resource} />
         ))}
