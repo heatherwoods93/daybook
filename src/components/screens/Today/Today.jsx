@@ -1,393 +1,245 @@
 // src/components/screens/Today/Today.jsx
-// Home / Today screen.
-// The global ConversationalInput remains the single capture surface.
-
-//ANCHOR - Imports
+// Project-first Today workspace.
 
 import './Today.css'
 import {
-  BookOpen,
-  Calculator,
-  FlaskConical,
-  FolderOpen,
-  Globe2,
-  MoreHorizontal,
-  NotebookPen,
-  Palette,
-  PenLine,
+  CalendarDays,
+  Plus,
 } from 'lucide-react'
 import { useApp } from '../../../context/AppContext'
+import ProjectCard from './ProjectCard'
+import SubjectContinuityCard from './SubjectContinuityCard'
+import RecentLearningCard from './RecentLearningCard'
 
-//ANCHOR - Preview data
-
-const PROJECTS = [
+const ACTIVE_PROJECTS = [
   {
     id: 'shark-research',
     title: 'Shark Research Project',
-    status: 'active',
-    origin: 'started by you',
-    lastActive: '2 days ago',
-    next: ['Documentary: Shark Week'],
+    childName: 'Maya',
+    phase: 'Week 2 · Ocean Ecosystems',
+    accentColor: '#8f9668',
+    currentFocus: 'Maya is comparing shark habitats and collecting notes about ocean food webs, adaptations, and conservation.',
+    nextStep: 'Watch the reef segment and add three habitat notes.',
+    resources: [
+      { id: 'drive', label: 'Drive Folder', type: 'drive' },
+      { id: 'documentary', label: 'Documentary', type: 'video' },
+      { id: 'notes', label: 'Notes Doc', type: 'doc' },
+      { id: 'add', label: 'Add', type: 'add' },
+    ],
+    recentActivity: [
+      'Watched shark documentary',
+      'Sketched reef food chain',
+      'Saved two questions about migration',
+    ],
+    lastWorkedOn: 'Yesterday',
   },
   {
     id: 'fiction-writing',
     title: 'Fiction Writing Project',
-    status: 'paused',
-    origin: 'long-running project',
-    lastActive: 'last week',
-    next: ['Chapter outline draft'],
+    childName: 'Maya',
+    phase: 'Drafting · Character Arcs',
+    accentColor: '#a86f83',
+    currentFocus: 'The story is moving from worldbuilding into scene planning, with character motivations becoming the main thread.',
+    nextStep: 'Choose one scene and write a rough paragraph.',
+    resources: [
+      { id: 'outline', label: 'Notes Doc', type: 'doc' },
+      { id: 'template', label: 'Template', type: 'template' },
+      { id: 'folder', label: 'Drive Folder', type: 'drive' },
+      { id: 'add', label: 'Add', type: 'add' },
+    ],
+    recentActivity: [
+      'Added two character notes',
+      'Talked through conflict ideas',
+      'Paused chapter outline draft',
+    ],
+    lastWorkedOn: '2 days ago',
+  },
+  {
+    id: 'napoleon-unit',
+    title: 'Napoleonic Europe',
+    childName: 'Maya',
+    phase: 'Week 1 · History + Writing',
+    accentColor: '#e3a55f',
+    currentFocus: 'This unit is connecting timeline work, map context, and a short compare-and-contrast writing piece.',
+    nextStep: 'Place three events on the timeline before the video.',
+    resources: [
+      { id: 'map', label: 'Notes Doc', type: 'doc' },
+      { id: 'video', label: 'Documentary', type: 'video' },
+      { id: 'template', label: 'Template', type: 'template' },
+      { id: 'add', label: 'Add', type: 'add' },
+    ],
+    recentActivity: [
+      'Started timeline notes',
+      'Reviewed map of Europe',
+      'Saved essay question',
+    ],
+    lastWorkedOn: 'Today',
   },
 ]
 
-const SUBJECT_TAGS = {
-  algebra: 'math',
-  biology: 'science',
-  history: 'history',
-  literature: 'language arts',
-  writing: 'writing',
-}
+const CORE_SUBJECTS = [
+  {
+    id: 'algebra',
+    title: 'Algebra I',
+    childName: 'Maya',
+    subjectArea: 'Math',
+    weekLabel: 'Week 32',
+    currentUnit: 'Unit 5: Geometry',
+    previousUnit: 'Unit 4 · Linear Functions',
+    accentColor: '#e26d5c',
+    resources: [
+      { id: 'lessons', label: 'View Lessons', type: 'lessons' },
+      { id: 'course', label: 'Course Link', type: 'course' },
+      { id: 'grades', label: 'Grades', type: 'grades' },
+      { id: 'drive', label: 'Drive Folder', type: 'drive' },
+    ],
+  },
+  {
+    id: 'biology',
+    title: 'Biology',
+    childName: 'Maya',
+    subjectArea: 'Science',
+    weekLabel: 'Week 32',
+    currentUnit: 'Unit 4: Cell Division',
+    previousUnit: 'Unit 3 · Cell Structure',
+    accentColor: '#8f9668',
+    resources: [
+      { id: 'lessons', label: 'View Lessons', type: 'lessons' },
+      { id: 'course', label: 'Course Link', type: 'course' },
+      { id: 'notes', label: 'Notes Doc', type: 'doc' },
+      { id: 'drive', label: 'Drive Folder', type: 'drive' },
+    ],
+  },
+  {
+    id: 'literature',
+    title: 'Literature',
+    childName: 'Maya',
+    subjectArea: 'Language Arts',
+    weekLabel: 'Week 32',
+    currentUnit: 'Ch. 12-14: Monte Cristo',
+    previousUnit: 'Ch. 9-11 · Character Map',
+    accentColor: '#a86f83',
+    resources: [
+      { id: 'lessons', label: 'View Lessons', type: 'lessons' },
+      { id: 'book', label: 'Course Link', type: 'course' },
+      { id: 'notes', label: 'Notes Doc', type: 'doc' },
+      { id: 'drive', label: 'Drive Folder', type: 'drive' },
+    ],
+  },
+  {
+    id: 'writing',
+    title: 'Writing',
+    childName: 'Maya',
+    subjectArea: 'Composition',
+    weekLabel: 'Week 32',
+    currentUnit: 'Essay Draft: Historical Fiction',
+    previousUnit: 'Outline · Compare/Contrast',
+    accentColor: '#9b7aa8',
+    resources: [
+      { id: 'lessons', label: 'View Lessons', type: 'lessons' },
+      { id: 'template', label: 'Template', type: 'template' },
+      { id: 'grades', label: 'Grades', type: 'grades' },
+      { id: 'drive', label: 'Drive Folder', type: 'drive' },
+    ],
+  },
+]
 
-//ANCHOR - Subject display helpers
-
-function getSubjectLabel(subject) {
-  return subject.area ?? subject.category ?? subject.name ?? 'Learning area'
-}
-
-function getCurriculumTitle(subject) {
-  return subject.curriculum ?? subject.program ?? subject.title ?? subject.name ?? 'Curriculum'
-}
-
-function getUnitLabel(subject) {
-  return subject.unit ?? subject.unitTitle ?? subject.currentUnit ?? null
-}
-
-function getLessonLabel(subject) {
-  return subject.lesson ?? subject.currentLesson ?? subject.lessonTitle ?? subject.nextLesson ?? 'Log today\'s work'
-}
-
-function getSubjectTag(subject) {
-  const idTag = SUBJECT_TAGS[subject.id]
-  if (idTag) return idTag
-
-  const name = String(subject.name ?? '').toLowerCase()
-  if (/(math|algebra|geometry)/.test(name)) return 'math'
-  if (/(science|biology|chemistry|physics)/.test(name)) return 'science'
-  if (/(literature|reading|language)/.test(name)) return 'language arts'
-  if (/writing/.test(name)) return 'writing'
-  if (/(history|geography|social studies)/.test(name)) return 'history'
-  if (/(art|drawing|painting)/.test(name)) return 'music/art'
-  if (/(music|piano|guitar)/.test(name)) return 'music/art'
-  return null
-}
-
-//ANCHOR - Learning card theme helpers
-
-function getLearningColor(kind) {
-  const colors = {
-    'language arts': '#a86f83',
-    science: '#8f9668',
-    history: '#e3a55f',
-    math: '#e26d5c',
-    'music/art': '#f0a07d',
-    writing: '#9b7aa8',
-    project: '#aa7a5f',
-  }
-
-  return colors[kind] ?? colors.project
-}
-
-function getLearningIcon(kind) {
-  const icons = {
-    'language arts': BookOpen,
-    science: FlaskConical,
-    history: Globe2,
-    math: Calculator,
-    'music/art': Palette,
-    writing: PenLine,
-    project: FolderOpen,
-  }
-
-  return icons[kind] ?? FolderOpen
-}
-
-//ANCHOR - Activity formatting
-
-function formatActivityTime(createdAt) {
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  }).format(new Date(createdAt))
-}
-
-function getActivityTagKind(tag) {
-  const label = String(tag.label ?? '').toLowerCase()
-  if (tag.type !== 'domain') return 'neutral'
-  if (/math/.test(label)) return 'math'
-  if (/coding/.test(label)) return 'math'
-  if (/science/.test(label)) return 'science'
-  if (/history/.test(label)) return 'history'
-  if (/reading/.test(label)) return 'language arts'
-  if (/language/.test(label)) return 'language arts'
-  if (/writing/.test(label)) return 'writing'
-  if (/(art|music)/.test(label)) return 'music/art'
-  return 'neutral'
-}
-
-function getActivityTagColor(kind) {
-  const colors = {
-    math: '#8f5f78',
-    science: '#657a45',
-    history: '#a9712e',
-    'language arts': '#b15f65',
-    writing: '#8066a0',
-    'music/art': '#9a6f55',
-    project: '#9a6f55',
-  }
-
-  return colors[kind] ?? null
-}
-
-function getActivityTagProps(tag) {
-  const kind = getActivityTagKind(tag)
-  const color = getActivityTagColor(kind)
-
-  return {
-    className: `activity-tag ${color ? 'activity-tag--domain' : 'activity-tag--neutral'}`,
-    style: color ? { '--tag-color': color } : undefined,
-  }
-}
-
-function getActivityTimelineColor(activity, subjects) {
-  if (activity.subjectId) {
-    const subject = subjects.find(item => item.id === activity.subjectId)
-    const subjectKind = subject ? getSubjectTag(subject) : null
-    return getLearningColor(subjectKind)
-  }
-
-  if (activity.projectId) return getLearningColor('project')
-
-  const tag = (activity.tags ?? [])
-    .filter(item => item.type === 'domain')
-    .find(item => getActivityTagColor(getActivityTagKind(item)))
-
-  if (tag) return getActivityTagColor(getActivityTagKind(tag))
-
-  return '#aa7a5f'
-}
-
-//ANCHOR - Activity log item
-
-function ActivityLogItem({ activity, subjects }) {
-  const dismissedTagIds = activity.dismissedTagIds ?? []
-  const visibleTags = activity.tags
-    .filter(tag => tag.type !== 'action' && !dismissedTagIds.includes(tag.id))
-    .slice(0, 3)
-  const timelineColor = getActivityTimelineColor(activity, subjects)
-
-  return (
-    <article className="activity-item" style={{ '--activity-color': timelineColor }}>
-      <span className="activity-item__dot" aria-hidden="true" />
-
-      <div className="activity-item__content">
-        <p>{activity.text}</p>
-
-        <div className="activity-item__meta">
-          <time dateTime={activity.createdAt}>{formatActivityTime(activity.createdAt)}</time>
-          {visibleTags.length > 0 && (
-            <div className="activity-item__tags" aria-label="Suggested tags">
-              {visibleTags.map(tag => (
-                <span key={tag.id} {...getActivityTagProps(tag)}>{tag.label}</span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </article>
-  )
-}
-
-//ANCHOR - Today screen
+const RECENT_LEARNING = [
+  {
+    id: 'kennedy',
+    title: 'Kennedy Space Center Tour',
+    description: 'Walked through rocket exhibits and talked about launch systems, engineering tradeoffs, and astronaut training.',
+    children: 'Maya, Eli',
+    date: 'This week',
+    tags: ['astronomy', 'engineering', 'tour'],
+    accentColor: '#8f9668',
+  },
+  {
+    id: 'bread',
+    title: 'Baking Bread',
+    description: 'Measured ingredients, watched the dough rise, and compared texture after baking.',
+    children: 'Nora',
+    date: 'Yesterday',
+    tags: ['cooking', 'measurement'],
+    accentColor: '#e3a55f',
+  },
+  {
+    id: 'zoo',
+    title: 'Zoo Trip',
+    description: 'Followed questions about reptiles into habitat, diet, and animal care conversations.',
+    children: 'Eli',
+    date: '3 days ago',
+    tags: ['zoology', 'observation'],
+    accentColor: '#aa7a5f',
+  },
+]
 
 export default function Today() {
-  //ANCHOR - App state
-
-  const {
-    activeChild,
-    activityEvents,
-    addActivityEvent,
-    setActiveScreen,
-    setActiveSubjectId,
-    subjectsByChild,
-  } = useApp()
-  const subjects = subjectsByChild[activeChild.id] ?? []
-
-  //ANCHOR - Logging handlers
-
-  function handleLogProject(project) {
-    const blocksLanguageArts = /\bresearch\b/i.test(project.title)
-    const blocksReading = /\b(fiction|writing)\b/i.test(project.title)
-    const blockedTags = [
-      blocksLanguageArts ? { label: 'language arts', type: 'domain' } : null,
-      blocksReading ? { label: 'reading', type: 'format' } : null,
-    ].filter(Boolean)
-
-    addActivityEvent(`${project.title}: ${project.next}`, {
-      childId: activeChild.id,
-      projectId: project.id,
-      source: 'project_card',
-      blockedTags,
-    })
-  }
-
-  function handleLogCurriculum(subject, lesson) {
-    const subjectTag = getSubjectTag(subject)
-
-    addActivityEvent(`${subject.name}: ${lesson}`, {
-      childId: activeChild.id,
-      source: 'curriculum_card',
-      subjectId: subject.id,
-      tagHints: subjectTag ? [{ label: subjectTag, type: 'domain' }] : [],
-    })
-  }
-
-  //ANCHOR - Unified learning items
-
-  const learningItems = [
-    ...subjects.map(subject => {
-      const kind = getSubjectTag(subject) ?? getSubjectLabel(subject)
-      const lesson = getLessonLabel(subject)
-
-      return {
-        id: `subject-${subject.id}`,
-        kind,
-        title: subject.name,
-        subtitle: getUnitLabel(subject) ?? getCurriculumTitle(subject),
-        body: lesson,
-        onLog: () => handleLogCurriculum(subject, lesson),
-        onView: () => {
-          setActiveSubjectId(subject.id)
-          setActiveScreen('subjects')
-        },
-      }
-    }),
-    ...PROJECTS.map(project => ({
-      id: `project-${project.id}`,
-      kind: 'project',
-      title: project.title,
-      body: project.next[project.next.length - 1] ?? project.origin,
-      onLog: () => handleLogProject(project),
-    })),
-  ]
-  const recentActivities = activityEvents
-    .filter(activity => activity.childId === activeChild.id)
-    .slice(0, 6)
+  const { setActiveScreen } = useApp()
 
   return (
     <main className="screen today-screen">
-      <div className="today-layout">
-        <div className="today-layout__main">
-          {/*ANCHOR - Today's Learning section */}
-          <section className="home-section" aria-labelledby="today-learning-heading">
-            <div className="home-section__header">
-              <h2 id="today-learning-heading" className="home-section__title">Today's Learning</h2>
-
-              <div className="home-section__actions">
-                <button
-                  className="button button--ghost"
-                  onClick={() => setActiveScreen('planner')}
-                >
-                  View all
-                </button>
-              </div>
-            </div>
-
-            <div className="learning-grid">
-              {learningItems.map(item => {
-                const Icon = getLearningIcon(item.kind)
-                const learningColor = getLearningColor(item.kind)
-
-                return (
-                  <article
-                    key={item.id}
-                    className="learning-card"
-                    style={{ '--learning-color': learningColor }}
-                  >
-                    <div className="learning-card__header">
-                      <div className="learning-card__icon">
-                        <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-                      </div>
-
-                      <div className="learning-card__heading">
-                        <h3 className="learning-card__title">{item.title}</h3>
-                        <p className="learning-card__subtitle">{item.subtitle}</p>
-                      </div>
-
-                      <button
-                        className="learning-card__more"
-                        type="button"
-                        aria-label={`More options for ${item.title}`}
-                      >
-                        <MoreHorizontal size={18} strokeWidth={1.8} aria-hidden="true" />
-                      </button>
-                    </div>
-
-                    <div className="learning-card__body">
-                      {item.body}
-                    </div>
-
-                    <div className="learning-card__actions">
-                      <button
-                        className="learning-card__action learning-card__action--view"
-                        onClick={item.onView}
-                      >
-                        View
-                      </button>
-                    </div>
-                  </article>
-                )
-              })}
-            </div>
-          </section>
+      <header className="today-page-header">
+        <div>
+          <h1>Today</h1>
+          <p>Here&apos;s what we&apos;re working on.</p>
         </div>
 
-        {/*ANCHOR - Activity and attendance rail */}
-        <aside className="today-layout__rail" aria-label="Recent learning context">
-          <section className="home-section activity-section" aria-labelledby="activity-heading">
-            <div className="activity-panel">
-              <div className="home-section__header home-section__header--compact">
-                <div>
-                  <h2 id="activity-heading" className="home-section__title">Recent Activity</h2>
-                </div>
-                <button
-                  className="button button--ghost"
-                  type="button"
-                  onClick={() => setActiveScreen('journal')}
-                >
-                  View Journal
-                </button>
-              </div>
+        <div className="today-page-header__actions">
+          <button className="today-icon-button" type="button" aria-label="Open calendar">
+            <CalendarDays size={18} strokeWidth={1.8} aria-hidden="true" />
+          </button>
+          <button className="button button--primary today-new-project" type="button">
+            <Plus size={16} strokeWidth={2} aria-hidden="true" />
+            New Project
+          </button>
+        </div>
+      </header>
 
-              <div className="activity-timeline">
-                {recentActivities.length > 0 ? (
-                  recentActivities.map(activity => (
-                    <ActivityLogItem
-                      key={activity.id}
-                      activity={activity}
-                      subjects={subjects}
-                    />
-                  ))
-                ) : (
-                  <p className="activity-list__empty">
-                    Activity you log from the bar below will gather here.
-                  </p>
-                )}
-              </div>
-            </div>
-          </section>
-        </aside>
-      </div>
+      <section className="today-projects" aria-labelledby="active-projects-heading">
+        <div className="today-section-header">
+          <div className="today-section-header__title-row">
+            <h2 id="active-projects-heading">Active Projects</h2>
+            <span>{ACTIVE_PROJECTS.length}</span>
+          </div>
+          <button type="button">View all</button>
+        </div>
+
+        <div className="project-stack">
+          {ACTIVE_PROJECTS.map(project => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </section>
+
+      <section className="today-core-subjects" aria-labelledby="core-subjects-heading">
+        <div className="today-section-header">
+          <div>
+            <h2 id="core-subjects-heading">Core Subjects</h2>
+          </div>
+        </div>
+
+        <div className="subject-continuity-grid">
+          {CORE_SUBJECTS.map(subject => (
+            <SubjectContinuityCard key={subject.id} subject={subject} />
+          ))}
+        </div>
+      </section>
+
+      <section className="today-recent-learning" aria-labelledby="recent-learning-heading">
+        <div className="today-section-header">
+          <div>
+            <h2 id="recent-learning-heading">Recent Activities</h2>
+          </div>
+          <button type="button" onClick={() => setActiveScreen('journal')}>View journal</button>
+        </div>
+
+        <div className="recent-learning-grid">
+          {RECENT_LEARNING.map(item => (
+            <RecentLearningCard key={item.id} item={item} />
+          ))}
+        </div>
+      </section>
     </main>
   )
 }

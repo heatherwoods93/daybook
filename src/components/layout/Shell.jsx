@@ -42,7 +42,7 @@ export const SCREEN_META = {
 export default function Shell() {
   const { activeScreen } = useApp()
   const ActiveScreen = SCREENS[activeScreen] ?? Today
-  const showConversationalInput = activeScreen !== 'journal'
+  const showConversationalInput = !['journal', 'today'].includes(activeScreen)
 
   return (
     <div className="shell">

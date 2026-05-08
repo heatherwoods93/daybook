@@ -1,0 +1,71 @@
+import './ProjectCard.css'
+import {
+  ChevronRight,
+  MoreHorizontal,
+} from 'lucide-react'
+import ResourcePill from './ResourcePill'
+
+export default function ProjectCard({ project }) {
+  return (
+    <article className="project-card" style={{ '--project-accent': project.accentColor }}>
+      <div className="project-card__stripe" aria-hidden="true" />
+
+      <div className="project-card__media" aria-hidden="true">
+        {project.thumbnail ? (
+          <img src={project.thumbnail} alt="" />
+        ) : (
+          <span>{project.title.slice(0, 1)}</span>
+        )}
+      </div>
+
+      <div className="project-card__main">
+        <div className="project-card__topline">
+          <div>
+            <p className="project-card__child">{project.childName}</p>
+            <h3 className="project-card__title">{project.title}</h3>
+            <p className="project-card__phase">{project.phase}</p>
+          </div>
+        </div>
+
+        <div className="project-card__section">
+          <h4>Current Focus</h4>
+          <p>{project.currentFocus}</p>
+        </div>
+
+        <div className="project-card__next">
+          <ChevronRight size={17} strokeWidth={1.9} aria-hidden="true" />
+          <div>
+            <span>Next Step</span>
+            <p>{project.nextStep}</p>
+          </div>
+        </div>
+
+        <div className="project-card__resources" aria-label={`${project.title} resources`}>
+          {project.resources.map(resource => (
+            <ResourcePill key={resource.id} resource={resource} />
+          ))}
+        </div>
+      </div>
+
+      <aside className="project-card__aside" aria-label={`${project.title} recent activity`}>
+        <button className="project-card__menu" type="button" aria-label={`More options for ${project.title}`}>
+          <MoreHorizontal size={18} strokeWidth={1.8} aria-hidden="true" />
+        </button>
+
+        <div>
+          <h4>Recent Activity</h4>
+          <ul>
+            {project.recentActivity.map(item => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="project-card__last">
+          <span>Last worked on</span>
+          {project.lastWorkedOn}
+        </p>
+      </aside>
+    </article>
+  )
+}
