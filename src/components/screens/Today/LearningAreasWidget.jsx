@@ -1,12 +1,16 @@
+// Widget
+
 export default function LearningAreasWidget({ subjects }) {
   const visibleSubjects = subjects.slice(0, 5)
 
   return (
     <section className="today-widget" aria-labelledby="learning-areas-heading">
+      {/* Header */}
       <div className="today-widget__header">
         <h2 id="learning-areas-heading">Learning Areas This Week</h2>
       </div>
 
+      {/* Subject list */}
       <div className="learning-area-list">
         {visibleSubjects.map(subject => (
           <div key={subject.id} className="learning-area-item">

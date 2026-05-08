@@ -9,6 +9,8 @@ import {
   ClipboardList,
 } from 'lucide-react'
 
+// Icon map
+
 const RESOURCE_ICONS = {
   drive: FolderOpen,
   video: Film,
@@ -20,6 +22,8 @@ const RESOURCE_ICONS = {
   course: GraduationCap,
   grades: FileText,
 }
+
+// Pill
 
 export default function ResourcePill({ resource }) {
   const Icon = RESOURCE_ICONS[resource.type] ?? LinkIcon

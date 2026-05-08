@@ -11,6 +11,10 @@ import ProjectCard from './ProjectCard'
 import SubjectContinuityCard from './SubjectContinuityCard'
 import RecentLearningCard from './RecentLearningCard'
 
+//SECTION - MOCK DATA
+
+//ANCHOR - mock projects
+
 const ACTIVE_PROJECTS = [
   {
     id: 'shark-research',
@@ -76,6 +80,8 @@ const ACTIVE_PROJECTS = [
     lastWorkedOn: 'Today',
   },
 ]
+
+//ANCHOR - mock subjects
 
 const CORE_SUBJECTS = [
   {
@@ -144,6 +150,8 @@ const CORE_SUBJECTS = [
   },
 ]
 
+//ANCHOR - mock activity
+
 const RECENT_LEARNING = [
   {
     id: 'kennedy',
@@ -173,12 +181,17 @@ const RECENT_LEARNING = [
     accentColor: '#aa7a5f',
   },
 ]
+//!SECTION
+
+//SECTION - <TODAY SCREEN COMPONENT>
 
 export default function Today() {
   const { setActiveScreen } = useApp()
 
   return (
     <main className="screen today-screen">
+      
+      {/*ANCHOR - Page Header */}
       <header className="today-page-header">
         <div>
           <h1>Today</h1>
@@ -196,6 +209,7 @@ export default function Today() {
         </div>
       </header>
 
+      {/*ANCHOR - Projects */}
       <section className="today-projects" aria-labelledby="active-projects-heading">
         <div className="today-section-header">
           <div className="today-section-header__title-row">
@@ -212,6 +226,7 @@ export default function Today() {
         </div>
       </section>
 
+      {/*ANCHOR - Subjects */}
       <section className="today-core-subjects" aria-labelledby="core-subjects-heading">
         <div className="today-section-header">
           <div>
@@ -226,6 +241,7 @@ export default function Today() {
         </div>
       </section>
 
+      {/*ANCHOR - Activity */}
       <section className="today-recent-learning" aria-labelledby="recent-learning-heading">
         <div className="today-section-header">
           <div>
@@ -243,3 +259,4 @@ export default function Today() {
     </main>
   )
 }
+//!SECTION

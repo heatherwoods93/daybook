@@ -4,6 +4,8 @@ import {
 } from 'lucide-react'
 import ResourcePill from './ResourcePill'
 
+// Card
+
 export default function ProjectCard({ project }) {
   return (
     <article
@@ -15,6 +17,7 @@ export default function ProjectCard({ project }) {
     >
       <div className="today-card__stripe project-card__stripe" aria-hidden="true" />
 
+      {/* Desktop media */}
       <div className="project-card__media" aria-hidden="true">
         {project.thumbnail ? (
           <img src={project.thumbnail} alt="" />
@@ -24,6 +27,7 @@ export default function ProjectCard({ project }) {
       </div>
 
       <div className="project-card__main">
+        {/* Header */}
         <div className="today-card__header project-card__topline">
           <div className="today-card__mark project-card__compact-mark" aria-hidden="true">
             {project.title.slice(0, 1)}
@@ -36,11 +40,13 @@ export default function ProjectCard({ project }) {
           </div>
         </div>
 
+        {/* Focus */}
         <div className="project-card__section">
           <h4>Current Focus</h4>
           <p>{project.currentFocus}</p>
         </div>
 
+        {/* Next step */}
         <div className="project-card__next">
           <ChevronRight size={17} strokeWidth={1.9} aria-hidden="true" />
           <div>
@@ -49,6 +55,7 @@ export default function ProjectCard({ project }) {
           </div>
         </div>
 
+        {/* Resources */}
         <div className="today-card__resources project-card__resources" aria-label={`${project.title} resources`}>
           {project.resources.map(resource => (
             <ResourcePill key={resource.id} resource={resource} />
@@ -56,6 +63,7 @@ export default function ProjectCard({ project }) {
         </div>
       </div>
 
+      {/* Recent activity */}
       <aside className="project-card__aside" aria-label={`${project.title} recent activity`}>
         <button className="project-card__menu" type="button" aria-label={`More options for ${project.title}`}>
           <MoreHorizontal size={18} strokeWidth={1.8} aria-hidden="true" />

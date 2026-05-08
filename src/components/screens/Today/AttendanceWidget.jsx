@@ -2,12 +2,16 @@
 // Mini attendance calendar shown on the Today screen.
 // May 2025 starts on Thursday (offset index 4).
 
+// Seed data
+
 const MAY_OFFSET = 4 // Thursday = index 4 in Sun-based week
 const MAY_DAYS   = 31
 const TODAY      = 2  // May 2
 const SCHOOL_THROUGH = 20 // days marked as school (seed data)
 
 const DAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
+
+// Helpers
 
 function getDotType(day) {
   if (day === TODAY)              return 'today'
@@ -19,12 +23,16 @@ function getDotType(day) {
 }
 
 // Maps dot type to inline style — avoids needing per-type CSS classes
+// Style map
+
 const DOT_STYLES = {
   today:  { background: 'var(--state-today)',  color: 'white' },
   school: { background: 'var(--state-done)',   color: 'white' },
   off:    { background: 'var(--color-apricot)',color: 'var(--color-mocha)' },
   future: { background: 'var(--border-subtle)',color: 'var(--text-muted)' },
 }
+
+// Widget
 
 export default function AttendanceWidget() {
   return (

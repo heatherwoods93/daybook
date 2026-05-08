@@ -7,6 +7,8 @@ import {
 } from 'lucide-react'
 import ResourcePill from './ResourcePill'
 
+// Icon map
+
 const SUBJECT_ICONS = {
   Math: Ruler,
   Science: FlaskConical,
@@ -14,6 +16,8 @@ const SUBJECT_ICONS = {
   Composition: PenLine,
   History: Landmark,
 }
+
+// Card
 
 export default function SubjectContinuityCard({ subject }) {
   const Icon = SUBJECT_ICONS[subject.subjectArea] ?? BookOpen
@@ -28,6 +32,7 @@ export default function SubjectContinuityCard({ subject }) {
     >
       <div className="today-card__stripe subject-continuity-card__stripe" aria-hidden="true" />
 
+      {/* Header */}
       <div className="today-card__header subject-continuity-card__header">
         <div className="today-card__mark subject-continuity-card__icon" aria-hidden="true">
           <Icon size={18} strokeWidth={1.75} />
@@ -40,11 +45,13 @@ export default function SubjectContinuityCard({ subject }) {
         </div>
       </div>
 
+      {/* Previous unit */}
       <div className="subject-continuity-card__previous">
         <span>Previous</span>
         <p>{subject.previousUnit}</p>
       </div>
 
+      {/* Resources */}
       <div className="today-card__resources subject-continuity-card__resources" aria-label={`${subject.title} resources`}>
         {subject.resources.map(resource => (
           <ResourcePill key={resource.id} resource={resource} />

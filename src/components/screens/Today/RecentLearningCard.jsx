@@ -1,5 +1,7 @@
 import { MapPin } from 'lucide-react'
 
+// Card
+
 export default function RecentLearningCard({ item }) {
   return (
     <article className="recent-learning-card" style={{ '--recent-accent': item.accentColor }}>
@@ -8,6 +10,7 @@ export default function RecentLearningCard({ item }) {
       </div>
 
       <div className="recent-learning-card__content">
+        {/* Metadata */}
         <div className="recent-learning-card__meta">
           <span>{item.children}</span>
           <time>{item.date}</time>
@@ -15,6 +18,7 @@ export default function RecentLearningCard({ item }) {
         <h3>{item.title}</h3>
         <p>{item.description}</p>
 
+        {/* Tags */}
         <div className="recent-learning-card__tags">
           {item.tags.map(tag => (
             <span key={tag}>{tag}</span>
