@@ -2,54 +2,6 @@
 
 /*ANCHOR - Page Layout */
 
-.today-screen {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-  max-width: 100%;
-  padding: var(--space-7) clamp(var(--space-5), 3vw, var(--space-10)) var(--space-12);
-}
-
-.today-screen {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  background: var(--surface-app);
-}
-
-/*ANCHOR - Page header */
-
-.today-page-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-5);
-}
-
-.today-page-header h1 {
-  margin: 0;
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-tight);
-}
-
-.today-page-header p {
-  margin: var(--space-1) 0 0;
-  color: var(--text-muted);
-  font-family: var(--font-ui);
-  font-size: var(--text-md);
-  line-height: var(--leading-normal);
-}
-
-.today-page-header__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex: 0 0 auto;
-}
-
 .today-new-project {
   display: inline-flex;
   align-items: center;

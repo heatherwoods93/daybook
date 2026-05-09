@@ -3,6 +3,7 @@
 
 import '../Today/Today.css'
 import './Projects.css'
+import '../../../styles/layout.css'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -132,9 +133,9 @@ export default function Projects() {
   }
 
   return (
-    <main className="screen projects-screen">
+    <main className="main-wrapper">
       {/*ANCHOR - Page header */}
-      <header className="projects-page-header">
+      <header className="page-header">
         <div>
           <h1>Projects</h1>
           <p>Active learning streams, resources, and recent momentum.</p>
@@ -195,7 +196,7 @@ function ProjectDetail({ project, onBack }) {
   }, [projectNote, storageKey])
 
   return (
-    <main className="screen projects-screen">
+    <main className="main-wrapper">
       <button className="projects-back-button" type="button" onClick={onBack}>
         <ArrowLeft size={17} strokeWidth={1.9} aria-hidden="true" />
         Projects
@@ -209,7 +210,7 @@ function ProjectDetail({ project, onBack }) {
         }}
       >
         {/*ANCHOR - Project header */}
-        <header className="project-detail-page__header">
+        <header className="page-header">
           <div>
             <p className="today-card__label project-card__child">{project.childName}</p>
             <h1>{project.title}</h1>
@@ -230,8 +231,6 @@ function ProjectDetail({ project, onBack }) {
             <p>{project.nextStep}</p>
           </div>
         </div>
-
-        <div className="project-detail-page__sections">
           <SectionPanel
             title="Plan"
             description="Our roadmap for this project."
@@ -264,7 +263,6 @@ function ProjectDetail({ project, onBack }) {
           >
             <ProjectActivityTimeline entries={PROJECT_ACTIVITY_EVENTS} />
           </SectionPanel>
-        </div>
 
       </section>
     </main>

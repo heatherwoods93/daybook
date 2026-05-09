@@ -2,6 +2,7 @@
 // Project-first Today workspace.
 
 import './Today.css'
+import '../../../styles/layout.css'
 import {
   CalendarDays,
   Plus,
@@ -137,15 +138,15 @@ export default function Today() {
   }
 
   return (
-    <main className="screen today-screen">
+    <main className="main-wrapper">
       {/*ANCHOR - Page Header */}
-      <header className="today-page-header">
+      <header className="page-header">
         <div>
           <h1>Today</h1>
           <p>Here&apos;s what we&apos;re working on.</p>
         </div>
 
-        <div className="today-page-header__actions">
+        <div className="page-header__actions">
           <button className="today-icon-button" type="button" aria-label="Open calendar">
             <CalendarDays size={18} strokeWidth={1.8} aria-hidden="true" />
           </button>
