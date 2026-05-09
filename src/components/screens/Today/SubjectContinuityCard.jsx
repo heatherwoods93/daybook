@@ -19,16 +19,26 @@ const SUBJECT_ICONS = {
 
 //SECTION - <CARD COMPONENT>
 
-export default function SubjectContinuityCard({ subject }) {
+export default function SubjectContinuityCard({ subject, onOpen }) {
   const Icon = SUBJECT_ICONS[subject.subjectArea] ?? BookOpen
+
+  function handleKeyDown(event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    onOpen?.()
+  }
 
   return (
     <article
       className="today-card subject-continuity-card"
+      role="link"
+      tabIndex={0}
       style={{
         '--today-card-accent': subject.accentColor,
         '--subject-accent': subject.accentColor,
       }}
+      onClick={onOpen}
+      onKeyDown={handleKeyDown}
     >
       <div className="today-card__stripe subject-continuity-card__stripe" aria-hidden="true" />
 

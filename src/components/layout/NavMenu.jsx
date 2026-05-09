@@ -19,6 +19,7 @@ const NAV_GROUPS = [
     items: [
       { id: 'today',      label: 'Today',       icon: Home },
       { id: 'planner',    label: 'Weekly Plan',  icon: CalendarDays },
+      { id: 'projects',   label: 'Projects',     icon: FolderOpen },
       { id: 'subjects',   label: 'Subjects',     icon: BookOpen },
       { id: 'attendance', label: 'Attendance',   icon: ClipboardCheck },
     ],
@@ -33,9 +34,10 @@ const NAV_GROUPS = [
 ]
 
 export default function NavMenu() {
-  const { activeScreen, setActiveScreen, setActiveSubjectId } = useApp()
+  const { activeScreen, setActiveScreen, setActiveProjectId, setActiveSubjectId } = useApp()
 
   function navigate(screen) {
+    setActiveProjectId(null)
     setActiveSubjectId(null)
     setActiveScreen(screen)
   }

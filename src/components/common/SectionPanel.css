@@ -1,0 +1,52 @@
+/* src/components/common/SectionPanel.css */
+
+.section-panel {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.46);
+  box-shadow: 0 1px 10px rgba(71, 45, 48, 0.035);
+  padding: var(--space-5);
+}
+
+.section-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.section-panel__header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+}
+
+.section-panel__header p {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.section-panel__action {
+  flex: 0 0 auto;
+}
+
+.section-panel__content {
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 560px) {
+  .section-panel {
+    padding: var(--space-4);
+  }
+
+  .section-panel__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -82,6 +82,9 @@ export function AppProvider({ children }) {
   // Subject to show in detail view (null = grid view)
   const [activeSubjectId, setActiveSubjectId] = useState(null)
 
+  // Project to show in detail view (null = overview)
+  const [activeProjectId, setActiveProjectId] = useState(null)
+
   // Which child's data is being viewed
   const [activeChildId, setActiveChildId] = useState(CHILDREN[0].id)
 
@@ -200,6 +203,8 @@ export function AppProvider({ children }) {
     setDrawerOpen,
     activeSubjectId,
     setActiveSubjectId,
+    activeProjectId,
+    setActiveProjectId,
     activeChildId,
     setActiveChildId,
     activeChild,

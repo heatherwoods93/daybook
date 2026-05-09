@@ -7,79 +7,12 @@ import {
   Plus,
 } from 'lucide-react'
 import { useApp } from '../../../context/AppContext'
+import { ACTIVE_PROJECTS } from '../../../data/projects'
 import ProjectCard from './ProjectCard'
 import SubjectContinuityCard from './SubjectContinuityCard'
 import RecentLearningCard from './RecentLearningCard'
 
 //SECTION - MOCK DATA
-
-//ANCHOR - mock projects
-
-const ACTIVE_PROJECTS = [
-  {
-    id: 'shark-research',
-    title: 'Shark Research Project',
-    childName: 'Maya',
-    phase: 'Week 2 · Ocean Ecosystems',
-    accentColor: '#8f9668',
-    currentFocus: 'Maya is comparing shark habitats and collecting notes about ocean food webs, adaptations, and conservation.',
-    nextStep: 'Watch the reef segment and add three habitat notes.',
-    resources: [
-      { id: 'drive', label: 'Drive Folder', type: 'drive' },
-      { id: 'documentary', label: 'Documentary', type: 'video' },
-      { id: 'notes', label: 'Notes Doc', type: 'doc' },
-      { id: 'add', label: 'Add', type: 'add' },
-    ],
-    recentActivity: [
-      'Watched shark documentary',
-      'Sketched reef food chain',
-      'Saved two questions about migration',
-    ],
-    lastWorkedOn: 'Yesterday',
-  },
-  {
-    id: 'fiction-writing',
-    title: 'Fiction Writing Project',
-    childName: 'Maya',
-    phase: 'Drafting · Character Arcs',
-    accentColor: '#a86f83',
-    currentFocus: 'The story is moving from worldbuilding into scene planning, with character motivations becoming the main thread.',
-    nextStep: 'Choose one scene and write a rough paragraph.',
-    resources: [
-      { id: 'outline', label: 'Notes Doc', type: 'doc' },
-      { id: 'template', label: 'Template', type: 'template' },
-      { id: 'folder', label: 'Drive Folder', type: 'drive' },
-      { id: 'add', label: 'Add', type: 'add' },
-    ],
-    recentActivity: [
-      'Added two character notes',
-      'Talked through conflict ideas',
-      'Paused chapter outline draft',
-    ],
-    lastWorkedOn: '2 days ago',
-  },
-  {
-    id: 'napoleon-unit',
-    title: 'Napoleonic Europe',
-    childName: 'Maya',
-    phase: 'Week 1 · History + Writing',
-    accentColor: '#e3a55f',
-    currentFocus: 'This unit is connecting timeline work, map context, and a short compare-and-contrast writing piece.',
-    nextStep: 'Place three events on the timeline before the video.',
-    resources: [
-      { id: 'map', label: 'Notes Doc', type: 'doc' },
-      { id: 'video', label: 'Documentary', type: 'video' },
-      { id: 'template', label: 'Template', type: 'template' },
-      { id: 'add', label: 'Add', type: 'add' },
-    ],
-    recentActivity: [
-      'Started timeline notes',
-      'Reviewed map of Europe',
-      'Saved essay question',
-    ],
-    lastWorkedOn: 'Today',
-  },
-]
 
 //ANCHOR - mock subjects
 
@@ -91,7 +24,7 @@ const CORE_SUBJECTS = [
     subjectArea: 'Math',
     weekLabel: 'Week 32',
     currentUnit: 'Unit 5: Geometry',
-    previousUnit: 'Unit 4 · Linear Functions',
+    previousUnit: 'Unit 4 - Linear Functions',
     accentColor: '#e26d5c',
     resources: [
       { id: 'lessons', label: 'View Lessons', type: 'lessons' },
@@ -107,7 +40,7 @@ const CORE_SUBJECTS = [
     subjectArea: 'Science',
     weekLabel: 'Week 32',
     currentUnit: 'Unit 4: Cell Division',
-    previousUnit: 'Unit 3 · Cell Structure',
+    previousUnit: 'Unit 3 - Cell Structure',
     accentColor: '#8f9668',
     resources: [
       { id: 'lessons', label: 'View Lessons', type: 'lessons' },
@@ -123,7 +56,7 @@ const CORE_SUBJECTS = [
     subjectArea: 'Language Arts',
     weekLabel: 'Week 32',
     currentUnit: 'Ch. 12-14: Monte Cristo',
-    previousUnit: 'Ch. 9-11 · Character Map',
+    previousUnit: 'Ch. 9-11 - Character Map',
     accentColor: '#a86f83',
     resources: [
       { id: 'lessons', label: 'View Lessons', type: 'lessons' },
@@ -139,7 +72,7 @@ const CORE_SUBJECTS = [
     subjectArea: 'Composition',
     weekLabel: 'Week 32',
     currentUnit: 'Essay Draft: Historical Fiction',
-    previousUnit: 'Outline · Compare/Contrast',
+    previousUnit: 'Outline - Compare/Contrast',
     accentColor: '#9b7aa8',
     resources: [
       { id: 'lessons', label: 'View Lessons', type: 'lessons' },
@@ -186,11 +119,25 @@ const RECENT_LEARNING = [
 //SECTION - <TODAY SCREEN COMPONENT>
 
 export default function Today() {
-  const { setActiveScreen } = useApp()
+  const {
+    setActiveProjectId,
+    setActiveScreen,
+    setActiveSubjectId,
+  } = useApp()
+
+  function openProject(projectId) {
+    setActiveProjectId(projectId)
+    setActiveScreen('projects')
+  }
+
+  function openSubject(subjectId) {
+    setActiveProjectId(null)
+    setActiveSubjectId(subjectId)
+    setActiveScreen('subjects')
+  }
 
   return (
     <main className="screen today-screen">
-      
       {/*ANCHOR - Page Header */}
       <header className="today-page-header">
         <div>
@@ -216,12 +163,16 @@ export default function Today() {
             <h2 id="active-projects-heading">Active Projects</h2>
             <span>{ACTIVE_PROJECTS.length}</span>
           </div>
-          <button type="button">View all</button>
+          <button type="button" onClick={() => setActiveScreen('projects')}>View all</button>
         </div>
 
         <div className="project-stack">
           {ACTIVE_PROJECTS.map(project => (
-            <ProjectCard key={project.id} project={project} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onOpen={() => openProject(project.id)}
+            />
           ))}
         </div>
       </section>
@@ -236,7 +187,11 @@ export default function Today() {
 
         <div className="subject-continuity-grid">
           {CORE_SUBJECTS.map(subject => (
-            <SubjectContinuityCard key={subject.id} subject={subject} />
+            <SubjectContinuityCard
+              key={subject.id}
+              subject={subject}
+              onOpen={() => openSubject(subject.id)}
+            />
           ))}
         </div>
       </section>

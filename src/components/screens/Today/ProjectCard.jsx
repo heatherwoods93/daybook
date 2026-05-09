@@ -6,14 +6,24 @@ import ResourcePill from './ResourcePill'
 
 // Card
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, onOpen }) {
+  function handleKeyDown(event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    onOpen?.()
+  }
+
   return (
     <article
       className="today-card project-card"
+      role="link"
+      tabIndex={0}
       style={{
         '--today-card-accent': project.accentColor,
         '--project-accent': project.accentColor,
       }}
+      onClick={onOpen}
+      onKeyDown={handleKeyDown}
     >
       <div className="today-card__stripe project-card__stripe" aria-hidden="true" />
 
@@ -79,7 +89,12 @@ export default function ProjectCard({ project }) {
       {/*ANCHOR - recent activity */}
 
       <aside className="project-card__aside" aria-label={`${project.title} recent activity`}>
-        <button className="project-card__menu" type="button" aria-label={`More options for ${project.title}`}>
+        <button
+          className="project-card__menu"
+          type="button"
+          aria-label={`More options for ${project.title}`}
+          onClick={event => event.stopPropagation()}
+        >
           <MoreHorizontal size={18} strokeWidth={1.8} aria-hidden="true" />
         </button>
 

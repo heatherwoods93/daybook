@@ -21,6 +21,7 @@ const NAV_GROUPS = [
     items: [
       { id: 'today',      icon: Home,           label: 'Today'       },
       { id: 'planner',    icon: CalendarDays,   label: 'Weekly Plan' },
+      { id: 'projects',   icon: FolderOpen,     label: 'Projects'    },
       { id: 'subjects',   icon: BookOpen,       label: 'Subjects'    },
       { id: 'attendance', icon: ClipboardCheck, label: 'Attendance'  },
     ],
@@ -39,10 +40,12 @@ export default function Drawer() {
     drawerOpen, setDrawerOpen,
     activeScreen, setActiveScreen,
     activeChildId, setActiveChildId,
+    setActiveProjectId,
     setActiveSubjectId,
   } = useApp()
 
   function navigate(screen) {
+    setActiveProjectId(null)
     setActiveSubjectId(null)
     setActiveScreen(screen)
     setDrawerOpen(false)

@@ -215,6 +215,7 @@
   .subject-continuity-grid {
     grid-template-columns: 1fr;
   }
+
 }
 
 @media (max-width: 560px) {
@@ -230,6 +231,7 @@
   .today-widget__header {
     align-items: flex-start;
   }
+
 }
 
 /*ANCHOR - Card primitives */
@@ -243,6 +245,17 @@
   background: var(--surface-card);
   box-shadow: var(--shadow-sm);
   color: var(--text-primary);
+}
+
+.today-card[role='link'] {
+  cursor: pointer;
+}
+
+.today-card[role='link']:hover,
+.today-card[role='link']:focus-visible {
+  border-color: var(--border-default);
+  box-shadow: 0 10px 26px rgba(71, 45, 48, 0.08);
+  outline: none;
 }
 
 .today-card__stripe {

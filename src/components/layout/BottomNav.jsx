@@ -57,9 +57,10 @@ const MORE_ICON = (
 )
 
 export default function BottomNav() {
-  const { activeScreen, setActiveScreen, drawerOpen, setDrawerOpen, setActiveSubjectId } = useApp()
+  const { activeScreen, setActiveScreen, drawerOpen, setDrawerOpen, setActiveProjectId, setActiveSubjectId } = useApp()
 
   function navigate(screen) {
+    setActiveProjectId(null)
     setActiveSubjectId(null)
     setActiveScreen(screen)
   }
