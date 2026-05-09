@@ -17,11 +17,13 @@ import {
   FolderOpen,
   MoreHorizontal,
   NotebookPen,
+  Paperclip,
   Plus,
   Upload,
 } from 'lucide-react'
 import { useApp } from '../../../context/AppContext'
 import { ACTIVE_PROJECTS, PROJECT_PLAN_WEEKS } from '../../../data/projects'
+import { getLocalFile, saveLocalFile } from '../../../utils/localFileStore'
 import SectionPanel from '../../common/SectionPanel'
 import ProjectCard from '../Today/ProjectCard'
 import ResourcePill from '../Today/ResourcePill'
@@ -57,6 +59,11 @@ const EMPTY_RESOURCE_DRAFT = {
   type: 'reference',
   title: '',
   sourceLabel: '',
+}
+
+const EMPTY_ATTACHMENT_DRAFT = {
+  title: '',
+  file: null,
 }
 
 const PROJECT_ACTIVITY_EVENTS = [
@@ -235,7 +242,7 @@ function ProjectDetail({ project, onBack }) {
               </button>
             )}
           >
-            <ProjectPlan />
+            <ProjectPlan key={project.id} projectId={project.id} />
           </SectionPanel>
 
           <SectionPanel
@@ -445,12 +452,20 @@ function placeCaretInLine(line) {
 
 //SECTION - <PROJECT PLAN COMPONENT>
 
-function ProjectPlan() {
-  const [weeks, setWeeks] = useState(PROJECT_PLAN_WEEKS)
+function ProjectPlan({ projectId }) {
+  const planStorageKey = `daybook:project-plan:${projectId}`
+  const [weeks, setWeeks] = useState(() => loadProjectPlanWeeks(planStorageKey))
   const [newGoalText, setNewGoalText] = useState('')
   const [resourceTargetGoalId, setResourceTargetGoalId] = useState(null)
   const [resourceDraft, setResourceDraft] = useState(EMPTY_RESOURCE_DRAFT)
+  const [attachmentTargetGoalId, setAttachmentTargetGoalId] = useState(null)
+  const [attachmentDraft, setAttachmentDraft] = useState(EMPTY_ATTACHMENT_DRAFT)
+  const [attachmentStatus, setAttachmentStatus] = useState('')
   const selectedWeek = weeks.find(week => week.id === PLAN_SELECTED_WEEK_ID) ?? weeks[0]
+
+  useEffect(() => {
+    window.localStorage.setItem(planStorageKey, JSON.stringify(weeks))
+  }, [planStorageKey, weeks])
 
   function updateSelectedWeek(updater) {
     setWeeks(prev => prev.map(week =>
@@ -483,6 +498,7 @@ function ProjectPlan() {
           text,
           completed: false,
           resourceIds: [],
+          attachments: [],
         },
       ],
     }))
@@ -523,9 +539,71 @@ function ProjectPlan() {
   }
 
   function handleAttachGoal(goal) {
-    // TODO: Later, Attach should support child-created outputs such as
-    // photos, sketches, worksheets, PDFs, and other project evidence.
-    console.info(`Attach placeholder for goal: ${goal.text}`)
+    setAttachmentTargetGoalId(goal.id)
+    setAttachmentDraft({ ...EMPTY_ATTACHMENT_DRAFT })
+    setAttachmentStatus('')
+    closeResourceForm()
+  }
+
+  function closeAttachmentForm() {
+    setAttachmentTargetGoalId(null)
+    setAttachmentDraft({ ...EMPTY_ATTACHMENT_DRAFT })
+    setAttachmentStatus('')
+  }
+
+  async function handleSaveAttachment(goal) {
+    if (!attachmentDraft.file) {
+      setAttachmentStatus('Choose a file first.')
+      return
+    }
+
+    const file = attachmentDraft.file
+    const id = createLocalId('attachment')
+    const storageKey = `project:${projectId}:goal:${goal.id}:attachment:${id}`
+
+    try {
+      setAttachmentStatus('Saving...')
+      await saveLocalFile(storageKey, file)
+
+      const attachment = {
+        id,
+        title: attachmentDraft.title.trim(),
+        fileName: file.name,
+        fileType: file.type || 'application/octet-stream',
+        fileSize: file.size,
+        storageKey,
+        createdAt: new Date().toISOString(),
+      }
+
+      updateSelectedWeek(week => ({
+        ...week,
+        goals: week.goals.map(item =>
+          item.id === goal.id
+            ? { ...item, attachments: [...(item.attachments ?? []), attachment] }
+            : item
+        ),
+      }))
+      closeAttachmentForm()
+    } catch (error) {
+      console.error('Unable to save local attachment', error)
+      setAttachmentStatus('Could not save attachment.')
+    }
+  }
+
+  async function handleOpenAttachment(attachment) {
+    try {
+      const file = await getLocalFile(attachment.storageKey)
+      if (!file) {
+        console.warn(`Missing local attachment blob: ${attachment.storageKey}`)
+        return
+      }
+
+      const objectUrl = URL.createObjectURL(file)
+      window.open(objectUrl, '_blank', 'noopener,noreferrer')
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60000)
+    } catch (error) {
+      console.error('Unable to open local attachment', error)
+    }
   }
 
   function handleEditGoal(goal) {
@@ -584,6 +662,13 @@ function ProjectPlan() {
                   onResourceDraftChange={setResourceDraft}
                   onCancelResource={closeResourceForm}
                   onSaveResource={handleAddResource}
+                  isAddingAttachment={attachmentTargetGoalId === goal.id}
+                  attachmentDraft={attachmentDraft}
+                  attachmentStatus={attachmentStatus}
+                  onAttachmentDraftChange={setAttachmentDraft}
+                  onCancelAttachment={closeAttachmentForm}
+                  onSaveAttachment={() => handleSaveAttachment(goal)}
+                  onOpenAttachment={handleOpenAttachment}
                 />
               ))}
             </div>
@@ -647,8 +732,16 @@ function PlanGoalRow({
   onResourceDraftChange,
   onCancelResource,
   onSaveResource,
+  isAddingAttachment,
+  attachmentDraft,
+  attachmentStatus,
+  onAttachmentDraftChange,
+  onCancelAttachment,
+  onSaveAttachment,
+  onOpenAttachment,
 }) {
   const linkedResources = resources.filter(resource => goal.resourceIds.includes(resource.id))
+  const attachments = goal.attachments ?? []
 
   return (
     <div className={`project-plan__goal-row ${goal.completed ? 'project-plan__goal-row--completed' : ''}`}>
@@ -672,6 +765,18 @@ function PlanGoalRow({
           </div>
         )}
 
+        {attachments.length > 0 && (
+          <div className="project-plan__goal-attachments" aria-label="Attached work">
+            {attachments.map(attachment => (
+              <PlanGoalAttachmentPill
+                key={attachment.id}
+                attachment={attachment}
+                onOpen={() => onOpenAttachment(attachment)}
+              />
+            ))}
+          </div>
+        )}
+
         {isAddingResource && (
           <PlanResourceForm
             className="project-plan__goal-inline-form"
@@ -679,6 +784,16 @@ function PlanGoalRow({
             onChange={onResourceDraftChange}
             onCancel={onCancelResource}
             onSave={onSaveResource}
+          />
+        )}
+
+        {isAddingAttachment && (
+          <PlanAttachmentForm
+            draft={attachmentDraft}
+            status={attachmentStatus}
+            onChange={onAttachmentDraftChange}
+            onCancel={onCancelAttachment}
+            onSave={onSaveAttachment}
           />
         )}
       </div>
@@ -702,6 +817,65 @@ function PlanGoalRow({
   )
 }
 
+function PlanGoalAttachmentPill({ attachment, onOpen }) {
+  const label = attachment.title || attachment.fileName
+
+  return (
+    <button
+      className="project-plan__goal-attachment"
+      type="button"
+      onClick={onOpen}
+      title={attachment.fileName}
+    >
+      <Paperclip size={13} strokeWidth={1.8} aria-hidden="true" />
+      <span>{label}</span>
+      <em>{formatFileSize(attachment.fileSize)}</em>
+    </button>
+  )
+}
+
+function PlanAttachmentForm({ draft, status, onChange, onCancel, onSave }) {
+  function updateDraft(field, value) {
+    onChange({ ...draft, [field]: value })
+  }
+
+  return (
+    <div className="project-plan__attachment-form">
+      {/* TODO: Replace local IndexedDB blobs with backend storage when project sharing is added. */}
+      <div className="project-plan__attachment-fields">
+        <label>
+          <span>Attachment title</span>
+          <input
+            value={draft.title}
+            onChange={event => updateDraft('title', event.target.value)}
+            placeholder="Optional title"
+          />
+        </label>
+
+        <label className="project-plan__attachment-file">
+          <span>Attached work</span>
+          <input
+            type="file"
+            onChange={event => updateDraft('file', event.target.files?.[0] ?? null)}
+          />
+        </label>
+      </div>
+
+      {draft.file && (
+        <p className="project-plan__attachment-selected">
+          Attachment: {draft.file.name} · {formatFileSize(draft.file.size)}
+        </p>
+      )}
+
+      <div className="project-plan__attachment-actions">
+        <button type="button" onClick={onSave}>Save attachment</button>
+        <button type="button" onClick={onCancel}>Cancel</button>
+        {status && <span>{status}</span>}
+      </div>
+    </div>
+  )
+}
+
 function PlanGoalResourcePill({ resource }) {
   const Icon = PLAN_RESOURCE_ICONS[resource.type] ?? FileText
 
@@ -714,6 +888,40 @@ function PlanGoalResourcePill({ resource }) {
       {resource.title}
     </button>
   )
+}
+
+function loadProjectPlanWeeks(storageKey) {
+  try {
+    const storedPlan = window.localStorage.getItem(storageKey)
+    if (storedPlan) return normalizeProjectPlanWeeks(JSON.parse(storedPlan))
+  } catch (error) {
+    console.warn('Unable to load saved project plan', error)
+  }
+
+  return normalizeProjectPlanWeeks(PROJECT_PLAN_WEEKS)
+}
+
+function normalizeProjectPlanWeeks(weeks) {
+  return weeks.map(week => ({
+    ...week,
+    goals: week.goals.map(goal => ({
+      ...goal,
+      resourceIds: goal.resourceIds ?? [],
+      attachments: goal.attachments ?? [],
+    })),
+    resources: week.resources ?? [],
+  }))
+}
+
+function createLocalId(prefix) {
+  const id = window.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
+  return `${prefix}-${id}`
+}
+
+function formatFileSize(bytes = 0) {
+  if (bytes < 1024) return `${bytes} B`
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
 function PlanResourceForm({ className = '', draft, onChange, onCancel, onSave }) {
