@@ -42,9 +42,20 @@ export const SCREEN_META = {
   portfolio:  { title: 'Portfolio',       sub: 'Maya - 9th Grade - 38 entries' },
 }
 
+const SCREEN_LAYOUTS = {
+  projects: ({ activeProjectId }) => ({
+    hideTopbar: Boolean(activeProjectId),
+  }),
+}
+
+function getScreenLayout(screenId, context) {
+  return SCREEN_LAYOUTS[screenId]?.(context) ?? {}
+}
+
 export default function Shell() {
-  const { activeScreen } = useApp()
+  const { activeScreen, activeProjectId } = useApp()
   const ActiveScreen = SCREENS[activeScreen] ?? Today
+  const screenLayout = getScreenLayout(activeScreen, { activeProjectId })
   const showConversationalInput = !['journal', 'today', 'projects'].includes(activeScreen)
 
   return (
@@ -53,7 +64,7 @@ export default function Shell() {
 
       <div className="shell__main">
         <div className="shell__content">
-          <TopBar />
+          {!screenLayout.hideTopbar && <TopBar />}
           <ActiveScreen />
         </div>
         {showConversationalInput && <ConversationalInput />}

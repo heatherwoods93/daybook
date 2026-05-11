@@ -41,7 +41,7 @@
 
   /* Warm neutrals */
   --color-old-lace:      #faf8f3;   /* main content background — warm near-white */
-  --color-light-cream:   #c8be9d;   /* secondary surface, off-white accent */
+  --color-light-cream:  #e0cfbd;   /* secondary surface, off-white accent */
   --color-vanilla:       #ded0a0;   /* warm yellow-cream accent */
   --color-soft-peach:    #f5d498;   /* logo wordmark color on dark */
   --color-apricot:       #fcd39f;   /* secondary warm — off/holiday states */
@@ -58,7 +58,7 @@
   --color-wine:          #723d46;   /* deep warm accent */
 
   /* Mocha — sidebar, deep text, dark surfaces */
-  --color-mocha:         #472d30;   /* sidebar background, deepest text */
+  --color-mocha:         #432929;   /* sidebar background, deepest text */
   --color-mocha-mid:     #6b4840;   /* body text on light backgrounds */
   --color-mocha-light:   #9a7060;   /* muted/secondary text on light bg */
   --color-mocha-lighter: #ae9b94;   /* icon colors */

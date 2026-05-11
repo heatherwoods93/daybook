@@ -196,7 +196,7 @@ function ProjectDetail({ project, onBack }) {
   }, [projectNote, storageKey])
 
   return (
-    <main className="main-wrapper">
+    <main className="main-wrapper main-wrapper--project-detail">
       <button className="projects-back-button" type="button" onClick={onBack}>
         <ArrowLeft size={17} strokeWidth={1.9} aria-hidden="true" />
         Projects
@@ -209,60 +209,66 @@ function ProjectDetail({ project, onBack }) {
           '--project-accent': project.accentColor,
         }}
       >
-        {/*ANCHOR - Project header */}
-        <header className="page-header">
-          <div>
-            <p className="today-card__label project-card__child">{project.childName}</p>
-            <h1>{project.title}</h1>
-            <span className="today-card__meta">{project.phase}</span>
-          </div>
-          <span>{project.lastWorkedOn}</span>
-        </header>
+        <div className="project-detail-page__hero">
+          {/*ANCHOR - Project header */}
+          <header className="project-detail-page__header">
+            <div>
+              <p className="today-card__label project-card__child">{project.childName}</p>
+              <h1>{project.title}</h1>
+              <span className="today-card__meta">{project.phase}</span>
+            </div>
+            <span>{project.lastWorkedOn}</span>
+          </header>
 
-        {/*ANCHOR - Project body */}
-        <div className="project-detail-page__body">
-          <div>
-            <h2>Current Focus</h2>
-            <p>{project.currentFocus}</p>
-          </div>
+          {/*ANCHOR - Project body */}
+          <div className="project-detail-page__body">
+            <div>
+              <h2>Current Focus</h2>
+              <p>{project.currentFocus}</p>
+            </div>
 
-          <div className="project-detail-page__next">
-            <span>Next Step</span>
-            <p>{project.nextStep}</p>
+            <div className="project-detail-page__next">
+              <span>Next Step</span>
+              <p>{project.nextStep}</p>
+            </div>
           </div>
         </div>
-          <SectionPanel
-            title="Plan"
-            description="Our roadmap for this project."
-            action={(
-              <button className="project-plan__add-week" type="button">
-                <Plus size={15} strokeWidth={1.9} aria-hidden="true" />
-                Add week
-              </button>
-            )}
-          >
-            <ProjectPlan key={project.id} projectId={project.id} />
-          </SectionPanel>
 
-          <SectionPanel
-            title="Project Notes"
-            description="Loose ideas, questions, and next bits to remember."
-            action={<span className="project-notes__status">{noteStatus}</span>}
-          >
-            <ProjectNotesEditor
-              value={projectNote}
-              onChange={setProjectNote}
-              ariaLabel={`${project.title} project notes`}
-            />
-          </SectionPanel>
+        <SectionPanel
+          className="project-plan-panel"
+          title="Plan"
+          description="Our roadmap for this project."
+          action={(
+            <button className="project-plan__add-week" type="button">
+              <Plus size={15} strokeWidth={1.9} aria-hidden="true" />
+              Add week
+            </button>
+          )}
+        >
+          <ProjectPlan key={project.id} projectId={project.id} />
+        </SectionPanel>
 
-          <SectionPanel
-            title="Related Activity"
-            description="Entries connected to this project."
-            action={<button className="project-detail-page__panel-action" type="button">View all</button>}
-          >
-            <ProjectActivityTimeline entries={PROJECT_ACTIVITY_EVENTS} />
-          </SectionPanel>
+        <SectionPanel
+          className="project-notes-panel"
+          title="Project Notes"
+          description="Loose ideas, questions, and next bits to remember."
+          action={<span className="project-notes__status">{noteStatus}</span>}
+        >
+          <ProjectNotesEditor
+            value={projectNote}
+            onChange={setProjectNote}
+            ariaLabel={`${project.title} project notes`}
+          />
+        </SectionPanel>
+
+        <SectionPanel
+          className="project-activity-panel"
+          title="Related Activity"
+          description="Entries connected to this project."
+          action={<button className="project-detail-page__panel-action" type="button">View all</button>}
+        >
+          <ProjectActivityTimeline entries={PROJECT_ACTIVITY_EVENTS} />
+        </SectionPanel>
 
       </section>
     </main>
