@@ -92,7 +92,7 @@
   overflow: hidden;
   border-radius: var(--radius-lg);
   background:
-    linear-gradient(135deg, #4f3035 0%, #5b353c 100%),
+    linear-gradient(135deg, #432929 0%, #5b353c 100%),
     var(--color-mocha);
   box-shadow:
     0 12px 30px rgba(71, 45, 48, 0.08),
@@ -177,7 +177,7 @@
 
 .project-detail-page__body p {
   margin: 0;
-  color: rgba(250, 248, 243, 0.82);
+  color: var(--text-inverse);
   font-family: var(--font-ui);
   font-size: var(--text-lg);
   line-height: var(--leading-normal);
@@ -210,21 +210,30 @@
 }
 
 .project-detail-page .section-panel {
-  border-color: var(--border-subtle);
-  background: rgba(255, 255, 255, 0.34);
-}
-
-.project-detail-page .section-panel__header h2 {
-  font-size: var(--text-xl);
-}
-
-.project-plan-panel {
+  border-color: transparent;
+  background: transparent;
   box-shadow: none;
 }
 
+.project-plan-panel,
 .project-notes-panel {
+  padding: var(--space-2) 0 0;
+}
+
+.project-plan-panel .section-panel__content,
+.project-notes-panel .section-panel__content {
+  margin-top: var(--space-5);
+}
+
+.project-activity-panel {
+  border-color: rgba(71, 45, 48, 0.045);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(245, 240, 222, 0.18));
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.1));
+  box-shadow: none;
+}
+
+.project-activity-panel .section-panel__content {
+  margin-top: var(--space-6);
 }
 
 .project-notes {
@@ -496,6 +505,7 @@
 .project-plan__week {
   display: grid;
   gap: 3px;
+  flex: 1 1 148px;
   min-width: 148px;
   border: 1px solid rgba(71, 45, 48, 0.045);
   border-left: 4px solid transparent;
@@ -558,7 +568,7 @@
 }
 
 .project-plan__selected-week {
-  margin-top: var(--space-6);
+  margin-top: var(--space-8);
 }
 
 .project-plan__selected-week h3 {
@@ -1152,6 +1162,15 @@
 @media (max-width: 560px) {
   .projects-screen {
     padding: var(--space-5) var(--space-4) var(--space-8);
+  }
+
+  .project-plan-panel,
+  .project-notes-panel {
+    padding: var(--space-2) 0 0;
+  }
+
+  .project-activity-panel {
+    padding: var(--space-4);
   }
 
   .projects-page-header h1,

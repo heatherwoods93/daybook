@@ -650,7 +650,6 @@ function ProjectPlan({ projectId }) {
 
         <div className="project-plan__selected-grid">
           <div className="project-plan__goals">
-            <h4>Goals</h4>
             <div className="project-plan__goal-list">
               {selectedWeek.goals.map(goal => (
                 <PlanGoalRow
