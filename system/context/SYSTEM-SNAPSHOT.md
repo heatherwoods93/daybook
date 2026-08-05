@@ -1,5 +1,10 @@
 # Daybook — Current System State
 
+> **Status note (2026-08-03):** This snapshot predates the Foundation Phase and
+> overstates several connected runtime capabilities. Use
+> `../CURRENT-ARCHITECTURE.md` for the authoritative current-state description.
+> Preserve this file as historical context until it is intentionally replaced.
+
 This file describes the current operational state of Daybook.
 It is not historical and does not explain why decisions were made.
 

@@ -30,11 +30,17 @@ Open http://localhost:5173
 
 These files define product behavior and philosophy:
 
-- PRODUCT.md — what Daybook is (product philosophy & scope)
-- VOICE.md — how Daybook sounds in UI text
-- DECISIONS.md — historical reasoning behind choices
+- `system/vision/PRODUCT.md` — what Daybook is (product philosophy and scope)
+- `system/vision/UI-VOICE.md` — how Daybook sounds in UI text
+- `system/DESIGN-SYSTEM.md` — visual, responsive, component, and accessibility standards
+- `system/CODEX-IMPLEMENTATION-HANDBOOK.md` — required implementation workflow
+- `system/CURRENT-ARCHITECTURE.md` — how the repository works today
+- `system/FOUNDATION-PHASE.md` — current phase and next implementation phase
+- `system/DECISIONS.md` — active architectural decisions
 
-Note: These are not code instructions. They define constraints, not implementation.
+These documents define required product, architectural, design, and contribution
+constraints. They guide implementation but do not replace task-specific
+implementation instructions.
 
 ---
 
@@ -52,7 +58,7 @@ src/
 ├── context/
 │   └── AppContext.jsx     ← Global state: active screen, active child
 │
-├── data/                 ← Seed data (migrates to Supabase later)
+├── data/                 ← Seed/static data; persistent domains move behind replaceable repository boundaries
 │
 └── components/
     ├── layout/
@@ -86,24 +92,30 @@ Every color, font, radius, shadow, spacing value lives in tokens.css.
 - Text: `.text-primary` `.text-secondary` `.text-muted` `.text-inverse`
 - Headings: `.heading-xl` `.heading-lg` `.heading-md` `.heading-sm`
 
-### Fonts (locked — see DECISIONS.md)
+### Fonts (locked — see `system/DESIGN-SYSTEM.md`)
 | Font | Use |
 |---|---|
-| Fraunces BlackItalic | Logo + large display numbers only |
-| Crimson Pro | Headings, page titles, card names |
-| Mulish | All UI text |
+| Fraunces | Logo, display type, headings, page titles, card names |
+| DM Sans | UI text, labels, controls, and body copy |
 
-### Adding a new screen
+### Adding a screen in the current prototype
+
+The current prototype registers screens as follows:
+
 1. Create `src/components/screens/Name/Name.jsx` + `Name.css`
 2. Add to `SCREENS` map in `Shell.jsx`
 3. Add to `SCREEN_META` in `Shell.jsx`
 4. Add to `NAV_GROUPS` in `NavMenu.jsx`
+
+Do not add new Assignment destinations through this mechanism. ADR-001 in
+`system/DECISIONS.md` requires React Router parity for existing destinations
+before Assignment routes are introduced.
 
 ---
 
 ## Tech Stack
 - React 18 + Vite 5
 - Plain CSS with custom properties (no Tailwind, no CSS-in-JS)
-- Anthropic API — client-side in dev, Netlify Functions in production
+- Anthropic API — Netlify Functions; current entry flow uses deterministic local NLP
 - Netlify hosting
-- Supabase — database, storage, auth (coming)
+- Backend database, storage, and auth — not yet implemented; Firebase is planned after local Assignment MVP validation

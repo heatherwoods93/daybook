@@ -14,7 +14,7 @@ It does NOT apply to:
 - structured JSON outputs from AI
 - internal intent objects
 - database content formatting
-- logs stored in Supabase
+- records stored through the application's persistence boundary
 
 ---
 

@@ -1,5 +1,9 @@
 # Daybook — Architecture & Design Decisions
 
+> **Status note (2026-08-03):** This file records prototype-era decisions. For the
+> current implementation, use `../CURRENT-ARCHITECTURE.md`. For active decisions,
+> including the accepted React Router migration, use `../DECISIONS.md`.
+
 This file contains structural, UI, and system-level design decisions.
 
 It defines HOW the system is built, not what the product is or how it is monetized.
@@ -46,8 +50,8 @@ Changes propagate globally and reduce duplication.
 
 ---
 
-### Decision: Flat JS data layer before Supabase
-**Why:** Data model is still evolving. Premature database structure would slow iteration.
+### Decision: Flat JS data layer before backend persistence
+**Why:** Data models are still evolving. Premature backend structure would slow iteration.
 
 ---
 
