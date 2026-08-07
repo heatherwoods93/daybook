@@ -1,9 +1,9 @@
 # Architectural Decisions
 
-**Last Updated:** 2026-08-03  
+**Last Updated:** 2026-08-06
 **Status:** Active decision log  
 **Purpose:** Record durable architectural choices, their context, rationale, and considered alternatives.  
-**Related Documents:** [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md), [CODEX-IMPLEMENTATION-HANDBOOK.md](./CODEX-IMPLEMENTATION-HANDBOOK.md), [CURRENT-ARCHITECTURE.md](./CURRENT-ARCHITECTURE.md), [FOUNDATION-PHASE.md](./FOUNDATION-PHASE.md), [context/DECISIONS-LOG.md](./context/DECISIONS-LOG.md)
+**Related Documents:** [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md), [CODEX-IMPLEMENTATION-HANDBOOK.md](./CODEX-IMPLEMENTATION-HANDBOOK.md), [CURRENT-ARCHITECTURE.md](./CURRENT-ARCHITECTURE.md), [Feature 001](./features/001-router-and-shell.md), [context/DECISIONS-LOG.md](./context/DECISIONS-LOG.md)
 
 ## How to use this log
 
@@ -23,7 +23,7 @@ Do not silently rewrite accepted decisions. Add a new entry that supersedes the 
 ## ADR-001: Adopt React Router
 
 **Date:** 2026-08-03  
-**Status:** Accepted for the next implementation phase
+**Status:** Accepted
 
 ### Context
 
@@ -33,6 +33,10 @@ Daybook currently stores `activeScreen`, `activeProjectId`, and `activeSubjectId
 
 Adopt React Router during the Assignment Dashboard MVP phase before adding assignment destinations. URLs will own navigable location; context will retain ephemeral shell state and active family context where it is not part of the route.
 
+The canonical implementation specification is [Feature 001 — Router & Responsive Shell](./features/001-router-and-shell.md).
+
+**Implemented:** 2026-08-06 by Feature 001. Existing destinations now have route parity, and the prototype screen/detail routing state has been removed. Assignment destinations remain deferred to Feature 002.
+
 ### Rationale
 
 - Enables refreshable and shareable destinations.
@@ -41,53 +45,6 @@ Adopt React Router during the Assignment Dashboard MVP phase before adding assig
 - Supports nested project/subject/assignment detail routes.
 - Allows one route configuration to drive navigation metadata.
 - Avoids extending a prototype routing mechanism that is already at its practical limit.
-
-### Proposed route structure
-
-```text
-/
-  -> redirect to the appropriate default experience
-
-/student/:studentId/today
-/student/:studentId/assignments/:assignmentId
-
-/parent/today
-/parent/planner
-/parent/assignments/new
-/parent/assignments/:assignmentId/edit
-/parent/projects
-/parent/projects/:projectId
-/parent/subjects
-/parent/subjects/:subjectId
-/parent/attendance
-/parent/journal
-/parent/portfolio
-```
-
-Authentication and authorization are not implied by these paths. Until roles exist, parent/student route groups are experience boundaries, not security boundaries.
-
-### Migration strategy
-
-1. Install React Router and add a top-level browser router.
-2. Create a route configuration for existing screens without changing their internal behavior.
-3. Introduce shared navigation metadata derived from routes.
-4. Replace `setActiveScreen` calls with links/navigation.
-5. Convert project and subject detail IDs to route parameters.
-6. Preserve child selection temporarily in context, except student routes whose `studentId` is explicit.
-7. Add assignment routes only after existing navigation parity is verified.
-8. Remove obsolete screen-routing state after all callers migrate.
-
-### Risks
-
-- Existing imperative navigation is spread across layout and screen components.
-- Child selection and route student IDs can conflict without a clear precedence rule.
-- Project detail currently changes shell layout, which must become route metadata or nested-layout behavior.
-- Incorrect ordering could leave navigation partly split between URLs and context.
-- Route migration can accidentally broaden scope if combined with screen redesign.
-
-### Implementation order
-
-Implement routing as a narrow structural step at the start of the Assignment Dashboard MVP: existing-route parity first, assignment routes second, visual changes third.
 
 ### Alternatives considered
 
@@ -226,16 +183,11 @@ The current shell already has a sidebar, drawer, and bottom navigation, but navi
 - The sidebar is removed from layout below desktop and never reserves mobile width.
 - All navigation surfaces derive from one route/navigation configuration.
 
+The canonical responsive-shell implementation specification is [Feature 001 — Router & Responsive Shell](./features/001-router-and-shell.md).
+
 ### Rationale
 
 The pattern preserves desktop efficiency, gives tablet sufficient content width, and provides immediate mobile access to high-frequency destinations without crowding every destination into tabs.
-
-### Risks and implementation notes
-
-- Fixed bottom navigation requires content safe-area padding and keyboard testing.
-- Parent and student modes may require different primary destination subsets.
-- Drawer focus management and background isolation must be corrected as part of implementation.
-- Route changes should close the drawer and restore or move focus appropriately.
 
 ### Alternatives considered
 

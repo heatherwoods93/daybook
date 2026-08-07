@@ -1,9 +1,9 @@
 # Codex Implementation Handbook
 
-**Last Updated:** 2026-08-03  
+**Last Updated:** 2026-08-06
 **Status:** Required implementation guidance  
 **Purpose:** Define how Codex and other contributors should plan, implement, verify, and document changes to Daybook.  
-**Related Documents:** [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md), [CURRENT-ARCHITECTURE.md](./CURRENT-ARCHITECTURE.md), [FOUNDATION-PHASE.md](./FOUNDATION-PHASE.md), [DECISIONS.md](./DECISIONS.md), [vision/PRODUCT.md](./vision/PRODUCT.md), [behavior/AI-BEHAVIOR.md](./behavior/AI-BEHAVIOR.md)
+**Related Documents:** [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md), [CURRENT-ARCHITECTURE.md](./CURRENT-ARCHITECTURE.md), [DECISIONS.md](./DECISIONS.md), [Feature 001](./features/001-router-and-shell.md), [vision/PRODUCT.md](./vision/PRODUCT.md), [behavior/AI-BEHAVIOR.md](./behavior/AI-BEHAVIOR.md)
 
 ## Core Philosophy
 
@@ -22,16 +22,69 @@
 
 Before implementing any feature:
 
-1. Read `system/CURRENT-ARCHITECTURE.md`.
-2. Read `system/DESIGN-SYSTEM.md`.
-3. Read `system/FOUNDATION-PHASE.md`.
-4. Inspect the existing implementation and current working tree.
-5. Reuse existing components, tokens, models, and utilities where practical.
-6. Identify the source of truth and persistence boundary for the feature.
-7. Confirm the smallest vertical slice and acceptance criteria.
-8. Only then begin implementation.
+1. Read `system/DESIGN-SYSTEM.md`.
+2. Read `system/CURRENT-ARCHITECTURE.md`.
+3. Read `system/DECISIONS.md`.
+4. Read the relevant canonical feature document in `system/features/`.
+5. Inspect the existing implementation and current working tree.
+6. Reuse existing components, tokens, models, and utilities where practical.
+7. Confirm the feature document's scope, source of truth, persistence boundary, success criteria, and validation requirements.
+8. Implement the smallest complete slice described by the feature document.
 
 If the feature changes a recorded architectural decision, update `DECISIONS.md` before or with the implementation.
+
+Feature documents are the authoritative implementation specifications for their named features. They define scope, exclusions, sequence, success criteria, validation, and Definition of Done. They do not override higher-authority product vision, accepted architectural decisions, or the Design System. If repository reality conflicts with a feature document, stop and update or clarify the specification rather than silently implementing a different plan.
+
+## Branch, Validation, and Release Workflow
+
+### Branch roles
+
+- `main` is the Netlify production branch. A merge or push to `main` is a production release action.
+- `develop` is the integration branch for reviewed feature work.
+- Feature and documentation branches start from the current intended base, normally an updated `develop`.
+- Feature work is reviewed and merged into `develop`.
+- An approved release is merged from `develop` into `main`.
+- Netlify builds and deploys production from `main`.
+- Do not merge to `main` or publish production without explicit release approval.
+
+### Local validation
+
+Use the repository scripts as the reusable baseline:
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
+
+- Use `npm run dev` for implementation and responsive/manual browser checks.
+- Run relevant automated tests when the repository exposes them. The absence of a general test command does not replace feature-specific manual validation.
+- Run `npm run build` before review; warnings must be reported even when the build succeeds.
+- Use `npm run preview` to inspect the generated production bundle when routing, assets, or build behavior changed.
+- Validate the feature's core workflow, representative desktop/tablet/mobile behavior, accessibility requirements, persistence/refresh behavior when applicable, and browser console output.
+- Hosting-dependent behavior such as redirects, functions, headers, and direct nested-route loads must also be validated in an appropriate Netlify deploy context when required by the feature specification. Local Vite success alone is not proof of deployed behavior.
+
+### Safe staging and review
+
+1. Confirm the current branch and inspect `git status` before editing and before staging.
+2. Preserve unrelated working-tree changes; do not discard, rewrite, stage, or commit them as part of the feature.
+3. Stage explicit feature paths or reviewed hunks. Do not use broad staging such as `git add .` when unrelated changes are present.
+4. Review the staged diff and run `git diff --check` before committing.
+5. Commit only the cohesive feature changes needed for review, then push the feature branch and open or update its review.
+6. Merge reviewed feature work into `develop`; do not merge the feature branch directly to `main`.
+
+### Release validation
+
+Before an approved `develop`-to-`main` release:
+
+- Confirm `develop` contains only the intended reviewed changes and is up to date.
+- Re-run relevant tests, the production build, and the release's manual smoke checks.
+- Confirm required environment variables and Netlify configuration without exposing secret values.
+- After the approved merge to `main`, verify the Netlify production deployment succeeded.
+- Smoke-test the production root, critical routes, refresh/direct loads, assets, and affected serverless endpoints.
+- Record or communicate the deployed commit and any known warnings or limitations.
+- If production validation fails, stop further release work and use the repository's approved corrective or rollback process; do not improvise destructive history changes.
 
 ## Architecture Rules
 
@@ -170,7 +223,8 @@ When a domain grows beyond a screen, introduce a focused domain folder only when
 When a major feature is added or changed, update the relevant records:
 
 - `CURRENT-ARCHITECTURE.md`: current routing, state, persistence, APIs, or data flow changed.
-- `FOUNDATION-PHASE.md`: phase scope or acceptance status changed.
+- `features/<feature>.md`: implementation status, scope, validation, or accepted limitations changed.
+- `features/index.md`: roadmap order or feature status changed.
 - `DESIGN-SYSTEM.md`: a global component, token, layout, accessibility, or responsive rule changed.
 - `DECISIONS.md`: an architectural choice, rejected alternative, or migration strategy changed.
 - `data/DATA-MODEL.md`: a durable entity or relationship changed.
@@ -184,7 +238,8 @@ Documentation must describe implemented behavior as current and proposals as fut
 
 ### Scope and understanding
 
-- [ ] Read the three required foundation documents.
+- [ ] Read the required permanent documents in the workflow above.
+- [ ] Read the canonical feature document and confirmed its status permits implementation.
 - [ ] Inspected current code and working-tree changes.
 - [ ] Confirmed the feature's source of truth.
 - [ ] Defined the smallest vertical slice and acceptance criteria.

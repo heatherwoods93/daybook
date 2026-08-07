@@ -1,24 +1,31 @@
 // src/components/screens/Subjects/Subjects.jsx
 // Subject list and detail view.
-// If activeSubjectId is set in context (e.g. from SubjectCard tap),
-// show that subject's detail view directly.
+// The optional route parameter selects a subject detail view.
 
 import './Subjects.css'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useApp } from '../../../context/AppContext'
 import { SUBJECTS_BY_CHILD, LESSONS_BY_SUBJECT } from '../../../data/subjects'
 import SubjectDetail from './SubjectDetail'
 
 export default function Subjects() {
-  const { activeChild, activeSubjectId, setActiveSubjectId } = useApp()
+  const { activeChild } = useApp()
+  const navigate = useNavigate()
+  const { subjectId } = useParams()
   const subjects = SUBJECTS_BY_CHILD[activeChild.id] ?? []
 
   function handleBack() {
-    setActiveSubjectId(null)
+    navigate('/parent/subjects')
   }
 
-  if (activeSubjectId) {
-    const subject = subjects.find(s => s.id === activeSubjectId)
-    const lessons = LESSONS_BY_SUBJECT[activeSubjectId] ?? []
+  if (subjectId) {
+    const subject = subjects.find(s => s.id === subjectId)
+    const lessons = LESSONS_BY_SUBJECT[subjectId] ?? []
+
+    if (!subject) {
+      return <Navigate to="/parent/subjects" replace />
+    }
+
     return (
       <SubjectDetail
         subject={subject}
@@ -39,7 +46,7 @@ export default function Subjects() {
           <div
             key={subject.id}
             className="card card--interactive"
-            onClick={() => setActiveSubjectId(subject.id)}
+            onClick={() => navigate(`/parent/subjects/${subject.id}`)}
           >
             <div
               className="card__stripe"

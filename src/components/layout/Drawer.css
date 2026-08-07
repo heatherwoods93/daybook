@@ -77,7 +77,9 @@
   border: none;
   cursor: pointer;
   color: var(--text-inverse-muted);
-  padding: var(--space-1);
+  width: 44px;
+  height: 44px;
+  padding: 0;
   line-height: 1;
   transition: color var(--transition-fast);
 }
@@ -104,6 +106,7 @@
   background: none;
   border: none;
   border-radius: var(--radius-base);
+  min-height: 44px;
   padding: var(--space-2) var(--space-3);
   cursor: pointer;
   text-align: left;
@@ -177,6 +180,7 @@
   background: none;
   border: none;
   border-radius: var(--radius-base);
+  min-height: 44px;
   padding: 10px var(--space-3);
   width: 100%;
   text-align: left;
@@ -232,6 +236,7 @@
   background: none;
   border: none;
   border-radius: var(--radius-base);
+  min-height: 44px;
   padding: 10px var(--space-3);
   width: 100%;
   text-align: left;
@@ -246,4 +251,19 @@
 .drawer__footer-btn:hover {
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-inverse);
+}
+
+.drawer__close:focus-visible,
+.drawer__child:focus-visible,
+.drawer__nav-btn:focus-visible,
+.drawer__footer-btn:focus-visible {
+  outline: 2px solid var(--color-tangerine);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer__backdrop {
+    transition: none;
+  }
 }

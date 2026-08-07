@@ -1,13 +1,13 @@
 # Current Architecture
 
-**Last Updated:** 2026-08-03  
+**Last Updated:** 2026-08-06
 **Status:** Current-state reference; descriptive, not aspirational  
 **Purpose:** Explain exactly how the Daybook repository works today.  
-**Related Documents:** [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md), [CODEX-IMPLEMENTATION-HANDBOOK.md](./CODEX-IMPLEMENTATION-HANDBOOK.md), [FOUNDATION-PHASE.md](./FOUNDATION-PHASE.md), [DECISIONS.md](./DECISIONS.md), [architecture/FRONT-END-ARCHITECTURE.md](./architecture/FRONT-END-ARCHITECTURE.md), [data/DATA-MODEL.md](./data/DATA-MODEL.md)
+**Related Documents:** [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md), [CODEX-IMPLEMENTATION-HANDBOOK.md](./CODEX-IMPLEMENTATION-HANDBOOK.md), [DECISIONS.md](./DECISIONS.md), [Feature 001](./features/001-router-and-shell.md), [architecture/FRONT-END-ARCHITECTURE.md](./architecture/FRONT-END-ARCHITECTURE.md), [data/DATA-MODEL.md](./data/DATA-MODEL.md)
 
 ## Runtime and toolchain
 
-Daybook is a client-rendered React 18 application built with Vite 5. It uses JavaScript/JSX, plain CSS, Lucide React icons, Wink NLP, and Netlify Functions. There is no TypeScript, React Router, test framework, Firebase SDK, Supabase SDK, authentication, or backend database client.
+Daybook is a client-rendered React 18 application built with Vite 5. It uses JavaScript/JSX, React Router 7, plain CSS, Lucide React icons, Wink NLP, and Netlify Functions. There is no TypeScript, test framework, Firebase SDK, Supabase SDK, authentication, or backend database client.
 
 Available package scripts are `dev`, `build`, and `preview`.
 
@@ -17,17 +17,18 @@ Available package scripts are `dev`, `build`, and `preview`.
 index.html                    document shell and Google Fonts
 src/
   main.jsx                    React mount and global stylesheet imports
-  App.jsx                     AppProvider + Shell
+  App.jsx                     BrowserRouter, route tree, AppProvider, Shell
   components/
     common/                   shared SectionPanel
     layout/                   shell, navigation, child switchers, AI input
     screens/                  Today, Planner, Projects, Subjects,
                               Attendance, Journal, Portfolio
-  context/AppContext.jsx      global navigation and selected prototype data
+  context/AppContext.jsx      drawer, child, and selected prototype data
   data/                       hard-coded children, entries, projects,
                               schedule, subjects, lessons
   lib/nlp/                    deterministic entry classification
   utils/                      entry structuring, tagging, IndexedDB file store
+  routes/navigation.js        shared destination/navigation metadata
   styles/                     tokens and global CSS layers
 netlify/functions/            Anthropic-backed serverless functions
 system/                       product and engineering documentation
@@ -44,33 +45,35 @@ system/                       product and engineering documentation
 5. `utilities.css`
 6. `index.css`
 
-It renders `App` inside `React.StrictMode`. `App` wraps `Shell` with `AppProvider`.
+It renders `App` inside `React.StrictMode`. `App` mounts `BrowserRouter`, then `AppProvider`, the route tree, and the shared Shell layout.
 
 ## Routing
 
-There is no URL router. `AppContext` stores an `activeScreen` string, initially `today`. `Shell.jsx` maps that string to one of seven screen components:
+`App.jsx` owns a React Router route tree. `/` and unknown paths redirect with replacement semantics to `/parent/today`. The implemented parent routes are:
 
-- `today`
-- `planner`
-- `projects`
-- `subjects`
-- `attendance`
-- `journal`
-- `portfolio`
+- `/parent/today`
+- `/parent/planner`
+- `/parent/projects`
+- `/parent/projects/:projectId`
+- `/parent/subjects`
+- `/parent/subjects/:subjectId`
+- `/parent/attendance`
+- `/parent/journal`
+- `/parent/portfolio`
 
-Project and subject details are additional context values (`activeProjectId` and `activeSubjectId`), not nested routes. Reloading the app returns to Today. Browser history, deep links, route-level error handling, and route-level code splitting are absent.
+`Shell.jsx` is the `/parent` layout route and renders child routes through an outlet. Project and Subject screens read detail IDs from route parameters; invalid IDs redirect to their collection route. Existing screens and details therefore support direct loads, refresh, and browser history. There are no student, Assignment, protected, error-boundary, or lazy-loaded routes.
 
 ## Navigation
 
-Navigation exists in three implementations:
+Navigation is rendered through three responsive components:
 
 - `NavMenu.jsx`: persistent desktop sidebar navigation.
 - `Drawer.jsx`: full navigation for collapsed layouts.
 - `BottomNav.jsx`: mobile tabs for Today, Planner, Journal, Portfolio, and More.
 
-Each implementation owns its own item configuration. Navigating clears active project and subject IDs and changes `activeScreen`.
+All three derive destinations, labels, icons, grouping, mobile-primary membership, and active matching from `src/routes/navigation.js`. Destinations use semantic router links and route-derived `aria-current`; More remains a button that opens the drawer.
 
-The sidebar is visible at 1100px and above and hidden below 1100px. A menu button opens the drawer on tablet/mobile. Bottom navigation is displayed below 768px, but it currently participates in normal page flow rather than being fixed to the viewport.
+The sidebar is visible at 1100px and above and hidden below 1100px. A menu button opens the drawer on tablet/mobile. Bottom navigation is hidden on tablet and desktop, and fixed to the viewport below 768px. The shell reserves its height plus the safe-area inset.
 
 ## Layout
 
@@ -79,10 +82,12 @@ The sidebar is visible at 1100px and above and hidden below 1100px. A menu butto
 1. Desktop sidebar.
 2. Main column containing the top bar and active screen.
 3. A conversational input on selected screens.
-4. Mobile bottom navigation.
+4. Fixed mobile bottom navigation.
 5. Navigation drawer.
 
-The conversational input is omitted on Today, Journal, and Projects. The project detail view can hide the shared top bar.
+The conversational input is omitted on Today, Journal, and Projects. The project detail route hides the shared top bar based on its URL rather than domain context state.
+
+The shell includes a skip link and focusable main landmark. Route changes close the drawer and move focus to main content; non-history navigation also scrolls to the top. The drawer uses modal semantics, background isolation, a focus trap, Escape/backdrop close behavior, body scroll locking, and trigger-focus restoration. Reduced-motion styles disable nonessential shell transitions.
 
 The layout uses plain CSS with several breakpoints currently present across global, layout, Today, Projects, and common-component stylesheets. The main shell is responsive, but Planner and Attendance do not currently define their own mobile adaptations.
 
@@ -90,11 +95,8 @@ The layout uses plain CSS with several breakpoints currently present across glob
 
 `AppContext` is the only provider. It contains:
 
-- Active screen
 - Drawer open state
 - Active child
-- Active subject detail
-- Active project detail
 - Journal entries
 - Activity events
 - Subjects by child
@@ -155,7 +157,9 @@ The production build succeeds but emits a large-chunk warning for the NLP classi
 
 ### Serverless functions
 
-Netlify redirects `/api/*` to `netlify/functions/*`. Three Anthropic-backed functions exist:
+Netlify builds with `npm run build`, publishes `dist`, and deploys functions from `netlify/functions`. Redirect order preserves `/api/*` to `/.netlify/functions/:splat` before a `/*` fallback to `/index.html`, allowing React Router routes to load directly without intercepting API requests. The production branch is `main`; `develop` is the reviewed integration branch.
+
+Three Anthropic-backed functions exist:
 
 - `structure-entry`: lightweight title/text/subject/child structuring with fallback behavior.
 - `intent`: parses navigation, subject completion, hours, and attendance actions.
@@ -197,12 +201,10 @@ The token file contains semantic and raw palette values, typography, spacing, ra
 ## Current limitations
 
 - No assignment model or assignment workflows.
-- No URL routing or deep links.
 - No parent/student mode boundary.
 - No authentication, authorization, family ownership, or backend sync.
 - Most state resets on reload.
 - Multiple overlapping activity/history representations are disconnected.
-- Navigation metadata is duplicated.
 - Seed data and mutable context are inconsistent sources of truth.
 - Several visually interactive controls are placeholders.
 - No automated application test command or CI configuration.

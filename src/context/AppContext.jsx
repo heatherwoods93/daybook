@@ -1,5 +1,5 @@
 // src/context/AppContext.jsx
-// Global app state — active child, active screen, shared actions.
+// Global app state — active child, drawer state, and shared domain actions.
 // Wrap the entire app in <AppProvider> so any component can access
 // context without prop-drilling.
 
@@ -73,17 +73,8 @@ const SEEDED_ACTIVITY_EVENTS = [
 
 // ── Provider ───────────────────────────────────────────────────
 export function AppProvider({ children }) {
-  // Which screen is currently visible
-  const [activeScreen, setActiveScreen] = useState('today')
-
   // Mobile drawer open/closed
   const [drawerOpen, setDrawerOpen] = useState(false)
-
-  // Subject to show in detail view (null = grid view)
-  const [activeSubjectId, setActiveSubjectId] = useState(null)
-
-  // Project to show in detail view (null = overview)
-  const [activeProjectId, setActiveProjectId] = useState(null)
 
   // Which child's data is being viewed
   const [activeChildId, setActiveChildId] = useState(CHILDREN[0].id)
@@ -197,14 +188,8 @@ export function AppProvider({ children }) {
   }
 
   const value = {
-    activeScreen,
-    setActiveScreen,
     drawerOpen,
     setDrawerOpen,
-    activeSubjectId,
-    setActiveSubjectId,
-    activeProjectId,
-    setActiveProjectId,
     activeChildId,
     setActiveChildId,
     activeChild,
@@ -231,7 +216,7 @@ export function AppProvider({ children }) {
 }
 
 // ── Hook ───────────────────────────────────────────────────────
-// Usage: const { activeScreen, setActiveScreen } = useApp()
+// Usage: const { activeChild, drawerOpen } = useApp()
 export function useApp() {
   const ctx = useContext(AppContext)
   if (!ctx) throw new Error('useApp must be used inside <AppProvider>')
