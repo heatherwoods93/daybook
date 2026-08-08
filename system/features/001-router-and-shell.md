@@ -1,6 +1,6 @@
 # 001 — Router & Responsive Shell
 
-**Last Updated:** 2026-08-06
+**Last Updated:** 2026-08-08
 **Status:** In Progress
 **Purpose:** Provide the canonical implementation specification for React Router parity, unified navigation, and the accepted responsive application shell.
 **Related Documents:** [ADR-001 and ADR-007](../DECISIONS.md), [Design System](../DESIGN-SYSTEM.md), [Implementation Handbook](../CODEX-IMPLEMENTATION-HANDBOOK.md), [Current Architecture](../CURRENT-ARCHITECTURE.md)
@@ -44,7 +44,8 @@ Before this feature was implemented:
 - Represent Project and Subject detail views with route parameters.
 - Preserve the current default experience through a redirect.
 - Preserve direct navigation between existing screens.
-- Provide a safe not-found route that returns the user to a valid destination.
+- Render a calm not-found recovery state for unknown routes with a clear path back to Today.
+- Preserve the active-child shell context across client-side route navigation and refresh.
 - Remove obsolete screen/detail routing state only after all callers migrate.
 
 ### Navigation architecture
@@ -105,7 +106,7 @@ Use a parent experience prefix now so Assignment work does not require another t
 /parent/portfolio
 
 *
-  -> not-found recovery
+  -> render not-found recovery with a link to /parent/today
 ```
 
 Reserved future routes such as `/student/:studentId/today` and parent Assignment routes are not created in this feature. Feature 002 owns them.
@@ -113,7 +114,7 @@ Reserved future routes such as `/student/:studentId/today` and parent Assignment
 ### Route ownership
 
 - URL paths own navigable screen and detail location.
-- `AppContext` continues to own active child context during parity.
+- `AppContext` continues to own active child context during parity and persists the validated child ID locally so route changes and refresh do not reset it.
 - Drawer state remains ephemeral shell state.
 - Screen-specific local UI state remains local.
 - Project/Subject detail components read route parameters and handle invalid IDs gracefully.
@@ -125,6 +126,7 @@ Reserved future routes such as `/student/:studentId/today` and parent Assignment
 - Ordinary destination changes push browser history.
 - Closing a detail view navigates to its parent collection route.
 - Invalid detail IDs show calm recovery UI or redirect to the collection; they must not render a blank screen.
+- Unknown routes render the not-found recovery state rather than silently leaving or replacing the current screen.
 - Preserve the existing `/api/*` Netlify redirect so API requests continue to reach `/.netlify/functions/:splat`.
 - Add the `/*` SPA fallback to `/index.html` after the API redirect so it cannot intercept API requests.
 - Validate direct loads and browser refreshes for nested React Router routes in a deployed Netlify context before this feature is Complete.
@@ -240,6 +242,8 @@ Keep commits narrow enough that router parity, detail migration, and responsive/
 
 - Every existing screen has a stable URL and survives refresh/direct load.
 - Browser back and forward work across screens and details.
+- Unknown URLs render the recovery state and can return to Today.
+- Active-child selection survives route navigation and refresh.
 - Existing screen behavior and visual identity remain intact.
 - Sidebar, drawer, and bottom navigation use one configuration.
 - Project and Subject details are linkable and recover safely from invalid IDs.
@@ -268,6 +272,8 @@ Keep commits narrow enough that router parity, detail migration, and responsive/
 - [x] Invalid project/subject IDs recover without blank or crashing UI.
 - [x] Browser back/forward preserves expected navigation.
 - [x] Active navigation remains correct on detail routes.
+- [x] Unknown routes render the not-found recovery state.
+- [x] Active-child selection survives route navigation and refresh.
 
 ### Responsive and visual
 
@@ -292,7 +298,13 @@ Keep commits narrow enough that router parity, detail migration, and responsive/
 
 - Local Netlify Dev validation on 2026-08-06 returned the Daybook application with HTTP 200 for direct loads of `/parent/projects/shark-research` and `/parent/subjects/algebra`.
 - A missing `/api/*` function returned Netlify's function 404 rather than `index.html`, confirming the API redirect takes precedence over the SPA fallback locally.
+- Corrective local browser validation on 2026-08-08 confirmed that unknown top-level routes render the recovery state and that Eli remained the active child through Projects navigation, a detail-route reload, and subsequent Subjects navigation.
 - Validation against a deployed Netlify URL remains required before this feature can return to Complete status.
+
+### Deferred prototype observations
+
+- Several legacy screens have substantial mobile layout issues. They are preserved prototype behavior and should be addressed when those domains are actively stabilized, not through Router & Responsive Shell scope.
+- The retired conversational input bar still renders on Planner, Subjects, Attendance, and Portfolio through route metadata. Removing or redesigning it is deferred because it does not block routing or shell correctness.
 
 ## Definition of done
 

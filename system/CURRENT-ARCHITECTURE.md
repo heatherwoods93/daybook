@@ -1,6 +1,6 @@
 # Current Architecture
 
-**Last Updated:** 2026-08-06
+**Last Updated:** 2026-08-08
 **Status:** Current-state reference; descriptive, not aspirational  
 **Purpose:** Explain exactly how the Daybook repository works today.  
 **Related Documents:** [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md), [CODEX-IMPLEMENTATION-HANDBOOK.md](./CODEX-IMPLEMENTATION-HANDBOOK.md), [DECISIONS.md](./DECISIONS.md), [Feature 001](./features/001-router-and-shell.md), [architecture/FRONT-END-ARCHITECTURE.md](./architecture/FRONT-END-ARCHITECTURE.md), [data/DATA-MODEL.md](./data/DATA-MODEL.md)
@@ -49,7 +49,7 @@ It renders `App` inside `React.StrictMode`. `App` mounts `BrowserRouter`, then `
 
 ## Routing
 
-`App.jsx` owns a React Router route tree. `/` and unknown paths redirect with replacement semantics to `/parent/today`. The implemented parent routes are:
+`App.jsx` owns a React Router route tree. `/` redirects with replacement semantics to `/parent/today`. Unknown routes render a not-found recovery state with a link to Today. The implemented parent routes are:
 
 - `/parent/today`
 - `/parent/planner`
@@ -102,7 +102,7 @@ The layout uses plain CSS with several breakpoints currently present across glob
 - Subjects by child
 - Actions for journal creation, activity CRUD/tag dismissal, and subject completion
 
-The provider initializes from imported seed data. State is in memory and resets on reload. Some exposed state/actions are not consumed by visible screens, including activity-event editing/deletion and subject completion actions.
+The provider initializes from imported seed data. Active-child selection is validated and persisted under `daybook:shell:active-child`; other provider state is in memory and resets on reload. Some exposed state/actions are not consumed by visible screens, including activity-event editing/deletion and subject completion actions.
 
 ## Data flow
 
@@ -135,6 +135,8 @@ There is no Assignment entity. Attendance records exist only in documentation; t
 ## Persistence
 
 Most application state is not persistent.
+
+The shell persists the active child ID in `localStorage` under `daybook:shell:active-child`. Invalid or obsolete IDs fall back to the first configured child.
 
 Projects is the exception:
 
@@ -207,6 +209,8 @@ The token file contains semantic and raw palette values, typography, spacing, ra
 - Multiple overlapping activity/history representations are disconnected.
 - Seed data and mutable context are inconsistent sources of truth.
 - Several visually interactive controls are placeholders.
+- Several legacy screens have substantial mobile layout problems outside the shared shell.
+- The retired conversational input bar still appears on Planner, Subjects, Attendance, and Portfolio.
 - No automated application test command or CI configuration.
 - NLP tests exist as a standalone script but are not exposed through `package.json`.
 - Current documentation has historical claims that overstate active AI, attendance, and subject behavior.

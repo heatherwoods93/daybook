@@ -12,6 +12,7 @@ import Projects from './components/screens/Projects/Projects'
 import Subjects from './components/screens/Subjects/Subjects'
 import Attendance from './components/screens/Attendance/Attendance'
 import Portfolio from './components/screens/Portfolio/Portfolio'
+import NotFound from './components/screens/NotFound/NotFound'
 import './App.css'
 
 export default function App() {
@@ -31,8 +32,9 @@ export default function App() {
             <Route path="attendance" element={<Attendance />} />
             <Route path="journal" element={<Journal />} />
             <Route path="portfolio" element={<Portfolio />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
-          <Route path="*" element={<Navigate to="/parent/today" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </AppProvider>
     </BrowserRouter>

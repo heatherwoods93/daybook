@@ -3,7 +3,7 @@
 // Wrap the entire app in <AppProvider> so any component can access
 // context without prop-drilling.
 
-import React, { createContext, useContext, useState } from 'react'
+import React, { createContext, useContext, useEffect, useState } from 'react'
 import { CHILDREN } from '../data/children'
 import { JOURNAL_ENTRIES } from '../data/entries'
 import { SUBJECTS_BY_CHILD } from '../data/subjects'
@@ -11,6 +11,14 @@ import { tagActivity } from '../utils/tagActivity'
 
 // ── Context shape ──────────────────────────────────────────────
 const AppContext = createContext(null)
+const ACTIVE_CHILD_STORAGE_KEY = 'daybook:shell:active-child'
+
+function getInitialActiveChildId() {
+  const storedChildId = window.localStorage.getItem(ACTIVE_CHILD_STORAGE_KEY)
+  return CHILDREN.some(child => child.id === storedChildId)
+    ? storedChildId
+    : CHILDREN[0].id
+}
 
 function makeActivityTag(label, type = 'domain') {
   const displayLabel = String(label ?? '').trim()
@@ -77,7 +85,11 @@ export function AppProvider({ children }) {
   const [drawerOpen, setDrawerOpen] = useState(false)
 
   // Which child's data is being viewed
-  const [activeChildId, setActiveChildId] = useState(CHILDREN[0].id)
+  const [activeChildId, setActiveChildId] = useState(getInitialActiveChildId)
+
+  useEffect(() => {
+    window.localStorage.setItem(ACTIVE_CHILD_STORAGE_KEY, activeChildId)
+  }, [activeChildId])
 
   // Derive the full active child object from the id
   const activeChild = CHILDREN.find(c => c.id === activeChildId) ?? CHILDREN[0]
