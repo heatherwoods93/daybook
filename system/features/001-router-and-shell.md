@@ -1,7 +1,7 @@
 # 001 — Router & Responsive Shell
 
 **Last Updated:** 2026-08-08
-**Status:** In Progress
+**Status:** Complete
 **Purpose:** Provide the canonical implementation specification for React Router parity, unified navigation, and the accepted responsive application shell.
 **Related Documents:** [ADR-001 and ADR-007](../DECISIONS.md), [Design System](../DESIGN-SYSTEM.md), [Implementation Handbook](../CODEX-IMPLEMENTATION-HANDBOOK.md), [Current Architecture](../CURRENT-ARCHITECTURE.md)
 
@@ -261,7 +261,7 @@ Keep commits narrow enough that router parity, detail migration, and responsive/
 - [x] Search confirms obsolete detail-routing context is removed or has documented remaining consumers.
 - [x] One navigation configuration supplies sidebar, drawer, and mobile destinations.
 - [x] Netlify configuration preserves `/api/*` before the catch-all SPA fallback.
-- [ ] Deployed Netlify direct-load and refresh validation passes for representative nested routes.
+- [x] Deployed Netlify direct-load and refresh validation passes for representative nested routes.
 
 ### Route behavior
 
@@ -299,7 +299,7 @@ Keep commits narrow enough that router parity, detail migration, and responsive/
 - Local Netlify Dev validation on 2026-08-06 returned the Daybook application with HTTP 200 for direct loads of `/parent/projects/shark-research` and `/parent/subjects/algebra`.
 - A missing `/api/*` function returned Netlify's function 404 rather than `index.html`, confirming the API redirect takes precedence over the SPA fallback locally.
 - Corrective local browser validation on 2026-08-08 confirmed that unknown top-level routes render the recovery state and that Eli remained the active child through Projects navigation, a detail-route reload, and subsequent Subjects navigation.
-- Validation against a deployed Netlify URL remains required before this feature can return to Complete status.
+- Netlify Deploy Preview validation on 2026-08-08 passed at `https://deploy-preview-1--daybook-companion.netlify.app`: the unknown route rendered recovery in place, direct nested Project loading and refresh succeeded, Eli remained selected through Projects and subsequent Subjects navigation, and no browser console warnings or errors were reported.
 
 ### Deferred prototype observations
 
