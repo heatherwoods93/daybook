@@ -7,7 +7,7 @@ import {
   CalendarDays,
   Plus,
 } from 'lucide-react'
-import { useApp } from '../../../context/AppContext'
+import { useNavigate } from 'react-router-dom'
 import { ACTIVE_PROJECTS } from '../../../data/projects'
 import ProjectCard from './ProjectCard'
 import SubjectContinuityCard from './SubjectContinuityCard'
@@ -120,21 +120,14 @@ const RECENT_LEARNING = [
 //SECTION - <TODAY SCREEN COMPONENT>
 
 export default function Today() {
-  const {
-    setActiveProjectId,
-    setActiveScreen,
-    setActiveSubjectId,
-  } = useApp()
+  const navigate = useNavigate()
 
   function openProject(projectId) {
-    setActiveProjectId(projectId)
-    setActiveScreen('projects')
+    navigate(`/parent/projects/${projectId}`)
   }
 
   function openSubject(subjectId) {
-    setActiveProjectId(null)
-    setActiveSubjectId(subjectId)
-    setActiveScreen('subjects')
+    navigate(`/parent/subjects/${subjectId}`)
   }
 
   return (
@@ -164,7 +157,7 @@ export default function Today() {
             <h2 id="active-projects-heading">Active Projects</h2>
             <span>{ACTIVE_PROJECTS.length}</span>
           </div>
-          <button type="button" onClick={() => setActiveScreen('projects')}>View all</button>
+          <button type="button" onClick={() => navigate('/parent/projects')}>View all</button>
         </div>
 
         <div className="project-stack">
@@ -203,7 +196,7 @@ export default function Today() {
           <div>
             <h2 id="recent-learning-heading">Recent Activities</h2>
           </div>
-          <button type="button" onClick={() => setActiveScreen('journal')}>View journal</button>
+          <button type="button" onClick={() => navigate('/parent/journal')}>View journal</button>
         </div>
 
         <div className="recent-learning-grid">

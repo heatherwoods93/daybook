@@ -3,6 +3,7 @@
 // Haiku lightly structures the note before the Activity Log is updated.
 
 import { useState, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 import './ConversationalInput.css'
 import { useApp } from '../../context/AppContext'
 import {
@@ -14,7 +15,8 @@ import {
 } from '../../utils/entryStructure'
 
 export default function ConversationalInput() {
-  const { setActiveScreen, addJournalEntry, addActivityEvent, activeChildId } = useApp()
+  const navigate = useNavigate()
+  const { addJournalEntry, addActivityEvent, activeChildId } = useApp()
   const [text, setText] = useState('')
   const [submittedText, setSubmittedText] = useState('')
   const [structuredEntry, setStructuredEntry] = useState(null)
@@ -73,7 +75,7 @@ export default function ConversationalInput() {
       })
 
       setJournalAdded(true)
-      setActiveScreen('journal')
+      navigate('/parent/journal')
     } catch {
       // Leave the button available so the parent can retry.
     } finally {

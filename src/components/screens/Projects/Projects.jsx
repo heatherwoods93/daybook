@@ -5,6 +5,7 @@ import '../Today/Today.css'
 import './Projects.css'
 import '../../../styles/layout.css'
 import { useEffect, useRef, useState } from 'react'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
   CalendarCheck,
@@ -22,7 +23,6 @@ import {
   Plus,
   Upload,
 } from 'lucide-react'
-import { useApp } from '../../../context/AppContext'
 import { ACTIVE_PROJECTS, PROJECT_PLAN_WEEKS } from '../../../data/projects'
 import { getLocalFile, saveLocalFile } from '../../../utils/localFileStore'
 import SectionPanel from '../../common/SectionPanel'
@@ -120,14 +120,19 @@ const PROJECT_ACTIVITY_EVENTS = [
 //SECTION - <PROJECTS SCREEN COMPONENT>
 
 export default function Projects() {
-  const { activeProjectId, setActiveProjectId } = useApp()
-  const activeProject = ACTIVE_PROJECTS.find(project => project.id === activeProjectId)
+  const navigate = useNavigate()
+  const { projectId } = useParams()
+  const activeProject = ACTIVE_PROJECTS.find(project => project.id === projectId)
+
+  if (projectId && !activeProject) {
+    return <Navigate to="/parent/projects" replace />
+  }
 
   if (activeProject) {
     return (
       <ProjectDetail
         project={activeProject}
-        onBack={() => setActiveProjectId(null)}
+        onBack={() => navigate('/parent/projects')}
       />
     )
   }
@@ -161,7 +166,7 @@ export default function Projects() {
             <ProjectCard
               key={project.id}
               project={project}
-              onOpen={() => setActiveProjectId(project.id)}
+              onOpen={() => navigate(`/parent/projects/${project.id}`)}
             />
           ))}
         </div>

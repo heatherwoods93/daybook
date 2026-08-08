@@ -1,5 +1,18 @@
 # Daybook System Index
 
+## Foundation Documents
+
+Read these before implementation work:
+
+- `DECISIONS.md` — active architectural decisions and migration plans
+- `DESIGN-SYSTEM.md` — visual, responsive, component, and accessibility standards
+- `CODEX-IMPLEMENTATION-HANDBOOK.md` — contributor workflow and checklist
+- `CURRENT-ARCHITECTURE.md` — how the application works today
+- `FOUNDATION-PHASE.md` — current scope and next phase
+
+The single authority order for resolving conflicts appears in the Rules of
+Authority section below.
+
 This file is the entry point for understanding how Daybook is structured.
 
 If you're a developer (or Claude Code) making changes, read this first.
@@ -130,14 +143,18 @@ Key files:
 
 When conflicts appear, use this priority order:
 
-1. Vision (product.md, voice.md)
-2. Behavior (ai rules)
-3. Data model
-4. Architecture
-5. Product/business constraints
-6. Context snapshots
+1. **Product vision and voice** — `vision/PRODUCT.md`, `vision/UI-VOICE.md`, and applicable product constraints define what Daybook is and how it communicates.
+2. **Active architectural decisions** — `DECISIONS.md` records accepted structural choices and supersedes conflicting prototype-era architecture decisions.
+3. **Design system** — `DESIGN-SYSTEM.md` defines required visual, responsive, component, and accessibility standards.
+4. **Implementation handbook** — `CODEX-IMPLEMENTATION-HANDBOOK.md` defines the required contribution and implementation workflow.
+5. **Current architecture** — `CURRENT-ARCHITECTURE.md` describes how the repository works now; it is descriptive and does not override higher-level standards.
+6. **Current phase** — `FOUNDATION-PHASE.md` defines the work currently in and out of scope.
+7. **Behavior and data specifications** — files under `behavior/` and `data/` govern their respective domains unless superseded by a higher-authority active decision.
+8. **Historical context** — files under `context/` and explicitly superseded architecture documents explain prior state and reasoning but do not define current implementation rules.
 
-Context NEVER overrides behavior or vision.
+Task-specific user instructions determine the requested work. This authority
+order resolves conflicts among repository documents; it does not expand or
+replace the scope of a task.
 
 ---
 

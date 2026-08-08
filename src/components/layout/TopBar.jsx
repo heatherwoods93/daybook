@@ -19,7 +19,7 @@ function AmbientItem({ icon, label, sub }) {
 }
 
 export default function TopBar() {
-  const { activeChildId, setActiveChildId, activeChild, setDrawerOpen } = useApp()
+  const { activeChildId, setActiveChildId, activeChild, drawerOpen, setDrawerOpen } = useApp()
 
   return (
     <header className="topbar topbar--ambient">
@@ -28,6 +28,8 @@ export default function TopBar() {
         type="button"
         onClick={() => setDrawerOpen(true)}
         aria-label="Open navigation menu"
+        aria-expanded={drawerOpen}
+        aria-controls="navigation-drawer"
       >
         <Menu size={20} strokeWidth={1.8} aria-hidden="true" />
       </button>
@@ -64,9 +66,11 @@ export default function TopBar() {
         {CHILDREN.map(child => (
           <button
             key={child.id}
+            type="button"
             className={`topbar__avatar-btn ${activeChildId === child.id ? 'topbar__avatar-btn--active' : ''}`}
             onClick={() => setActiveChildId(child.id)}
             aria-label={`Switch to ${child.name}`}
+            aria-pressed={activeChildId === child.id}
           >
             <div className="avatar topbar__avatar" style={{ background: child.color }}>
               {child.initial}

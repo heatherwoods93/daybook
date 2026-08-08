@@ -5,10 +5,15 @@
 /*ANCHOR - Shell frame */
 
 .shell {
-  display: flex;
   width: 100%;
   min-height: 100vh;
   background: var(--surface-app);
+}
+
+.shell__frame {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
 }
 
 /*ANCHOR - Main content column */
@@ -26,4 +31,38 @@
 .shell__content {
   flex: 1 0 auto;
   min-height: 0;
+  min-width: 0;
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-toast);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-base);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(calc(-100% - var(--space-4)));
+  transition: transform var(--transition-fast);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .shell__main {
+    padding-bottom: calc(var(--bottomnav-height) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
 }
