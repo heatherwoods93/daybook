@@ -1,6 +1,6 @@
 # Codex Implementation Handbook
 
-**Last Updated:** 2026-08-06
+**Last Updated:** 2026-08-08
 **Status:** Required implementation guidance  
 **Purpose:** Define how Codex and other contributors should plan, implement, verify, and document changes to Daybook.  
 **Related Documents:** [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md), [CURRENT-ARCHITECTURE.md](./CURRENT-ARCHITECTURE.md), [DECISIONS.md](./DECISIONS.md), [Feature 001](./features/001-router-and-shell.md), [vision/PRODUCT.md](./vision/PRODUCT.md), [behavior/AI-BEHAVIOR.md](./behavior/AI-BEHAVIOR.md)
@@ -42,6 +42,9 @@ Feature documents are the authoritative implementation specifications for their 
 - `main` is the Netlify production branch. A merge or push to `main` is a production release action.
 - `develop` is the integration branch for reviewed feature work.
 - Feature and documentation branches start from the current intended base, normally an updated `develop`.
+- After a remote pull request is merged, fetch remote refs before treating local branch state as evidence that the merge is absent or that subsequent work is blocked.
+- Prefer the primary Syncthing-visible checkout for normal Daybook work so its visible files reflect the active branch.
+- Use additional Git worktrees only as temporary safety tools when unrelated changes prevent the primary checkout from switching safely. Remove a temporary worktree after its work is committed, integrated, and verified, while preserving branch history.
 - Feature work is reviewed and merged into `develop`.
 - An approved release is merged from `develop` into `main`.
 - Netlify builds and deploys production from `main`.
