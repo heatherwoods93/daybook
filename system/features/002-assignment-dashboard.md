@@ -1,7 +1,7 @@
 # 002 - Child-Specific Subjects
 
 **Last Updated:** 2026-08-14
-**Status:** Ready
+**Status:** Complete
 **Purpose:** Establish genuinely child-specific Subjects and the minimal overview/detail foundation for daily planning.
 **Supersedes:** The former oversized "Assignment Dashboard MVP" plan. Its dated planning and Today responsibilities now belong to [Feature 003](./003-subject-daily-planning.md) and [Feature 004](./004-today-daily-assignments.md).
 **Related Documents:** [Feature Roadmap](./index.md), [Feature 001](./001-router-and-shell.md), [Feature 003](./003-subject-daily-planning.md), [Current Architecture](../CURRENT-ARCHITECTURE.md), [Architectural Decisions](../DECISIONS.md), [Design System](../DESIGN-SYSTEM.md), [Implementation Handbook](../CODEX-IMPLEMENTATION-HANDBOOK.md)
@@ -22,6 +22,10 @@ The implemented Subjects screen already filters the imported `SUBJECTS_BY_CHILD`
 - Subject IDs are only unique within the selected child's array in current usage, while the URL contains no child ID.
 
 This feature stabilizes the smallest Subject boundary needed by later dated planning. It does not introduce dated plans.
+
+## Implementation outcome
+
+Completed on 2026-08-14. Feature 002 introduced a focused `SubjectsProvider` and versioned local repository, migrated useful Maya seeds to globally unique opaque IDs, and made the active-child overview and detail page read the same canonical records. Parents can add Subjects, edit basic identity, archive from the active list, and select usual weekdays. Eli and Nora retain calm configurable empty states. Legacy slug routes redirect to canonical opaque-ID routes.
 
 ## Scope
 
@@ -120,20 +124,26 @@ Schedule and dated plans remain separate concepts. `usualDays` assists the paren
 
 ## Validation checklist
 
-- [ ] Canonical Subject records have explicit child ownership.
-- [ ] No duplicate mutable Subject source remains in active use.
-- [ ] Active-child switching, deep links, history, and refresh behave correctly.
-- [ ] Cross-child and unknown IDs recover safely.
-- [ ] Empty Subjects state is calm and actionable only when an action exists.
-- [ ] Subject cards use semantic navigation and work by keyboard and touch.
-- [ ] Add and basic-identity edits persist for the correct child.
-- [ ] Archive removes a Subject from the active list without routine hard deletion.
-- [ ] Globally unique IDs remain stable across rename, archive, refresh, and routing.
-- [ ] Different children may retain Subjects with the same display name without collision.
-- [ ] Weekday-selection changes persist.
-- [ ] Schedule never fabricates dated plans.
-- [ ] Existing routes and unrelated prototype features remain intact.
-- [ ] Relevant tests and production build pass.
+- [x] Canonical Subject records have explicit child ownership.
+- [x] No duplicate mutable Subject source remains in active use.
+- [x] Active-child switching, deep links, history, and refresh behave correctly.
+- [x] Cross-child and unknown IDs recover safely.
+- [x] Empty Subjects state is calm and actionable only when an action exists.
+- [x] Subject cards use semantic navigation and work by keyboard and touch.
+- [x] Add and basic-identity edits persist for the correct child.
+- [x] Archive removes a Subject from the active list without routine hard deletion.
+- [x] Globally unique IDs remain stable across rename, archive, refresh, and routing.
+- [x] Different children may retain Subjects with the same display name without collision.
+- [x] Weekday-selection changes persist.
+- [x] Schedule never fabricates dated plans.
+- [x] Existing routes and unrelated prototype features remain intact.
+- [x] Production build and scoped browser validation pass.
+
+### Validation record
+
+- Focused Subject repository checks and the production build passed on 2026-08-14; the build retains the existing large NLP chunk warning.
+- Browser validation covered Maya starter Subjects, Eli empty state, Subject creation, opaque-ID routing, rename, weekday selection, refresh persistence, cross-child route recovery, two-step archive, archived persistence, and a 390px mobile viewport.
+- The browser reported no console warnings/errors during the scoped workflow and no horizontal overflow at the mobile viewport.
 
 ## Definition of Done
 

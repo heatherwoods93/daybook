@@ -1,5 +1,7 @@
 # Daybook Data Model
 
+**Last Updated:** 2026-08-14
+
 ## Core Entities
 
 ---
@@ -71,8 +73,28 @@ Represents curated presentation layer.
 
 ---
 
+## 5. Subject
+
+Represents one child's active or archived area of study. Subject identity is independent of its display name, so different children may use the same name without sharing a record.
+
+### Fields
+
+- `id`: globally unique opaque identifier
+- `childId`: required configured child identifier
+- `name`: required display name
+- `emoji`: optional compact visual identity
+- `colorKey`: token-backed Subject color key
+- `usualDays[]`: zero or more lowercase weekday identifiers used only as a planning guide
+- `archivedAt`: ISO timestamp when archived; `null` while active
+- `legacySlug`: optional migration alias for prototype routes
+
+Usual days do not create dated plans or populate Today. Archived Subjects are retained but excluded from active overview/detail selectors. Dated planning belongs to the future Assignment domain.
+
+---
+
 ## Relationships
 
 - Logs → optionally belong to Projects
 - Projects → generate Portfolio Entries
 - Logs → may contribute to Portfolio indirectly
+- Subjects → belong to one Child

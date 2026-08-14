@@ -1,6 +1,6 @@
 # Current Architecture
 
-**Last Updated:** 2026-08-08
+**Last Updated:** 2026-08-14
 **Status:** Current-state reference; descriptive, not aspirational  
 **Purpose:** Explain exactly how the Daybook repository works today.  
 **Related Documents:** [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md), [CODEX-IMPLEMENTATION-HANDBOOK.md](./CODEX-IMPLEMENTATION-HANDBOOK.md), [DECISIONS.md](./DECISIONS.md), [Feature 001](./features/001-router-and-shell.md), [architecture/FRONT-END-ARCHITECTURE.md](./architecture/FRONT-END-ARCHITECTURE.md), [data/DATA-MODEL.md](./data/DATA-MODEL.md)
@@ -9,7 +9,7 @@
 
 Daybook is a client-rendered React 18 application built with Vite 5. It uses JavaScript/JSX, React Router 7, plain CSS, Lucide React icons, Wink NLP, and Netlify Functions. There is no TypeScript, test framework, Firebase SDK, Supabase SDK, authentication, or backend database client.
 
-Available package scripts are `dev`, `build`, and `preview`.
+Available package scripts are `dev`, `build`, `preview`, and the focused `test:subjects` repository checks.
 
 ## Project structure
 
@@ -24,6 +24,7 @@ src/
     screens/                  Today, Planner, Projects, Subjects,
                               Attendance, Journal, Portfolio
   context/AppContext.jsx      drawer, child, and selected prototype data
+  features/subjects/          focused Subject provider and local repository
   data/                       hard-coded children, entries, projects,
                               schedule, subjects, lessons
   lib/nlp/                    deterministic entry classification
@@ -93,25 +94,26 @@ The layout uses plain CSS with several breakpoints currently present across glob
 
 ## Provider and state
 
-`AppContext` is the only provider. It contains:
+`AppContext` contains:
 
 - Drawer open state
 - Active child
 - Journal entries
 - Activity events
-- Subjects by child
-- Actions for journal creation, activity CRUD/tag dismissal, and subject completion
+- Actions for journal creation and activity CRUD/tag dismissal
 
-The provider initializes from imported seed data. Active-child selection is validated and persisted under `daybook:shell:active-child`; other provider state is in memory and resets on reload. Some exposed state/actions are not consumed by visible screens, including activity-event editing/deletion and subject completion actions.
+`SubjectsProvider` is a focused domain provider. It owns canonical Subject records, child-scoped active selectors, add/edit/archive operations, and storage error state through a versioned local repository.
+
+`AppContext` initializes from imported seed data. Active-child selection is validated and persisted under `daybook:shell:active-child`; its other state is in memory and resets on reload. Some exposed activity-event actions are not consumed by visible screens.
 
 ## Data flow
 
-There is no shared repository or data-access layer.
+There is no application-wide repository or data-access layer. Subjects now have a focused repository boundary.
 
 - Most screens import hard-coded arrays directly from `src/data`.
 - Journal reads and writes entries through `AppContext`.
 - Conversational input writes activity events through `AppContext`.
-- Subjects screen imports `SUBJECTS_BY_CHILD` directly instead of reading the mutable `subjectsByChild` context value.
+- Subjects overview and detail use `SubjectsProvider`, which reads and mutates one canonical collection through `subjectRepository`.
 - Today owns separate mock subject and recent-activity arrays inside the screen file.
 - Projects combines imported seed data with component-local persistent state.
 
@@ -122,7 +124,7 @@ Consequently, child switching affects only screens that derive their content fro
 The runtime contains informal JavaScript object shapes rather than validated schemas:
 
 - Child
-- Subject and Lesson
+- Subject
 - Schedule Day and Block
 - Journal Entry
 - Activity Event and Tag
@@ -145,7 +147,7 @@ Projects is the exception:
 - Project attachment blobs use IndexedDB database `daybook-local-files`, object store `files`.
 - Attachment metadata is stored with the project plan in `localStorage`.
 
-There is no storage abstraction for Journal, activity, Subjects, Attendance, Portfolio, or assignments. There is no migration/version mechanism for local data.
+Subjects use versioned `localStorage` under `daybook:subjects`. Defensive reads preserve unreadable saved data and show starter Subjects without overwriting it. Add, identity edit, weekday scheduling, and archive operations write through the Subject repository. Journal, activity, Attendance, Portfolio, and assignments have no storage abstraction, and there is no application-wide migration mechanism.
 
 ## NLP and AI
 
@@ -195,7 +197,7 @@ The token file contains semantic and raw palette values, typography, spacing, ra
 - **Today:** project/subject continuity UI using mock data; not an assignment dashboard.
 - **Planner:** static weekly grid and unit banner; controls do not mutate data.
 - **Projects:** seed project list plus functional local notes, goals, resources, completion, and attachments; several controls remain placeholders.
-- **Subjects:** active-child list and lesson detail; only Maya has subject data and only Literature has lessons.
+- **Subjects:** child-specific persistent overview/detail with add, basic-identity edit, archive removal, calm empty states, opaque-ID routes, and editable usual weekdays. Maya has starter Subjects; other children begin empty and can be configured in the UI.
 - **Attendance:** static May 2025 stats/calendar; no record mutation or exports.
 - **Journal:** functional in-memory entry creation with deterministic NLP; no persistence/edit/delete.
 - **Portfolio:** static seed entries; generation/export controls are placeholders.
@@ -207,7 +209,7 @@ The token file contains semantic and raw palette values, typography, spacing, ra
 - No authentication, authorization, family ownership, or backend sync.
 - Most state resets on reload.
 - Multiple overlapping activity/history representations are disconnected.
-- Seed data and mutable context are inconsistent sources of truth.
+- Several prototype domains still read seed data or own local state directly; Subjects is no longer one of them.
 - Several visually interactive controls are placeholders.
 - Several legacy screens have substantial mobile layout problems outside the shared shell.
 - The retired conversational input bar still appears on Planner, Subjects, Attendance, and Portfolio.

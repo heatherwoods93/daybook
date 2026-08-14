@@ -1,81 +1,24 @@
-// src/data/subjects.js
-// Seed data for subjects, keyed by child id.
-// Each subject has a stable color token key that maps to
-// --subject-* variables in tokens.css.
+// Minimal Subject seeds used only when no local Subject store exists yet.
+// IDs are globally unique and intentionally independent from display names.
 
-export const SUBJECTS_BY_CHILD = {
-  maya: [
-    {
-      id: 'algebra',
-      name: 'Algebra I',
-      emoji: '🔢',
-      colorVar: '--subject-math',       // maps to CSS variable
-      curriculum: 'Khan Academy',
-      currentLesson: 'Lesson 47 — Solving Systems of Equations',
-      completedLessons: 47,
-      totalLessons: 120,
-      done: true,
-    },
-    {
-      id: 'literature',
-      name: 'Literature',
-      emoji: '📖',
-      colorVar: '--subject-lit',
-      curriculum: 'The Count of Monte Cristo — Custom',
-      currentLesson: 'Ch. 12–14 reading + narration',
-      completedLessons: 12,
-      totalLessons: 40,
-      unit: 'weeks',
-      done: true,
-    },
-    {
-      id: 'biology',
-      name: 'Biology',
-      emoji: '🧬',
-      colorVar: '--subject-sci',
-      curriculum: 'Apologia',
-      currentLesson: 'Unit 4, Lesson 3 — Cell Division & Mitosis',
-      completedLessons: 32,
-      totalLessons: 90,
-      done: false,
-    },
-    {
-      id: 'writing',
-      name: 'Writing',
-      emoji: '✍️',
-      colorVar: '--subject-writing',
-      curriculum: 'IEW',
-      currentLesson: 'Essay draft — compare/contrast historical fiction',
-      completedLessons: null,
-      totalLessons: null,
-      progressLabel: 'Portfolio-based',
-      done: false,
-    },
-    {
-      id: 'history',
-      name: 'World History',
-      emoji: '🌍',
-      colorVar: '--subject-history',
-      curriculum: 'Custom unit studies',
-      currentLesson: 'Napoleonic Era — video + timeline activity',
-      completedLessons: 18,
-      totalLessons: 60,
-      done: false,
-    },
-  ],
-  eli: [],   // placeholder — populated when Eli's data is built
-  nora: [],  // placeholder
-}
+export const SUBJECT_COLOR_OPTIONS = [
+  { key: 'math', label: 'Sage', cssVar: '--subject-math' },
+  { key: 'literature', label: 'Tangerine', cssVar: '--subject-lit' },
+  { key: 'science', label: 'Coral', cssVar: '--subject-sci' },
+  { key: 'writing', label: 'Violet', cssVar: '--subject-writing' },
+  { key: 'history', label: 'Terracotta', cssVar: '--subject-history' },
+  { key: 'art', label: 'Ochre', cssVar: '--subject-art' },
+]
 
-// ── Lessons for subject detail view ────────────────────────────
-export const LESSONS_BY_SUBJECT = {
-  literature: [
-    { id: 'l1', num: 1, name: 'Introduction — Historical Context & Napoleonic France', complete: true },
-    { id: 'l2', num: 2, name: 'Chapters 1–3 reading + narration', complete: true },
-    { id: 'l3', num: 3, name: 'Character map — Dantès, Mercédès, Fernand, Danglars', complete: true },
-    { id: 'l4', num: 4, name: 'Chapters 4–8 reading + discussion questions', link: 'Resource', complete: false },
-    { id: 'l5', num: 5, name: "The Château d'If — research the real prison", link: 'Wikipedia', complete: false },
-    { id: 'l6', num: 6, name: 'Chapters 9–14 reading', complete: false },
-    { id: 'l7', num: 7, name: 'Essay — themes of justice and revenge', complete: false },
-  ],
+export const SUBJECT_SEEDS = [
+  { id: 'subject_6d4f27a8', childId: 'maya', name: 'Algebra I', emoji: '🔢', colorKey: 'math', usualDays: ['monday', 'tuesday', 'wednesday', 'thursday'], archivedAt: null, legacySlug: 'algebra' },
+  { id: 'subject_b97c31e2', childId: 'maya', name: 'Literature', emoji: '📖', colorKey: 'literature', usualDays: ['monday', 'wednesday', 'friday'], archivedAt: null, legacySlug: 'literature' },
+  { id: 'subject_14ac8f63', childId: 'maya', name: 'Biology', emoji: '🧬', colorKey: 'science', usualDays: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'], archivedAt: null, legacySlug: 'biology' },
+  { id: 'subject_e2037bd1', childId: 'maya', name: 'Writing', emoji: '✍️', colorKey: 'writing', usualDays: ['tuesday', 'thursday'], archivedAt: null, legacySlug: 'writing' },
+  { id: 'subject_8fa45c09', childId: 'maya', name: 'World History', emoji: '🌍', colorKey: 'history', usualDays: ['monday', 'wednesday', 'friday'], archivedAt: null, legacySlug: 'history' },
+]
+
+export function getSubjectColorVar(colorKey) {
+  return SUBJECT_COLOR_OPTIONS.find(option => option.key === colorKey)?.cssVar
+    ?? SUBJECT_COLOR_OPTIONS[0].cssVar
 }

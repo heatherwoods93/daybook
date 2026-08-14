@@ -4,6 +4,7 @@
 
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppProvider } from './context/AppContext'
+import { SubjectsProvider } from './features/subjects/SubjectsContext'
 import Shell from './components/layout/Shell'
 import Today from './components/screens/Today/Today'
 import Journal from './components/screens/Journal/Journal'
@@ -19,7 +20,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <AppProvider>
-        <Routes>
+        <SubjectsProvider>
+          <Routes>
           <Route path="/" element={<Navigate to="/parent/today" replace />} />
           <Route path="/parent" element={<Shell />}>
             <Route index element={<Navigate to="today" replace />} />
@@ -35,7 +37,8 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
           <Route path="*" element={<NotFound />} />
-        </Routes>
+          </Routes>
+        </SubjectsProvider>
       </AppProvider>
     </BrowserRouter>
   )

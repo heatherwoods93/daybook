@@ -12,7 +12,7 @@ The near-term workflow is `child -> subjects -> dated subject plans -> Today`. P
 | ID | Feature | Status | Responsibility |
 |---|---|---|---|
 | 001 | [Router & Responsive Shell](./001-router-and-shell.md) | Complete | Preserve route parity, responsive navigation, recovery behavior, and active-child context. |
-| 002 | [Child-Specific Subjects](./002-assignment-dashboard.md) | Ready | Establish one persistent child-scoped Subject source, minimal add/edit/archive behavior, weekday scheduling, and the Subjects overview/detail foundation. |
+| 002 | [Child-Specific Subjects](./002-assignment-dashboard.md) | Complete | One persistent child-scoped Subject source now supports add/edit/archive behavior, weekday scheduling, and the Subjects overview/detail foundation. |
 | 003 | [Subject Daily Planning](./003-subject-daily-planning.md) | Proposed | Create and maintain lightweight dated plans from within a child's Subject page. |
 | 004 | [Today / Daily Assignments](./004-today-daily-assignments.md) | Proposed | Replace prototype Today with a mobile-first view derived from the active child's plans for the current date. |
 
