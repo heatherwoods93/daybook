@@ -1,7 +1,7 @@
 # 002 - Child-Specific Subjects
 
 **Last Updated:** 2026-08-14
-**Status:** Complete
+**Status:** In Progress - awaiting Netlify Branch Deploy testing
 **Purpose:** Establish genuinely child-specific Subjects and the minimal overview/detail foundation for daily planning.
 **Supersedes:** The former oversized "Assignment Dashboard MVP" plan. Its dated planning and Today responsibilities now belong to [Feature 003](./003-subject-daily-planning.md) and [Feature 004](./004-today-daily-assignments.md).
 **Related Documents:** [Feature Roadmap](./index.md), [Feature 001](./001-router-and-shell.md), [Feature 003](./003-subject-daily-planning.md), [Current Architecture](../CURRENT-ARCHITECTURE.md), [Architectural Decisions](../DECISIONS.md), [Design System](../DESIGN-SYSTEM.md), [Implementation Handbook](../CODEX-IMPLEMENTATION-HANDBOOK.md)
@@ -25,7 +25,7 @@ This feature stabilizes the smallest Subject boundary needed by later dated plan
 
 ## Implementation outcome
 
-Completed on 2026-08-14. Feature 002 introduced a focused `SubjectsProvider` and versioned local repository, migrated useful Maya seeds to globally unique opaque IDs, and made the active-child overview and detail page read the same canonical records. Parents can add Subjects, edit basic identity, archive from the active list, and select usual weekdays. Eli and Nora retain calm configurable empty states. Legacy slug routes redirect to canonical opaque-ID routes.
+Implementation completed locally on 2026-08-14. Feature 002 introduced a focused `SubjectsProvider` and versioned local repository, migrated useful Maya seeds to globally unique opaque IDs, and made the active-child overview and detail page read the same canonical records. Parents can add Subjects, edit basic identity, archive from the active list, and select usual weekdays. Eli and Nora retain calm configurable empty states. Legacy slug routes redirect to canonical opaque-ID routes. Feature acceptance remains pending required Netlify Branch Deploy testing on a physical device.
 
 ## Scope
 
@@ -144,6 +144,16 @@ Schedule and dated plans remain separate concepts. `usualDays` assists the paren
 - Focused Subject repository checks and the production build passed on 2026-08-14; the build retains the existing large NLP chunk warning.
 - Browser validation covered Maya starter Subjects, Eli empty state, Subject creation, opaque-ID routing, rename, weekday selection, refresh persistence, cross-child route recovery, two-step archive, archived persistence, and a 390px mobile viewport.
 - The browser reported no console warnings/errors during the scoped workflow and no horizontal overflow at the mobile viewport.
+
+### Branch Deploy acceptance checklist
+
+- [ ] Netlify Branch Deploy completes successfully for the latest `feature/child-specific-subjects` commit.
+- [ ] Physical-device testing confirms child switching shows only the selected child's active Subjects.
+- [ ] Add, identity edit, weekday selection, refresh persistence, and two-step archive work on the deployed site.
+- [ ] Direct loading and refreshing an opaque-ID Subject detail URL succeeds through Netlify routing.
+- [ ] Mobile cards, forms, weekday controls, and archive confirmation remain usable without horizontal overflow or bottom-navigation obstruction.
+- [ ] No browser console errors or unexpected storage warnings occur during the deployed workflow.
+- [ ] Any discovered fix is committed and pushed on this feature branch, then retested on the updated Branch Deploy.
 
 ## Definition of Done
 

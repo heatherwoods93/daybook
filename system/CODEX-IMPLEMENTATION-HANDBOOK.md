@@ -1,6 +1,6 @@
 # Codex Implementation Handbook
 
-**Last Updated:** 2026-08-08
+**Last Updated:** 2026-08-14
 **Status:** Required implementation guidance  
 **Purpose:** Define how Codex and other contributors should plan, implement, verify, and document changes to Daybook.  
 **Related Documents:** [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md), [CURRENT-ARCHITECTURE.md](./CURRENT-ARCHITECTURE.md), [DECISIONS.md](./DECISIONS.md), [Feature 001](./features/001-router-and-shell.md), [vision/PRODUCT.md](./vision/PRODUCT.md), [behavior/AI-BEHAVIOR.md](./behavior/AI-BEHAVIOR.md)
@@ -40,12 +40,13 @@ Feature documents are the authoritative implementation specifications for their 
 ### Branch roles
 
 - `main` is the Netlify production branch. A merge or push to `main` is a production release action.
-- `develop` is the integration branch for reviewed feature work.
+- `develop` is the integrated development and testing branch for reviewed feature work.
 - Feature and documentation branches start from the current intended base, normally an updated `develop`.
 - After a remote pull request is merged, fetch remote refs before treating local branch state as evidence that the merge is absent or that subsequent work is blocked.
 - Prefer the primary Syncthing-visible checkout for normal Daybook work so its visible files reflect the active branch.
 - Use additional Git worktrees only as temporary safety tools when unrelated changes prevent the primary checkout from switching safely. Remove a temporary worktree after its work is committed, integrated, and verified, while preserving branch history.
-- Feature work is reviewed and merged into `develop`.
+- Netlify creates Branch Deploys for pushed `feature/*` branches.
+- Feature work is committed, pushed, and validated through its Branch Deploy before it is reviewed and merged into `develop`.
 - An approved release is merged from `develop` into `main`.
 - Netlify builds and deploys production from `main`.
 - Do not merge to `main` or publish production without explicit release approval.
@@ -68,14 +69,25 @@ npm run preview
 - Validate the feature's core workflow, representative desktop/tablet/mobile behavior, accessibility requirements, persistence/refresh behavior when applicable, and browser console output.
 - Hosting-dependent behavior such as redirects, functions, headers, and direct nested-route loads must also be validated in an appropriate Netlify deploy context when required by the feature specification. Local Vite success alone is not proof of deployed behavior.
 
+### Feature Branch Deploy validation
+
+1. Complete the feature's local automated, build, responsive, accessibility, persistence, and console checks.
+2. Commit the cohesive feature and required documentation on its `feature/*` branch.
+3. Push the feature branch to origin. Netlify's Branch Deploy for that branch is the environment for real-device and hosting-dependent feature testing.
+4. Do not merge the feature into `develop` until the feature specification's required Branch Deploy testing passes.
+5. Keep fixes discovered during Branch Deploy testing on the same feature branch. Commit and push each cohesive correction, then retest the updated Branch Deploy.
+6. After feature testing passes, use the normal pull-request and merge workflow to integrate the feature into `develop`.
+
+Deploy Previews may still support pull-request review and final integration sanity checks, but they are distinct from the earlier feature-branch testing step. Completing a feature does not authorize merging `develop` into `main`; that remains a separate release decision.
+
 ### Safe staging and review
 
 1. Confirm the current branch and inspect `git status` before editing and before staging.
 2. Preserve unrelated working-tree changes; do not discard, rewrite, stage, or commit them as part of the feature.
 3. Stage explicit feature paths or reviewed hunks. Do not use broad staging such as `git add .` when unrelated changes are present.
 4. Review the staged diff and run `git diff --check` before committing.
-5. Commit only the cohesive feature changes needed for review, then push the feature branch and open or update its review.
-6. Merge reviewed feature work into `develop`; do not merge the feature branch directly to `main`.
+5. Commit only the cohesive feature changes needed for review, then push the feature branch for Branch Deploy testing.
+6. After required Branch Deploy testing passes, open or update the review and merge approved feature work into `develop`; do not merge the feature branch directly to `main`.
 
 ### Release validation
 
