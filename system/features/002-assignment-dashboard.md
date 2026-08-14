@@ -1,7 +1,7 @@
 # 002 - Child-Specific Subjects
 
-**Last Updated:** 2026-08-08
-**Status:** Proposed - product review required before Ready
+**Last Updated:** 2026-08-14
+**Status:** Ready
 **Purpose:** Establish genuinely child-specific Subjects and the minimal overview/detail foundation for daily planning.
 **Supersedes:** The former oversized "Assignment Dashboard MVP" plan. Its dated planning and Today responsibilities now belong to [Feature 003](./003-subject-daily-planning.md) and [Feature 004](./004-today-daily-assignments.md).
 **Related Documents:** [Feature Roadmap](./index.md), [Feature 001](./001-router-and-shell.md), [Feature 003](./003-subject-daily-planning.md), [Current Architecture](../CURRENT-ARCHITECTURE.md), [Architectural Decisions](../DECISIONS.md), [Design System](../DESIGN-SYSTEM.md), [Implementation Handbook](../CODEX-IMPLEMENTATION-HANDBOOK.md)
@@ -26,19 +26,21 @@ This feature stabilizes the smallest Subject boundary needed by later dated plan
 ## Scope
 
 - Establish one canonical Subject source of truth used by overview, detail, and later consumers.
-- Associate every Subject with exactly one configured child through an explicit `childId` (or consistently named equivalent accepted during review).
+- Associate every Subject with exactly one configured child through an explicit `childId`.
 - Filter the Subjects overview by the active child.
 - Render the active child's Subjects as semantic, keyboard-operable cards/links.
 - Preserve refreshable Subject detail navigation and recover safely when a Subject does not belong to the active child.
 - Replace the lesson-heavy detail prototype with an intentionally simple Subject identity/planning foundation.
-- Represent usual school days on the Subject if schedule editing is accepted for this feature.
-- Provide calm empty behavior for a child with no Subjects.
-- Add replaceable local persistence only if editable Subject or schedule behavior is included in the accepted scope.
+- Let a parent add a Subject for the active child, edit its basic identity, and archive it so it leaves the active list without normal hard deletion.
+- Let a parent edit a Subject's usual school days through a simple weekday selection on the Subject detail page.
+- Provide a calm empty state with an add-Subject action; children do not require elaborate starter Subjects.
+- Persist Subject identity, child ownership, archive state, and usual days locally behind a replaceable repository boundary.
+- Keep archive handling minimal: safe removal from the active list is required, but archive browsing, restoration, and management UI are not.
 - Define migration/normalization from current seeds without creating duplicate Subject stores.
 
 ## Candidate Subject shape
 
-The final shape must be accepted before Ready. A minimal direction is:
+The minimal stored direction is:
 
 ```js
 {
@@ -47,33 +49,38 @@ The final shape must be accepted before Ready. A minimal direction is:
   name: "Algebra I",
   colorKey: "math",
   emoji: "...",
-  usualDays: ["monday", "tuesday", "wednesday", "thursday"]
+  usualDays: ["monday", "tuesday", "wednesday", "thursday"],
+  archivedAt: null
 }
 ```
 
-Only identity and planning-essential presentation belong here. Existing curriculum, lesson progress, `currentLesson`, and daily `done` fields must not silently become requirements. If retained for prototype compatibility, document them as legacy/noncanonical rather than extending their use.
+`id` is a globally unique opaque identifier and is never derived from a Subject name or route slug. Children may independently have Subjects with the same human-readable name. `archivedAt` is `null` for an active Subject and an ISO timestamp when archived; active Subject queries exclude archived records.
+
+Only basic identity and planning-essential presentation belong here. A generic description/About field is not included. Existing curriculum, lesson progress, `currentLesson`, and daily `done` fields must not silently become requirements. If retained for prototype compatibility, document them as legacy/noncanonical rather than extending their use.
 
 Schedule and dated plans remain separate concepts. `usualDays` assists the parent; it neither creates plans nor causes work to appear on Today.
 
 ## Architecture notes
 
 - Feature 001 is complete and its routes are the baseline.
-- Use one Subject repository/state boundary if Subjects become editable. Components must not directly maintain competing seed, context, and storage copies.
+- Use one Subject repository/state boundary. Components must not directly maintain competing seed, context, and storage copies.
 - Child filtering must be enforced in domain selectors and detail lookup, not only visually.
 - The active child remains shell context under the current routing decision. A Subject detail opened after switching children must never show another child's record.
-- Resolve whether IDs are globally unique or child-scoped before implementation. Globally unique opaque IDs fit the existing route most cleanly.
+- Subject IDs are globally unique and opaque. Detail lookup must also verify active-child ownership even though IDs are globally unique.
+- Archive is the normal removal operation. Do not expose hard deletion as the routine parent action, and do not build a general archive-management surface in this feature.
+- Local persistence must be versioned and replaceable in accordance with the [Implementation Handbook](../CODEX-IMPLEMENTATION-HANDBOOK.md).
 - Do not extend general `AppContext` with a growing Subject domain by default; follow the [Implementation Handbook](../CODEX-IMPLEMENTATION-HANDBOOK.md).
 - Follow the [Design System](../DESIGN-SYSTEM.md) for card semantics, responsive behavior, controls, empty states, and accessibility rather than duplicating those rules here.
 
 ## Implementation notes
 
-1. Accept the readiness decisions below and finalize the minimal Subject shape.
-2. Select the canonical Subject source and migration path from `SUBJECTS_BY_CHILD`.
-3. Implement child-scoped selectors and, only if needed, a focused repository/state boundary.
+1. Finalize the minimal Subject validation and normalization rules around the accepted shape.
+2. Select the canonical Subject source and migration path from useful existing `SUBJECTS_BY_CHILD` seeds.
+3. Implement the focused repository/state boundary and child-scoped active/archive selectors.
 4. Update the overview and detail route to use that source.
-5. Add accepted Subject/schedule editing behavior, if any.
+5. Add Subject creation, basic-identity editing, archive removal, and weekday selection.
 6. Remove or clearly retire lesson-oriented placeholder behavior from the initial detail experience without deleting unrelated prototype data unnecessarily.
-7. Validate switching children, direct loads, refresh, empty states, and persistence when applicable.
+7. Validate switching children, direct loads, refresh, empty states, CRUD/archive behavior, weekday editing, and persistence.
 8. Update current-state and data-model documentation only after implementation.
 
 ## Out of scope
@@ -84,18 +91,20 @@ Schedule and dated plans remain separate concepts. `usualDays` assists the paren
 - Project/Assignment relationships.
 - Curriculum sequencing, standards, courses, units, lesson systems, grades, or progress tracking.
 - Resource libraries, attachments, multiple links, or a full Subject information architecture.
+- Generic Subject descriptions/About fields.
 - Week/bulk planning, templates, duplication, or recurrence.
 - Journal, Timeline, Portfolio, AI workflows, Firebase, authentication, or sync.
 
-## Readiness questions
+## Accepted product decisions
 
-These require product review before this feature can be marked Ready:
-
-1. **Subject CRUD:** Must Feature 002 let parents create, rename, recolor, and archive/delete Subjects, or may it begin with configured child-specific seeds? If seeds are acceptable, define how Eli and Nora receive useful configuration without fabricating product data.
-2. **Schedule editing UX:** Is `usualDays` edited directly on the Subject detail page, through a compact weekday control, or deferred while the model field is seeded/configured?
-3. **First-page information:** Beyond name, visual identity, and usual days, is any freeform Subject description/note required now? Curriculum metadata and resource management should remain deferred unless explicitly accepted.
-4. **Identity/migration:** Should Subject IDs become globally unique opaque IDs now, and how should current stable slugs migrate without breaking detail links?
-5. **Removal semantics:** If CRUD is included, is a Subject archived or hard-deleted, and what future safeguard is expected once dated plans reference it? Feature 002 must not prebuild that relationship, but its behavior should not force data loss later.
+- Feature 002 includes minimal Subject CRUD: add, edit basic identity, and archive/remove from the active list.
+- Archive is the normal removal behavior. Full archive management and hard-delete UI are deferred.
+- Every Subject has a globally unique opaque ID independent of its name; matching names across children are valid.
+- Usual days are editable through simple weekday selection and remain advisory schedule data.
+- Schedule does not generate dated plans or populate Today.
+- CRUD plus a calm empty state is sufficient for children without starter Subjects; useful minimal seeds may remain.
+- The Subject page has no generic freeform description/About field in this feature.
+- Dated planning text and optional resource links begin in Feature 003.
 
 ## Success criteria
 
@@ -103,9 +112,11 @@ These require product review before this feature can be marked Ready:
 - A Subject card opens the matching Subject detail and supports direct load/refresh.
 - Invalid or cross-child Subject access recovers without displaying another child's data.
 - Overview and detail read the same canonical Subject records.
-- Schedule, if included, expresses usual days only and does not generate dated work.
+- A parent can add, edit, and archive Subjects without editing source files.
+- Archived Subjects leave the active list without normal hard deletion.
+- Weekday selection persists and expresses usual days only; it does not generate dated work.
 - The Subject detail remains a lightweight planning foundation rather than a curriculum-management screen.
-- Eli/Nora empty or configured states are deliberate and usable according to the accepted CRUD decision.
+- A child with no Subjects receives a calm empty state and can have Subjects added independently.
 
 ## Validation checklist
 
@@ -115,11 +126,15 @@ These require product review before this feature can be marked Ready:
 - [ ] Cross-child and unknown IDs recover safely.
 - [ ] Empty Subjects state is calm and actionable only when an action exists.
 - [ ] Subject cards use semantic navigation and work by keyboard and touch.
-- [ ] Schedule changes persist if editing is in scope.
+- [ ] Add and basic-identity edits persist for the correct child.
+- [ ] Archive removes a Subject from the active list without routine hard deletion.
+- [ ] Globally unique IDs remain stable across rename, archive, refresh, and routing.
+- [ ] Different children may retain Subjects with the same display name without collision.
+- [ ] Weekday-selection changes persist.
 - [ ] Schedule never fabricates dated plans.
 - [ ] Existing routes and unrelated prototype features remain intact.
 - [ ] Relevant tests and production build pass.
 
 ## Definition of Done
 
-Feature 002 is done only when its readiness questions are accepted, one child-scoped Subject source drives overview and detail, scoped behavior and validation pass, current-state documentation reflects only implemented changes, and no dated planning, Today redesign, Project work, or backend work has entered scope.
+Feature 002 is done only when one persistent child-scoped Subject source drives overview and detail; add, basic-identity edit, archive, empty-state, and weekday-selection workflows pass validation; current-state documentation reflects only implemented changes; and no dated planning, Today redesign, Project work, curriculum system, or backend work has entered scope.
